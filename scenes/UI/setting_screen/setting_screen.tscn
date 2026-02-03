@@ -1,0 +1,250 @@
+[gd_scene format=3 uid="uid://di3wsqumh2v5g"]
+
+[ext_resource type="Shader" uid="uid://7rkncgoeaxpa" path="res://resources/shader/blur.gdshader" id="1_vgull"]
+[ext_resource type="Script" uid="uid://dmi3xkp4wvnbq" path="res://scenes/UI/setting_screen/setting.gd" id="2_66e23"]
+[ext_resource type="Script" uid="uid://bimelmc1ce1b2" path="res://addons/simple-gui-transitions/transition.gd" id="3_6vt30"]
+[ext_resource type="PackedScene" uid="uid://cb6axu6gfb0n" path="res://scenes/UI/setting_screen/volume_slider.tscn" id="4_66e23"]
+[ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="5_6vt30"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_en7jn"]
+shader = ExtResource("1_vgull")
+shader_parameter/strength = 1.36000006134012
+shader_parameter/mix_percentage = 0.2000000095
+
+[sub_resource type="Animation" id="Animation_5sjj8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blur:material:shader_parameter/mix_percentage")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2000000095]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Blur:material:shader_parameter/strength")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.36000006134012]
+}
+
+[sub_resource type="Animation" id="Animation_o6bf1"]
+resource_name = "in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Blur:material:shader_parameter/mix_percentage")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.30000001425]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Blur:material:shader_parameter/strength")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.10000000149012, 8.00000037674012]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kdvxs"]
+_data = {
+&"RESET": SubResource("Animation_5sjj8"),
+&"in": SubResource("Animation_o6bf1")
+}
+
+[node name="SettingScreen" type="CanvasLayer" unique_id=879769685]
+
+[node name="Blur" type="ColorRect" parent="." unique_id=1690198172]
+material = SubResource("ShaderMaterial_en7jn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=972234331]
+libraries/ = SubResource("AnimationLibrary_kdvxs")
+autoplay = &"in"
+
+[node name="Setting" type="Control" parent="." unique_id=2030408754]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_66e23")
+
+[node name="GuiTransition" type="Node" parent="Setting" unique_id=214256328]
+script = ExtResource("3_6vt30")
+animation_enter = 3
+animation_leave = 3
+duration = 0.19999999999999998
+layout = NodePath("..")
+metadata/_custom_type_script = "uid://bimelmc1ce1b2"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Setting" unique_id=1082381509]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Setting/VBoxContainer" unique_id=1726960270]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "设置"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="Setting/VBoxContainer" unique_id=1419422599]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Setting/VBoxContainer" unique_id=886924070]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Setting/VBoxContainer/HBoxContainer" unique_id=101299951]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "主音量"
+
+[node name="HSlider" parent="Setting/VBoxContainer/HBoxContainer" unique_id=2056570126 instance=ExtResource("4_66e23")]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="Setting/VBoxContainer/HBoxContainer" unique_id=42758598]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Setting/VBoxContainer" unique_id=995366324]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Setting/VBoxContainer/HBoxContainer2" unique_id=2009038539]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "音乐"
+
+[node name="HSlider" parent="Setting/VBoxContainer/HBoxContainer2" unique_id=206511692 instance=ExtResource("4_66e23")]
+layout_mode = 2
+bus = "Music"
+
+[node name="Control2" type="Control" parent="Setting/VBoxContainer/HBoxContainer2" unique_id=1102007399]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Setting/VBoxContainer" unique_id=147727036]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Setting/VBoxContainer/HBoxContainer3" unique_id=1903848785]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "音效"
+
+[node name="HSlider" parent="Setting/VBoxContainer/HBoxContainer3" unique_id=106210848 instance=ExtResource("4_66e23")]
+layout_mode = 2
+bus = "SFX"
+
+[node name="Control3" type="Control" parent="Setting/VBoxContainer/HBoxContainer3" unique_id=2121318624]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Setting/VBoxContainer" unique_id=502680846]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Setting/VBoxContainer/HBoxContainer4" unique_id=961223051]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "振动幅度"
+
+[node name="HSlider" parent="Setting/VBoxContainer/HBoxContainer4" unique_id=1631491130 instance=ExtResource("4_66e23")]
+layout_mode = 2
+bus = "ShakeStrength"
+
+[node name="Control3" type="Control" parent="Setting/VBoxContainer/HBoxContainer4" unique_id=1066525558]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="HBoxContainer5" type="HBoxContainer" parent="Setting/VBoxContainer" unique_id=1048478399]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Setting/VBoxContainer/HBoxContainer5" unique_id=1150731566]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "玩家颜色"
+
+[node name="PlayerColorPicker" type="ColorPickerButton" parent="Setting/VBoxContainer/HBoxContainer5" unique_id=1516722215]
+unique_name_in_owner = true
+layout_mode = 2
+text = "AmiyadesiAmiyadesiAmiyadesi"
+color = Color(1, 1, 0, 1)
+edit_alpha = false
+edit_intensity = false
+
+[node name="Label2" type="Label" parent="Setting/VBoxContainer/HBoxContainer5" unique_id=546070216]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "敌人颜色"
+
+[node name="EnemyColorPicker" type="ColorPickerButton" parent="Setting/VBoxContainer/HBoxContainer5" unique_id=2695450]
+unique_name_in_owner = true
+layout_mode = 2
+text = "AmiyadesiAmiyadesiAmiyadesi"
+edit_alpha = false
+edit_intensity = false
+
+[node name="ReturnButton" parent="Setting" unique_id=1318297190 instance=ExtResource("5_6vt30")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -36.0
+offset_top = -31.0
+offset_right = 36.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "返回游戏"
+
+[node name="Empty" type="Control" parent="." unique_id=1675319788]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GuiTransition" type="Node" parent="Empty" unique_id=1613250515]
+script = ExtResource("3_6vt30")
+layout = NodePath("..")
+metadata/_custom_type_script = "uid://bimelmc1ce1b2"

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c2qtfgumfei5" path="res://scenes/UI/organ/shader_button/shader_button.gd" id="1_q8250"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_54jej"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tuexh"]
 bg_color = Color(1, 1, 1, 0.49019608)
 border_width_left = 10
 border_width_top = 10
@@ -24,7 +24,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_54jej")
+theme_override_styles/panel = SubResource("StyleBoxFlat_tuexh")
 
 [node name="Label" type="Label" parent="." unique_id=1045718359]
 modulate = Color(0, 0, 0, 1)
