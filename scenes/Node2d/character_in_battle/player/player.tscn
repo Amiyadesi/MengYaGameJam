@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cgnf63ardmmkv"]
+
+[ext_resource type="Script" uid="uid://bbubpjfv2k1bq" path="res://scenes/Node2d/character_in_battle/player/player.gd" id="1_ttpr5"]
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="2_gssdi"]
+
+[node name="Player" type="CharacterBody2D" unique_id=486208590]
+script = ExtResource("1_ttpr5")
+
+[node name="texture" type="Sprite2D" parent="." unique_id=1902729799]
+position = Vector2(0, -145.5)
+scale = Vector2(1, 2.2734375)
+texture = ExtResource("2_gssdi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1173218989]
