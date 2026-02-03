@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwuk7rc8vrpoa"
-path="res://.godot/imported/rarity.png-6751d83afd18aacc5fc6827b37794f54.ctex"
+uid="uid://5i1m5718ln2w"
+path="res://.godot/imported/TopographicMap.png-c05c77dae04f796093a420b871691331.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/rarity.png"
-dest_files=["res://.godot/imported/rarity.png-6751d83afd18aacc5fc6827b37794f54.ctex"]
+source_file="res://assets/textures/bg/TopographicMap.png"
+dest_files=["res://.godot/imported/TopographicMap.png-c05c77dae04f796093a420b871691331.ctex"]
 
 [params]
 

@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://ur71muth05s8"]
+
+[ext_resource type="Shader" uid="uid://0540pddotvwe" path="res://resources/shader/gradient.gdshader" id="1_0xyfg"]
+[ext_resource type="Texture2D" uid="uid://5i1m5718ln2w" path="res://assets/textures/bg/TopographicMap.png" id="1_myoqd"]
+[ext_resource type="Texture2D" uid="uid://vxxblnb7ph58" path="res://assets/textures/bg/point.png" id="2_myoqd"]
+[ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="4_6c35x"]
+[ext_resource type="Script" uid="uid://bj7nhfn27fcfi" path="res://scenes/UI/battle/score_indicator.gd" id="4_24eft"]
+
+[sub_resource type="Gradient" id="Gradient_0xyfg"]
+offsets = PackedFloat32Array(0, 0.2628205)
+colors = PackedColorArray(3.9767597, 3.9767597, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_myoqd"]
+gradient = SubResource("Gradient_0xyfg")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_24eft"]
+shader = ExtResource("1_0xyfg")
+shader_parameter/gradient_tex = SubResource("GradientTexture2D_myoqd")
+shader_parameter/tiling = Vector2(0.6, 0.6)
+shader_parameter/speed = 0.03
+shader_parameter/direction = Vector2(0, 1)
+
+[node name="Battle" type="Control" unique_id=286124714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="." unique_id=2113820903]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg2" type="TextureRect" parent="Control" unique_id=2145086503]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_myoqd")
+
+[node name="Bg1" type="TextureRect" parent="Control" unique_id=2072337030]
+material = SubResource("ShaderMaterial_24eft")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_myoqd")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=556323092]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.8
+anchor_right = 0.12
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="CardRepos" type="Button" parent="MarginContainer" unique_id=880957996]
+layout_mode = 2
+theme_override_font_sizes/font_size = 51
+text = "牌库"
+
+[node name="EndRound" parent="." unique_id=491107958 instance=ExtResource("4_6c35x")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -208.0
+offset_top = -293.0
+offset_right = 0.0
+offset_bottom = -216.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "回合结束"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1599568770]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -1
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=234766790]
+layout_mode = 2
+
+[node name="GlobalPoint" type="Label" parent="VBoxContainer/PanelContainer" unique_id=2047766158]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 50
+text = "全局点数:"
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=568422488]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RoundLabel" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=1505401681]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "当前回合:"
+
+[node name="ScoreLabel" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=741084829]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "当前分数:"
+horizontal_alignment = 1
+script = ExtResource("4_24eft")
+
+[node name="CardRepos" type="Panel" parent="VBoxContainer" unique_id=1690056910]
+layout_mode = 2
+size_flags_vertical = 3
