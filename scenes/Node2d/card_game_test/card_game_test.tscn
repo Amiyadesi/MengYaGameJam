@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://m7meuxe2g2fu"]
+
+[ext_resource type="Script" uid="uid://b6ngkalblo53g" path="res://scenes/Node2d/card_game_test/card_game_test.gd" id="1_s7eas"]
+
+[node name="CardGameTest" type="Node2D" unique_id=1880757979 node_paths=PackedStringArray("player_spawn_point", "enemy_spawn_line")]
+script = ExtResource("1_s7eas")
+player_spawn_point = NodePath("Marker2D")
+enemy_spawn_line = NodePath("Line2D")
+metadata/_edit_vertical_guides_ = [1172.0]
+metadata/_edit_horizontal_guides_ = [714.0]
+
+[node name="Control" type="Control" parent="." unique_id=835750747]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Button" type="Button" parent="Control" unique_id=339297452]
+layout_mode = 0
+offset_left = 1539.0
+offset_top = 579.0
+offset_right = 1795.0
+offset_bottom = 692.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 36
+text = "玩家回合结束"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button2" type="Button" parent="Control" unique_id=1545833387]
+layout_mode = 0
+offset_left = 1539.0
+offset_top = 746.0
+offset_right = 1795.0
+offset_bottom = 859.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 36
+text = "敌人回合结束"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=107999936]
+position = Vector2(304, 707)
+
+[node name="Line2D" type="Line2D" parent="." unique_id=488158868]
+position = Vector2(961, 718)
+points = PackedVector2Array(-76, -2, 640, -2)
+
+[connection signal="e_stageFinish" from="." to="." method="_on_e_stage_finish"]
+[connection signal="p_stageFinish" from="." to="." method="_on_p_stage_finish"]
+[connection signal="button_up" from="Control/Button" to="." method="_on_button_button_up"]
+[connection signal="button_up" from="Control/Button2" to="." method="_on_button_2_button_up"]

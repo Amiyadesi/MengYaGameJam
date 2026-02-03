@@ -1,0 +1,3 @@
+extends CharacterBattle
+
+class_name PlayerBattle
