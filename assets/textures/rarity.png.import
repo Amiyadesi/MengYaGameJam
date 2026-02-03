@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bwuk7rc8vrpoa"
-path="res://.godot/imported/rarity.png-2d7624c9b920e2aaaed12ff70a998e8a.ctex"
+path="res://.godot/imported/rarity.png-6751d83afd18aacc5fc6827b37794f54.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/rarity.png"
-dest_files=["res://.godot/imported/rarity.png-2d7624c9b920e2aaaed12ff70a998e8a.ctex"]
+source_file="res://assets/textures/rarity.png"
+dest_files=["res://.godot/imported/rarity.png-6751d83afd18aacc5fc6827b37794f54.ctex"]
 
 [params]
 
