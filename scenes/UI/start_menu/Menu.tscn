@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://dp5yxxhdylcgd"]
 
 [ext_resource type="Script" uid="uid://bimelmc1ce1b2" path="res://addons/simple-gui-transitions/transition.gd" id="1_bpec1"]
+[ext_resource type="Script" uid="uid://dn5cj2cuoig3w" path="res://scenes/UI/start_menu/menu.gd" id="1_jfj3e"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="2_53qya"]
+[ext_resource type="Script" uid="uid://ga6tsawuscqf" path="res://scenes/UI/start_menu/thanks.gd" id="4_8tvmg"]
+[ext_resource type="Shader" uid="uid://7rkncgoeaxpa" path="res://resources/shader/blur.gdshader" id="5_8tvmg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s0hgc"]
+shader = ExtResource("5_8tvmg")
+shader_parameter/strength = 3.3
+shader_parameter/mix_percentage = 0.3
 
 [node name="Start" type="Control" unique_id=313868425]
 layout_mode = 3
@@ -18,9 +26,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_jfj3e")
 
 [node name="GuiTransition" type="Node" parent="Menu" unique_id=1398952610]
 script = ExtResource("1_bpec1")
+animation_enter = 0
+animation_leave = 1
+delay = 0.3
+layout = NodePath("..")
+controls = Array[NodePath]([NodePath("../Start"), NodePath("../Setting"), NodePath("../Quit"), NodePath("../Thanks")])
 metadata/_custom_type_script = "uid://bimelmc1ce1b2"
 
 [node name="Label" type="Label" parent="Menu" unique_id=1179256338]
@@ -35,7 +49,7 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 107
 text = "几何光点"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Menu" unique_id=248726198]
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu" unique_id=1053198052]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -43,58 +57,151 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -148.0
-offset_top = -53.5
+offset_top = -203.0
 offset_right = 148.0
-offset_bottom = 53.5
+offset_bottom = 405.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 60
 
-[node name="Start" parent="Menu/VBoxContainer" unique_id=1318297190 instance=ExtResource("2_53qya")]
-layout_mode = 2
+[node name="Start" parent="Menu" unique_id=1318297190 instance=ExtResource("2_53qya")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 812.0
+offset_top = 337.0
+offset_right = 1108.0
+offset_bottom = 444.0
+grow_horizontal = 1
+grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 72
 
-[node name="Setting" parent="Menu/VBoxContainer" unique_id=1053808141 instance=ExtResource("2_53qya")]
-layout_mode = 2
+[node name="Setting" parent="Menu" unique_id=1053808141 instance=ExtResource("2_53qya")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 812.0
+offset_top = 504.0
+offset_right = 1108.0
+offset_bottom = 611.0
+grow_horizontal = 1
+grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 72
 text = "设置游戏"
 
-[node name="Quit" parent="Menu/VBoxContainer" unique_id=670259971 instance=ExtResource("2_53qya")]
-layout_mode = 2
+[node name="Quit" parent="Menu" unique_id=670259971 instance=ExtResource("2_53qya")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 812.0
+offset_top = 671.0
+offset_right = 1108.0
+offset_bottom = 778.0
+grow_horizontal = 1
+grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 72
 text = "退出游戏"
 
-[node name="Thanks" parent="Menu/VBoxContainer" unique_id=770851587 instance=ExtResource("2_53qya")]
-layout_mode = 2
+[node name="Thanks" parent="Menu" unique_id=770851587 instance=ExtResource("2_53qya")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 812.0
+offset_top = 838.0
+offset_right = 1108.0
+offset_bottom = 945.0
+grow_horizontal = 1
+grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 72
 text = "致谢名单"
 
 [node name="Thanks" type="Control" parent="." unique_id=899368578]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("4_8tvmg")
 
 [node name="GuiTransition" type="Node" parent="Thanks" unique_id=714180939]
 script = ExtResource("1_bpec1")
+layout = NodePath("..")
 metadata/_custom_type_script = "uid://bimelmc1ce1b2"
 
 [node name="Panel" type="Panel" parent="Thanks" unique_id=1332925725]
+material = SubResource("ShaderMaterial_s0hgc")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Thanks/Panel" unique_id=1663706101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Thanks/Panel/VBoxContainer" unique_id=1355316913]
+layout_mode = 2
+theme_override_font_sizes/font_size = 118
+text = "致谢名单"
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Thanks/Panel/VBoxContainer" unique_id=1652096015]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 50
+theme_override_font_sizes/bold_font_size = 50
+theme_override_font_sizes/bold_italics_font_size = 50
+theme_override_font_sizes/italics_font_size = 50
+theme_override_font_sizes/mono_font_size = 50
+bbcode_enabled = true
+text = "[font_size=80]程序:[/font_size]Amiya_desi&神之LZ [font_size=80]策划:[/font_size]kazeyo  [font_size=80]美术:[/font_size]小郑6e [font_size=80]测试:[/font_size]owo"
+horizontal_alignment = 1
+
+[node name="ReturnButton" parent="Thanks" unique_id=836209350 instance=ExtResource("2_53qya")]
+layout_mode = 1
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_bottom = 0.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 73
+text = "返回游戏"
 
 [node name="Empty" type="Control" parent="." unique_id=1061898774]
 layout_mode = 1
@@ -103,7 +210,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="GuiTransition" type="Node" parent="Empty" unique_id=322745834]
 script = ExtResource("1_bpec1")
+layout = NodePath("..")
 metadata/_custom_type_script = "uid://bimelmc1ce1b2"

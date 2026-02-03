@@ -11,8 +11,17 @@ border_width_bottom = 10
 border_color = Color(0, 0, 0, 1)
 
 [node name="Button" type="Button" unique_id=1318297190]
-offset_right = 64.0
-offset_bottom = 23.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -15.5
+offset_right = 36.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
 text = "开始游戏"
 script = ExtResource("1_q8250")
 
@@ -27,11 +36,9 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tuexh")
 
 [node name="Label" type="Label" parent="." unique_id=1045718359]
-modulate = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_right = 1.0
 offset_bottom = 23.0
-theme_type_variation = &"ThanksLable"
 theme_override_colors/font_outline_color = Color(0.12323087, 0.1232309, 1.2032688e-08, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1

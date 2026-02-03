@@ -19,35 +19,16 @@ var is_show_prograss:bool
 var is_stage_transition:bool
 var not_emit:bool = true
 
-func _enter_tree() -> void:
-	_preload_pngs()
 
 
 
-func _preload_pngs() -> void:
-	var index := 1
-	while true:
-		var stage_path : String = Shader_Patterns + str(index) + ".png"
-		if !ResourceLoader.exists(stage_path):
-			break
-		var texture := ResourceLoader.load(stage_path)
-		if texture:
-			_png_count += 1
-			_png_cache[_png_count] = texture
-		index += 1
+
+
 
 
 
 
 func rand_shader_fade(number: int = -1) -> void:
-	var fade_option := _png_count + 1
-	if number < 0:
-		number = randi_range(1, fade_option)
-	if number == fade_option:
-		color_rect.material.set_shader_parameter("fade", true)
-	else:
-		color_rect.material.set_shader_parameter("fade", false)
-		color_rect.material.set_shader_parameter("dissolve_texture", _png_cache.get(number))
 	animation_player.play("ShaderFade")
 	await animation_player.animation_finished
 	

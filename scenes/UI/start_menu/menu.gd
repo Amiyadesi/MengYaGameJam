@@ -1,0 +1,29 @@
+extends Control
+
+const TransitionScene := preload("res://scenes/UI/organ/Transition/TransitionScene.tscn")
+const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.tscn")
+
+@onready var start: Button = %Start
+@onready var setting: Button = %Setting
+@onready var quit: Button = %Quit
+@onready var thanks: Button = %Thanks
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	start.pressed.connect(func():
+		GuiTransitions.go_to("Empty")
+		var transition :Transition = TransitionScene.instantiate()
+		transition.next_scene_path = "res://scenes/UI/battle/Battle.tscn"
+		add_child(transition)
+		)
+	setting.pressed.connect(func():
+		var setting_screen = SettingScreen.instantiate()
+		add_child(setting_screen)
+		)
+	quit.pressed.connect(get_tree().quit)
+	thanks.pressed.connect(GuiTransitions.go_to.bind("Thanks"))
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass

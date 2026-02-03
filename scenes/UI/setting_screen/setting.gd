@@ -22,7 +22,7 @@ func _ready() -> void:
 
 
 func exit() -> void:
-	GuiTransitions.go_to("Empty")
+	GuiTransitions.hide("set")
 	animation_player.play_backwards("in")
 	await animation_player.animation_finished
-	queue_free()
+	get_parent().queue_free()
