@@ -18,6 +18,7 @@ func _ready() -> void:
 		)
 	setting.pressed.connect(func():
 		var setting_screen = SettingScreen.instantiate()
+		setting_screen.get_child(-1).is_in_menu = true
 		add_child(setting_screen)
 		)
 	quit.pressed.connect(get_tree().quit)

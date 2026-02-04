@@ -8,6 +8,13 @@
 [ext_resource type="Script" uid="uid://bl1jpior4hjh8" path="res://scenes/UI/battle/bg_1.gd" id="4_smeqk"]
 [ext_resource type="Script" uid="uid://g2vw5hdf288l" path="res://scenes/UI/battle/card_repos.gd" id="6_nfyn2"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="6_xv4r0"]
+[ext_resource type="Script" uid="uid://bn3mhlgh8sta1" path="res://scenes/UI/battle/buff_panel.gd" id="7_qhfc1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_smeqk"]
+shader = ExtResource("1_0xyfg")
+shader_parameter/tiling = Vector2(1, 1)
+shader_parameter/speed = 0.03
+shader_parameter/direction = Vector2(1, -1)
 
 [sub_resource type="Gradient" id="Gradient_0xyfg"]
 offsets = PackedFloat32Array(0, 0.2628205)
@@ -36,6 +43,21 @@ border_width_top = 10
 border_width_right = 10
 border_width_bottom = 10
 border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhfc1"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
 corner_radius_top_left = 3
 corner_radius_top_right = 3
 corner_radius_bottom_right = 3
@@ -71,6 +93,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Bg2" type="TextureRect" parent="Control" unique_id=2145086503]
+material = SubResource("ShaderMaterial_smeqk")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -109,6 +132,8 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 51
 text = "牌库"
+h_expend = 0.0
+v_expend = 0.0
 
 [node name="EndRound" parent="." unique_id=491107958 instance=ExtResource("4_6c35x")]
 layout_mode = 1
@@ -157,6 +182,23 @@ theme_override_font_sizes/font_size = 50
 text = "全局点数:"
 vertical_alignment = 1
 
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=12418794]
+layout_mode = 2
+alignment = 2
+
+[node name="Button" parent="VBoxContainer/PanelContainer/HBoxContainer2" unique_id=1058575225 instance=ExtResource("4_6c35x")]
+custom_minimum_size = Vector2(126, 75)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 48
+text = "BUFF"
+
+[node name="Control3" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer2" unique_id=1094820601]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=568422488]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -177,6 +219,43 @@ script = ExtResource("4_24eft")
 [node name="Control" type="Control" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=49481523]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
+
+[node name="BuffPanel" type="PanelContainer" parent="VBoxContainer/PanelContainer" unique_id=1095517258]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qhfc1")
+script = ExtResource("7_qhfc1")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer/BuffPanel" unique_id=1667796386]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/BuffPanel/MarginContainer" unique_id=1202909089]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/PanelContainer/BuffPanel/MarginContainer/HBoxContainer" unique_id=374461829]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/PanelContainer/BuffPanel/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1478529243]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+text = "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/BuffPanel/MarginContainer/HBoxContainer" unique_id=1146705855]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
 
 [node name="CardRepos" type="Panel" parent="VBoxContainer" unique_id=1690056910]
 visible = false

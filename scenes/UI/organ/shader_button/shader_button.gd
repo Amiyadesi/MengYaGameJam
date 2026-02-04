@@ -87,6 +87,5 @@ func _get_all_children(node: Node) -> Array:
 
 func _on_label_resized() -> void:
 	if text_label != null:
-		size = text_label.size + Vector2(h_expend*2,v_expend*2)
 		text_label.position += Vector2(h_expend,v_expend)
 		position -= Vector2(h_expend,v_expend)

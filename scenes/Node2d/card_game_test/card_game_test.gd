@@ -21,7 +21,7 @@ func _ready() -> void:
 #	for i in range(100):
 #		group.append("normal_enemy")
 #	init_enemy_group(group)
-	init_enemy_group(["normal_enemy"])
+	init_enemy_group(["normal_enemy","normal_enemy"])
 	
 #	p_stageFinish.connect(_on_p_stage_finish)
 #	e_stageFinish.connect(_on_p_stage_finish)

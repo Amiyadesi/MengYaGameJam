@@ -23,6 +23,6 @@ func _ready() -> void:
 func init_enemy() -> void:
 	id = resourse.id
 	enemyName = resourse.enemyName
-#	texture.texture = resourse.enemyTexture
+	texture.texture = resourse.enemyTexture
 	health = resourse.health
 	damage = resourse.damage

@@ -156,4 +156,7 @@ func save_settings() -> void:
 func load_settings() -> void:
 	var file = FileAccess.open(SETTINGS_PATH, FileAccess.READ)
 	if file:
-		current_setting = file.get_var()
+		var saved_settings = file.get_var()
+		if saved_settings is Dictionary:
+			for key in saved_settings:
+				current_setting[key] = saved_settings[key]
