@@ -1,9 +1,4 @@
-<<<<<<< HEAD
-class_name CradResource
-extends Node
-=======
 extends Resource
->>>>>>> 005fdc24487f37e51de64549a99c64d7efbf28e4
 
 class_name CardResourse
 

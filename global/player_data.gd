@@ -1,7 +1,5 @@
 extends Node
 
-class_name playerdata
-
 
 @export var card_pile:Array[CardResourse] 
 

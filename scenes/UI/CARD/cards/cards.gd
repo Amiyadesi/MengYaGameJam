@@ -1,7 +1,7 @@
 extends Control
 
-class_name card
-var preDeck
+class_name Card
+var preDeck:CardDesk
 
 
 
@@ -27,7 +27,7 @@ var stiffness = 1200 #刚度
 var nextState:cardState
 @export var follow_target:Node
 
-var oppo######################################################################################
+var oppo
 
 func _ready() -> void:
 	oppo = get_tree().get_first_node_in_group("opponent")
@@ -110,15 +110,18 @@ func _on_button_button_up() -> void:
 
 
 
-func initCard() -> void:
+func initCard(append_resourse: CardResourse = null) -> void:
 	add_to_group("card")
-	if cardResourse == null:
+	
+	
+	var resourse: CardResourse
+	if cardResourse != null:
+		resourse = cardResourse
+	elif append_resourse != null:
+		resourse = append_resourse
+	else:
 		print("读取资源空")
 		return
-	
-	
-	
-	var resourse = cardResourse
 	
 	cardid = resourse.id
 	cardName = resourse.name

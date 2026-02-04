@@ -3,7 +3,16 @@
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_oo2iv"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
 
+[sub_resource type="Gradient" id="Gradient_oo2iv"]
+offsets = PackedFloat32Array(0, 0.35689655, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 0.35686275, 0.35686275, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0eypf"]
+gradient = SubResource("Gradient_oo2iv")
+fill_from = Vector2(0, 1)
+
 [sub_resource type="Gradient" id="Gradient_0eypf"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_2x8qa"]
 gradient = SubResource("Gradient_0eypf")
@@ -14,7 +23,7 @@ name = "GO DOT"
 cost = 6
 bottom = SubResource("GradientTexture2D_2x8qa")
 image = ExtResource("1_oo2iv")
-attribute_texture = ExtResource("1_oo2iv")
+attribute_texture = SubResource("GradientTexture2D_0eypf")
 description = "炒鸡强力的牌"
 attribute_type = "点"
 type = "攻击"

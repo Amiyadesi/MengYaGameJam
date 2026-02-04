@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cj7oikkqtntyt"]
 
-[ext_resource type="Script" uid="uid://bdpk4t1q407o3" path="res://scenes/UI/CARD/playerSide/cardPile/card_pile.gd" id="1_nuxux"]
+[ext_resource type="Script" uid="uid://bdpk4t1q407o3" path="res://scenes/UI/card/playerSide/cardPile/card_pile.gd" id="1_nuxux"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="2_eplbv"]
 
 [node name="cardPile" type="Control" unique_id=867072039]

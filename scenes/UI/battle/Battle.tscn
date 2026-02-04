@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ur71muth05s8"]
 
 [ext_resource type="Shader" uid="uid://0540pddotvwe" path="res://resources/shader/gradient.gdshader" id="1_0xyfg"]
+[ext_resource type="Script" uid="uid://cheie2th8imwp" path="res://scenes/UI/battle/battle.gd" id="1_i5p17"]
 [ext_resource type="Texture2D" uid="uid://5i1m5718ln2w" path="res://assets/textures/bg/TopographicMap.png" id="1_myoqd"]
 [ext_resource type="Texture2D" uid="uid://vxxblnb7ph58" path="res://assets/textures/bg/point.png" id="2_myoqd"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="4_6c35x"]
@@ -8,8 +9,9 @@
 [ext_resource type="Script" uid="uid://bl1jpior4hjh8" path="res://scenes/UI/battle/bg_1.gd" id="4_smeqk"]
 [ext_resource type="Script" uid="uid://g2vw5hdf288l" path="res://scenes/UI/battle/card_repos.gd" id="6_nfyn2"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="6_xv4r0"]
+[ext_resource type="PackedScene" uid="uid://cj7oikkqtntyt" path="res://scenes/UI/card/playerSide/cardPile/card_pile.tscn" id="7_2whjk"]
 [ext_resource type="Script" uid="uid://bn3mhlgh8sta1" path="res://scenes/UI/battle/buff_panel.gd" id="7_qhfc1"]
-[ext_resource type="PackedScene" uid="uid://611q2ndof75l" path="res://scenes/UI/CARD/cards/cards.tscn" id="10_i5p17"]
+[ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/card/cardDesk/card_desk.tscn" id="12_2t1a0"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_smeqk"]
 shader = ExtResource("1_0xyfg")
@@ -77,13 +79,18 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="Battle" type="Control" unique_id=286124714]
+[node name="Battle" type="Control" unique_id=286124714 node_paths=PackedStringArray("player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_i5p17")
+player_spawn_point = NodePath("PlayerPoint")
+enemy_spawn_line = NodePath("Line2D")
+draw_pile = NodePath("MarginContainer/cardPile")
+card_desk = NodePath("cardDesk")
 
 [node name="Control" type="Control" parent="." unique_id=2113820903]
 layout_mode = 1
@@ -135,6 +142,10 @@ theme_override_font_sizes/font_size = 51
 text = "牌库"
 h_expend = 0.0
 v_expend = 0.0
+
+[node name="cardPile" parent="MarginContainer" unique_id=867072039 instance=ExtResource("7_2whjk")]
+visible = false
+layout_mode = 2
 
 [node name="EndRound" parent="." unique_id=491107958 instance=ExtResource("4_6c35x")]
 layout_mode = 1
@@ -222,6 +233,7 @@ custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 
 [node name="BuffPanel" type="PanelContainer" parent="VBoxContainer/PanelContainer" unique_id=1095517258]
+visible = false
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qhfc1")
@@ -258,13 +270,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
 
-[node name="CardRepos" type="Panel" parent="VBoxContainer" unique_id=1690056910]
+[node name="CardRepos" type="Panel" parent="VBoxContainer" unique_id=1690056910 node_paths=PackedStringArray("card_pile")]
 visible = false
+z_index = 100
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nfyn2")
 script = ExtResource("6_nfyn2")
+card_pile = NodePath("../../MarginContainer/cardPile")
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/CardRepos" unique_id=132554641]
 layout_mode = 1
@@ -438,16 +452,26 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 65
 text = "返回"
 
-[node name="cards" parent="." unique_id=641939988 instance=ExtResource("10_i5p17")]
-layout_mode = 0
-offset_left = 642.0
-offset_top = 649.0
-offset_right = 812.0
-offset_bottom = 899.0
+[node name="cardDesk" parent="." unique_id=1799461404 instance=ExtResource("12_2t1a0")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.8
+anchor_right = 0.8
+anchor_bottom = 1.0
+offset_top = -38.0
+offset_right = 0.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="cards2" parent="." unique_id=671108989 instance=ExtResource("10_i5p17")]
-layout_mode = 0
-offset_left = 907.0
-offset_top = 649.0
-offset_right = 1077.0
-offset_bottom = 899.0
+[node name="PlayerPoint" type="Control" parent="." unique_id=760725033]
+anchors_preset = 0
+offset_left = 326.0
+offset_top = 595.0
+offset_right = 326.0
+offset_bottom = 595.0
+
+[node name="Line2D" type="Line2D" parent="." unique_id=551411097]
+position = Vector2(1286, 597)
+points = PackedVector2Array(-17, -4, 549, -8)

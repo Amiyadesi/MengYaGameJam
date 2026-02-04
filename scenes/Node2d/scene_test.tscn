@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://8erd52exrlfx"]
+
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_sqbbx"]
+
+[node name="SceneTest" type="Node2D" unique_id=548528888]
+
+[node name="back_ground" type="Sprite2D" parent="." unique_id=1280195048]
+modulate = Color(1, 1, 1, 0.5882353)
+position = Vector2(960, 540)
+scale = Vector2(15, 8.4375)
+texture = ExtResource("1_sqbbx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1695384560]
+position = Vector2(960, 540)
