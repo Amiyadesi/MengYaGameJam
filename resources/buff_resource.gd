@@ -1,5 +1,6 @@
-class_name BuffResource
 extends Resource
+
+class_name BuffResource
 
 ## 是否为全局buff
 @export var is_static:bool
@@ -7,3 +8,6 @@ extends Resource
 @export var name:StringName
 ## buff描述
 @export_multiline("描述") var description:String
+
+
+@export var effect:=0############################################

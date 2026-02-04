@@ -61,7 +61,5 @@ position = Vector2(304, 707)
 position = Vector2(961, 718)
 points = PackedVector2Array(-76, -2, 640, -2)
 
-[connection signal="e_stageFinish" from="." to="." method="_on_e_stage_finish"]
-[connection signal="p_stageFinish" from="." to="." method="_on_p_stage_finish"]
 [connection signal="button_up" from="UI/Button" to="." method="_on_button_button_up"]
 [connection signal="button_up" from="UI/Button2" to="." method="_on_button_2_button_up"]
