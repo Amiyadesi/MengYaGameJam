@@ -146,7 +146,7 @@ func stage_machine():
 		
 		gameStage.start:
 			print("我的回合开始，抽卡")
-			get_card_from_pile(1)
+			get_card_from_pile(3)
 			
 			############
 			

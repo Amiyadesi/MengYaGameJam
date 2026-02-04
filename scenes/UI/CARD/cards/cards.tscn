@@ -3,17 +3,13 @@
 [ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/card/cards/cards.gd" id="1_k6wyi"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_xchjj"]
 
-[sub_resource type="Gradient" id="Gradient_fp61k"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_tgloh"]
-gradient = SubResource("Gradient_fp61k")
-
-[node name="cards" type="Control" unique_id=671108989]
+[node name="cards2" type="Control" unique_id=671108989]
 custom_minimum_size = Vector2(170, 250)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 170.0
 offset_bottom = 250.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 size_flags_vertical = 4
 script = ExtResource("1_k6wyi")
 metadata/_edit_horizontal_guides_ = [0.0]
@@ -33,9 +29,9 @@ layout_mode = 1
 offset_left = 5.0
 offset_top = 5.0
 offset_right = 165.0
-offset_bottom = 246.0
-texture = SubResource("GradientTexture2D_tgloh")
+offset_bottom = 245.0
 expand_mode = 1
+stretch_mode = 6
 
 [node name="cost" type="Label" parent="cardFace" unique_id=237180580]
 custom_minimum_size = Vector2(30, 30)

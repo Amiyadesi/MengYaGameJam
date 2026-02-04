@@ -21,7 +21,7 @@ shader_parameter/direction = Vector2(1, -1)
 
 [sub_resource type="Gradient" id="Gradient_0xyfg"]
 offsets = PackedFloat32Array(0, 0.2628205)
-colors = PackedColorArray(3.9767597, 3.9767597, 0, 1, 0, 0, 0, 0)
+colors = PackedColorArray(3.9671066, 3.9671066, 3.9671066, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_myoqd"]
 gradient = SubResource("Gradient_0xyfg")
@@ -55,7 +55,7 @@ expand_margin_top = 1.0
 expand_margin_right = 1.0
 expand_margin_bottom = 1.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhfc1"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nfyn2"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -67,7 +67,7 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nfyn2"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qhfc1"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -198,7 +198,8 @@ vertical_alignment = 1
 layout_mode = 2
 alignment = 2
 
-[node name="Button" parent="VBoxContainer/PanelContainer/HBoxContainer2" unique_id=1058575225 instance=ExtResource("4_6c35x")]
+[node name="BuffButton" parent="VBoxContainer/PanelContainer/HBoxContainer2" unique_id=1058575225 instance=ExtResource("4_6c35x")]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(126, 75)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -231,44 +232,6 @@ script = ExtResource("4_24eft")
 [node name="Control" type="Control" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=49481523]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
-
-[node name="BuffPanel" type="PanelContainer" parent="VBoxContainer/PanelContainer" unique_id=1095517258]
-visible = false
-custom_minimum_size = Vector2(0, 180)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_qhfc1")
-script = ExtResource("7_qhfc1")
-
-[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer/BuffPanel" unique_id=1667796386]
-layout_mode = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 20
-
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer/BuffPanel/MarginContainer" unique_id=1202909089]
-layout_mode = 2
-theme_override_constants/separation = 30
-
-[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/PanelContainer/BuffPanel/MarginContainer/HBoxContainer" unique_id=374461829]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/PanelContainer/BuffPanel/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1478529243]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_font_sizes/normal_font_size = 30
-theme_override_font_sizes/bold_font_size = 30
-theme_override_font_sizes/bold_italics_font_size = 30
-theme_override_font_sizes/italics_font_size = 30
-theme_override_font_sizes/mono_font_size = 30
-text = "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/BuffPanel/MarginContainer/HBoxContainer" unique_id=1146705855]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.2
 
 [node name="CardRepos" type="Panel" parent="VBoxContainer" unique_id=1690056910 node_paths=PackedStringArray("card_pile")]
 visible = false
@@ -475,3 +438,54 @@ offset_bottom = 595.0
 [node name="Line2D" type="Line2D" parent="." unique_id=551411097]
 position = Vector2(1286, 597)
 points = PackedVector2Array(-17, -4, 549, -8)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1186045232]
+
+[node name="BuffPanel" type="PanelContainer" parent="CanvasLayer" unique_id=1095517258]
+offset_top = -180.0
+offset_right = 1920.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qhfc1")
+script = ExtResource("7_qhfc1")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/BuffPanel" unique_id=1667796386]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/BuffPanel/MarginContainer" unique_id=1202909089]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/BuffPanel/MarginContainer/HBoxContainer" unique_id=374461829]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/BuffPanel/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1478529243]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+text = "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/BuffPanel/MarginContainer/HBoxContainer" unique_id=1146705855]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="ReturnButton" parent="CanvasLayer/BuffPanel/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1921843600 instance=ExtResource("4_6c35x")]
+custom_minimum_size = Vector2(116, 82)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_font_sizes/font_size = 54
+text = "返回"
+h_expend = 0.0
+v_expend = 0.0
+
+[editable path="cardDesk"]

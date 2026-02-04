@@ -26,6 +26,8 @@ var stiffness = 1200 #刚度
 @export var cardCurrentState:cardState=cardState.following
 var nextState:cardState
 @export var follow_target:Node
+var target_rotation: float = 0.0  # 目标旋转角度
+var rotation_speed: float = 8.0  # 旋转速度
 
 var oppo
 
@@ -47,15 +49,21 @@ func state_machine(delta: float):
 				var target_position=follow_target.global_position
 				var displacement = target_position - global_position
 				var force = displacement * stiffness
+				var rotation_offset = abs(target_rotation) * size.y * 0.5  # 0.3是调整系数，可根据需要修改
+				target_position.y += rotation_offset
 				velocity += force * delta
 				velocity *= (1.0 - damping)
 				global_position += velocity * delta
+				# 平滑旋转到目标角度
+				rotation = lerp_angle(rotation, target_rotation, rotation_speed * delta)
 			
 		
 
 		cardState.dragging:
 			var target_position = get_global_mouse_position() - size/2
 			global_position = global_position.lerp(target_position, 0.6)
+			# 拖拽时恢复竖直
+			rotation = lerp_angle(rotation, 0.0, rotation_speed * delta)
 
 
 			
@@ -92,7 +100,6 @@ func _on_button_button_up() -> void:
 			print(self,"无前置牌堆")
 			return
 		preDeck.add_card(self)
-
 
 @export var cardResourse:CardResourse
 @export var cardid:int

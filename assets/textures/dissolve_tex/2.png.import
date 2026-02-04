@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://v5ihdgeauwr1"
-path="res://.godot/imported/light_green.png-3dda9b2ef42738dcc380bb3e74fcccc0.ctex"
+uid="uid://be0hsytb7sijl"
+path="res://.godot/imported/2.png-53176d854010c25f87147ef1bfb08cc7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/setting/color_settings/light_green.png"
-dest_files=["res://.godot/imported/light_green.png-3dda9b2ef42738dcc380bb3e74fcccc0.ctex"]
+source_file="res://assets/textures/dissolve_tex/2.png"
+dest_files=["res://.godot/imported/2.png-53176d854010c25f87147ef1bfb08cc7.ctex"]
 
 [params]
 

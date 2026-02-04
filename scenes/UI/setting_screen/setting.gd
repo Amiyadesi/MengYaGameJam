@@ -5,11 +5,11 @@ const TransitionScene := preload("res://scenes/UI/organ/Transition/TransitionSce
 @onready var player_color_picker: ColorPickerButton = %PlayerColorPicker
 @onready var enemy_color_picker: ColorPickerButton = %EnemyColorPicker
 @onready var animation_player: AnimationPlayer = $"../AnimationPlayer"
-@onready var return_button: Button = $HBoxContainer/ReturnButton
-@onready var back_menu: Button = $HBoxContainer/BackMenu
 @onready var texture_rect_2: TextureRect = $TextureRect2
 @onready var texture_rect_3: TextureRect = $TextureRect3
 @onready var center_point: Control = $CenterPoint
+@onready var back_menu: Button = %BackMenu
+@onready var return_button: Button = %ReturnButton
 
 var is_in_menu:bool
 
@@ -41,6 +41,7 @@ func _ready() -> void:
 		SaveManager.setting_change.emit()
 	)
 	back_menu.pressed.connect(func():
+		exit()
 		var transition :Transition= TransitionScene.instantiate()
 		transition.next_scene_path = "res://scenes/UI/start_menu/Menu.tscn"
 		add_child(transition)
@@ -80,7 +81,6 @@ func _get_ellipse_position(center: Vector2, angle: float) -> Vector2:
 
 
 func exit() -> void:
-	GuiTransitions.hide("set")
 	animation_player.play_backwards("in")
 	await animation_player.animation_finished
 	get_parent().queue_free()
