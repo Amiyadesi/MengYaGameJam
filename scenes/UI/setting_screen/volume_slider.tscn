@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://cb6axu6gfb0n"]
 
 [ext_resource type="Script" uid="uid://ck8iartde0tyt" path="res://scenes/UI/setting_screen/volume_slider.gd" id="1_870sk"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_b5f6u"]
-
-[sub_resource type="ImageTexture" id="ImageTexture_tqoya"]
+[ext_resource type="Texture2D" uid="uid://cplyl244fshmj" path="res://assets/textures/setting/volume_bar/slider.png" id="1_rwph5"]
 
 [sub_resource type="ImageTexture" id="ImageTexture_k65ib"]
 
@@ -14,6 +11,7 @@ content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
 bg_color = Color(0.50534403, 0.5053441, 0.5053438, 0.6)
+skew = Vector2(-2, 0)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -27,7 +25,8 @@ content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(0.78066295, 0.78066295, 0.0067243436, 0.4)
+bg_color = Color(1, 1, 1, 0.4)
+skew = Vector2(-2, 0)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -41,7 +40,8 @@ content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-bg_color = Color(5.721356, 5.721356, 0, 0.7490196)
+bg_color = Color(5.7210007, 5.7210007, 5.7210007, 0.749)
+skew = Vector2(-2, 0)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -58,8 +58,8 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
-theme_override_icons/grabber = SubResource("ImageTexture_b5f6u")
-theme_override_icons/grabber_highlight = SubResource("ImageTexture_tqoya")
+theme_override_icons/grabber = ExtResource("1_rwph5")
+theme_override_icons/grabber_highlight = ExtResource("1_rwph5")
 theme_override_icons/grabber_disabled = SubResource("ImageTexture_k65ib")
 theme_override_styles/slider = SubResource("StyleBoxFlat_wscrc")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_mswub")

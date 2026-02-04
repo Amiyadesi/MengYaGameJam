@@ -4,8 +4,10 @@ const ButtonShader := preload("uid://b3o26w6ijhf1i")
 
 @export var h_expend:float = 10
 @export var v_expend:float = 5
+@export var panel_style_box:StyleBox
 
 @onready var text_label: Label = $Label
+@onready var panel: Panel = $Panel
 
 
 var _exit_tween: Tween  # 退出动画的补间动画引用
@@ -15,6 +17,8 @@ var _center1 = Vector2(0.5, 0.5)  # 点击效果的中心点坐标
 var _center2 = Vector2(0.5, 0.5)  # 鼠标悬停效果的中心点坐标
 
 func _ready():
+	if panel_style_box != null:
+		panel.add_theme_stylebox_override("panel",panel_style_box)
 	text_label.text = text
 	text_label.add_theme_font_size_override("font_size",get_theme_font_size("font_size"))
 	text = ""

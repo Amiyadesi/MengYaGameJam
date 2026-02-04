@@ -1,10 +1,49 @@
 [gd_scene format=3 uid="uid://dp5yxxhdylcgd"]
 
+[ext_resource type="Shader" uid="uid://0540pddotvwe" path="res://resources/shader/gradient.gdshader" id="1_33sit"]
 [ext_resource type="Script" uid="uid://bimelmc1ce1b2" path="res://addons/simple-gui-transitions/transition.gd" id="1_bpec1"]
 [ext_resource type="Script" uid="uid://dn5cj2cuoig3w" path="res://scenes/UI/start_menu/menu.gd" id="1_jfj3e"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="2_53qya"]
+[ext_resource type="Texture2D" uid="uid://5i1m5718ln2w" path="res://assets/textures/bg/TopographicMap.png" id="2_k2vcw"]
+[ext_resource type="Texture2D" uid="uid://bq0sscn771bmd" path="res://assets/textures/main_menu/decoration/decoration2.png" id="3_3nmki"]
+[ext_resource type="Texture2D" uid="uid://c356tnirqxgfe" path="res://assets/textures/main_menu/decoration/decoration3.png" id="3_x0auv"]
+[ext_resource type="Texture2D" uid="uid://di0kkhkmq31u4" path="res://assets/textures/main_menu/button/button1.png" id="4_1l6ax"]
 [ext_resource type="Script" uid="uid://ga6tsawuscqf" path="res://scenes/UI/start_menu/thanks.gd" id="4_8tvmg"]
 [ext_resource type="Shader" uid="uid://7rkncgoeaxpa" path="res://resources/shader/blur.gdshader" id="5_8tvmg"]
+[ext_resource type="Texture2D" uid="uid://c46e2ahhyc3yn" path="res://assets/textures/main_menu/button/button2.png" id="5_vvofk"]
+[ext_resource type="Texture2D" uid="uid://xifvibr02m58" path="res://assets/textures/main_menu/button/button3.png" id="6_0ww2b"]
+[ext_resource type="Texture2D" uid="uid://bcuk3w0ivr8da" path="res://assets/textures/main_menu/character/1.png" id="6_3nmki"]
+[ext_resource type="Texture2D" uid="uid://chi82800rqda" path="res://assets/textures/main_menu/character/2.png" id="7_c1v5i"]
+[ext_resource type="Texture2D" uid="uid://cri2wb8ouwr7t" path="res://assets/textures/main_menu/character/3.png" id="8_36cfb"]
+[ext_resource type="Texture2D" uid="uid://buqakvsca500f" path="res://assets/textures/main_menu/character/4.png" id="9_bliiw"]
+[ext_resource type="Texture2D" uid="uid://clysjc6k6ps8b" path="res://assets/textures/main_menu/decoration/decoration1.png" id="11_c1v5i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_iudb8"]
+shader = ExtResource("1_33sit")
+shader_parameter/tiling = Vector2(1, 1)
+shader_parameter/speed = 0.03
+shader_parameter/direction = Vector2(1, -1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0pqk6"]
+texture = ExtResource("4_1l6ax")
+expand_margin_left = 40.0
+expand_margin_top = 20.0
+expand_margin_right = 40.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p6183"]
+texture = ExtResource("5_vvofk")
+expand_margin_left = 40.0
+expand_margin_top = 20.0
+expand_margin_right = 40.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gf8c3"]
+texture = ExtResource("6_0ww2b")
+expand_margin_left = 40.0
+expand_margin_top = 20.0
+expand_margin_right = 40.0
+expand_margin_bottom = 20.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s0hgc"]
 shader = ExtResource("5_8tvmg")
@@ -18,6 +57,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Bg" type="Control" parent="." unique_id=1677574279]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Bg" unique_id=233815217]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_iudb8")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_k2vcw")
+
+[node name="TextureRect3" type="TextureRect" parent="Bg" unique_id=727728072]
+texture_repeat = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_3nmki")
+
+[node name="TextureRect2" type="TextureRect" parent="Bg" unique_id=1626859125]
+texture_repeat = 2
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -828.0
+offset_top = -540.0
+offset_bottom = 540.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_x0auv")
 
 [node name="Menu" type="Control" parent="." unique_id=830439009]
 layout_mode = 1
@@ -49,20 +129,48 @@ grow_horizontal = 2
 theme_override_font_sizes/font_size = 107
 text = "几何光点"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Menu" unique_id=1053198052]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -148.0
-offset_top = -203.0
-offset_right = 148.0
-offset_bottom = 405.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 60
+[node name="TextureRect" type="TextureRect" parent="Menu" unique_id=1862671564]
+layout_mode = 0
+offset_left = 845.0
+offset_top = 123.0
+offset_right = 1070.0
+offset_bottom = 365.0
+texture = ExtResource("6_3nmki")
+
+[node name="TextureRect2" type="TextureRect" parent="Menu" unique_id=503598445]
+layout_mode = 0
+offset_left = 1074.0
+offset_top = 37.0
+offset_right = 1341.0
+offset_bottom = 279.0
+texture = ExtResource("7_c1v5i")
+
+[node name="TextureRect4" type="TextureRect" parent="Menu" unique_id=624127712]
+layout_mode = 0
+offset_left = 1337.0
+offset_top = 120.0
+offset_right = 1568.0
+offset_bottom = 362.0
+texture = ExtResource("8_36cfb")
+
+[node name="TextureRect5" type="TextureRect" parent="Menu" unique_id=478330838]
+layout_mode = 0
+offset_left = 1583.0
+offset_top = 66.0
+offset_right = 1821.0
+offset_bottom = 308.0
+texture = ExtResource("9_bliiw")
+
+[node name="TextureRect6" type="TextureRect" parent="Menu" unique_id=2132575407]
+texture_repeat = 2
+layout_mode = 0
+offset_left = 918.0
+offset_top = 85.0
+offset_right = 2838.0
+offset_bottom = 85.0
+texture = ExtResource("11_c1v5i")
+expand_mode = 1
+stretch_mode = 2
 
 [node name="Start" parent="Menu" unique_id=1318297190 instance=ExtResource("2_53qya")]
 unique_name_in_owner = true
@@ -72,15 +180,16 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 812.0
-offset_top = 337.0
-offset_right = 1108.0
-offset_bottom = 444.0
+offset_left = 1216.0
+offset_top = 545.0
+offset_right = 1512.0
+offset_bottom = 652.0
 grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 72
+panel_style_box = SubResource("StyleBoxTexture_0pqk6")
 
 [node name="Setting" parent="Menu" unique_id=1053808141 instance=ExtResource("2_53qya")]
 unique_name_in_owner = true
@@ -90,16 +199,17 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 812.0
-offset_top = 504.0
-offset_right = 1108.0
-offset_bottom = 611.0
+offset_left = 1168.0
+offset_top = 715.0
+offset_right = 1464.0
+offset_bottom = 822.0
 grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 72
 text = "设置游戏"
+panel_style_box = SubResource("StyleBoxTexture_p6183")
 
 [node name="Quit" parent="Menu" unique_id=670259971 instance=ExtResource("2_53qya")]
 unique_name_in_owner = true
@@ -109,29 +219,30 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 812.0
-offset_top = 671.0
-offset_right = 1108.0
-offset_bottom = 778.0
+offset_left = 1086.0
+offset_top = 907.0
+offset_right = 1382.0
+offset_bottom = 1014.0
 grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 72
 text = "退出游戏"
+panel_style_box = SubResource("StyleBoxTexture_gf8c3")
 
 [node name="Thanks" parent="Menu" unique_id=770851587 instance=ExtResource("2_53qya")]
 unique_name_in_owner = true
-layout_mode = 0
+layout_mode = 1
 anchors_preset = 0
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 812.0
-offset_top = 838.0
-offset_right = 1108.0
-offset_bottom = 945.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 296.0
+offset_bottom = 107.0
 grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
@@ -204,6 +315,7 @@ theme_override_font_sizes/font_size = 73
 text = "返回游戏"
 
 [node name="Empty" type="Control" parent="." unique_id=1061898774]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

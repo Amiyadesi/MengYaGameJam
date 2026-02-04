@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://dmi3xkp4wvnbq" path="res://scenes/UI/setting_screen/setting.gd" id="2_66e23"]
 [ext_resource type="Script" uid="uid://bimelmc1ce1b2" path="res://addons/simple-gui-transitions/transition.gd" id="3_6vt30"]
 [ext_resource type="PackedScene" uid="uid://cb6axu6gfb0n" path="res://scenes/UI/setting_screen/volume_slider.tscn" id="4_66e23"]
+[ext_resource type="Texture2D" uid="uid://dcavsd16q35ye" path="res://assets/textures/setting/setting_base/setting_board.png" id="4_rqixo"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="5_6vt30"]
+[ext_resource type="Texture2D" uid="uid://ju03221x26h1" path="res://assets/textures/setting/setting_base/ball_big.png" id="5_oiv86"]
+[ext_resource type="Texture2D" uid="uid://bhclvxv5jihap" path="res://assets/textures/setting/setting_base/ball_small.png" id="6_v0f0o"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_en7jn"]
 shader = ExtResource("1_vgull")
@@ -89,9 +92,10 @@ autoplay = &"in"
 
 [node name="Setting" type="Control" parent="." unique_id=2030408754]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_left = 0.2
+anchor_top = 0.2
+anchor_right = 0.8
+anchor_bottom = 0.8
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_66e23")
@@ -104,6 +108,31 @@ duration = 0.2
 layout = NodePath("..")
 layout_id = "set"
 metadata/_custom_type_script = "uid://bimelmc1ce1b2"
+
+[node name="TextureRect" type="TextureRect" parent="Setting" unique_id=1764692725]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_rqixo")
+
+[node name="TextureRect2" type="TextureRect" parent="Setting" unique_id=1760243512]
+layout_mode = 0
+offset_left = 1052.0
+offset_top = -140.0
+offset_right = 1302.0
+offset_bottom = 104.0
+texture = ExtResource("5_oiv86")
+
+[node name="TextureRect3" type="TextureRect" parent="Setting" unique_id=1828892647]
+layout_mode = 0
+offset_left = -140.0
+offset_top = 556.0
+offset_right = 52.0
+offset_bottom = 748.0
+texture = ExtResource("6_v0f0o")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Setting" unique_id=1082381509]
 layout_mode = 1
