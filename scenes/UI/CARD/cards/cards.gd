@@ -25,7 +25,7 @@ var stiffness = 1200 #刚度
 
 @export var cardCurrentState:cardState=cardState.following
 var nextState:cardState
-@export var follow_target:Node
+@export var follow_target:CanvasItem
 var target_rotation: float = 0.0  # 目标旋转角度
 var rotation_speed: float = 8.0  # 旋转速度
 
@@ -46,11 +46,10 @@ func state_machine(delta: float):
 		
 		cardState.following:
 			if follow_target!=null:
-				var target_position=follow_target.global_position
-				var displacement = target_position - global_position
+				var target_position = follow_target.global_position
+				# 让卡牌的中心跟随目标点
+				var displacement = target_position - (global_position + size / 2.0)
 				var force = displacement * stiffness
-				var rotation_offset = abs(target_rotation) * size.y * 0.5  # 0.3是调整系数，可根据需要修改
-				target_position.y += rotation_offset
 				velocity += force * delta
 				velocity *= (1.0 - damping)
 				global_position += velocity * delta

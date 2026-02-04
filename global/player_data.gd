@@ -6,5 +6,5 @@ extends Node
 
 func _ready() -> void:
 	var test_card_resource = preload("res://resources/card_resourse/0.tres")
-	for i in range(4):
+	for i in range(10):
 		card_pile.append(test_card_resource)

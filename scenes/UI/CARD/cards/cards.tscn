@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/card/cards/cards.gd" id="1_k6wyi"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_xchjj"]
+[ext_resource type="Texture2D" uid="uid://dcufuohuao1nf" path="res://assets/textures/card/7E4F1451A2402D287EE3D7F60A9426C8.png" id="2_tgloh"]
 
-[node name="cards2" type="Control" unique_id=671108989]
+[node name="cards3" type="Control" unique_id=671108989]
 custom_minimum_size = Vector2(170, 250)
 layout_mode = 3
 anchors_preset = 0
@@ -20,18 +21,22 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -10.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="cardBottom" type="TextureRect" parent="cardFace" unique_id=528364129]
 custom_minimum_size = Vector2(160, 240)
 layout_mode = 1
-offset_left = 5.0
-offset_top = 5.0
-offset_right = 165.0
-offset_bottom = 245.0
+offset_top = 3.999999
+offset_right = 160.0
+offset_bottom = 244.0
+scale = Vector2(1.165, 1.165)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_tgloh")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 5
 
 [node name="cost" type="Label" parent="cardFace" unique_id=237180580]
 custom_minimum_size = Vector2(30, 30)
