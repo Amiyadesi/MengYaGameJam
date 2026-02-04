@@ -1,3 +1,4 @@
+class_name CradResource
 extends Node
 
 @export_enum("点","线","三角形","四边形","环") var attribute:String

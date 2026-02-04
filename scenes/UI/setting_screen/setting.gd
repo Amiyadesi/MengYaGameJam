@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 
 
 func _update_ellipse_orbit(delta: float) -> void:
-	var center :=center_point.global_position
+	var center := center_point.global_position
 	
 	# 根据顺逆时针方向更新角度
 	var direction := -1.0 if clockwise else 1.0
@@ -62,12 +62,12 @@ func _update_ellipse_orbit(delta: float) -> void:
 	# 计算椭圆轨迹上的位置并更新 texture_rect_2
 	if texture_rect_2:
 		var pos_2 := _get_ellipse_position(center, _angle_rect_2)
-		texture_rect_2.position = pos_2 - texture_rect_2.size / 2.0
+		texture_rect_2.global_position = pos_2 - texture_rect_2.size / 2.0
 	
 	# 计算椭圆轨迹上的位置并更新 texture_rect_3
 	if texture_rect_3:
 		var pos_3 := _get_ellipse_position(center, _angle_rect_3)
-		texture_rect_3.position = pos_3 - texture_rect_3.size / 2.0
+		texture_rect_3.global_position = pos_3 - texture_rect_3.size / 2.0
 
 
 func _get_ellipse_position(center: Vector2, angle: float) -> Vector2:

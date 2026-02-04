@@ -123,6 +123,8 @@ anchor_bottom = 0.8
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_66e23")
+ellipse_width = 700.0
+ellipse_height = 600.0
 
 [node name="TextureRect" type="TextureRect" parent="Setting" unique_id=1764692725]
 layout_mode = 1
