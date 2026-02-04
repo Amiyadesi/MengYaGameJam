@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://g2vw5hdf288l" path="res://scenes/UI/battle/card_repos.gd" id="6_nfyn2"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="6_xv4r0"]
 [ext_resource type="Script" uid="uid://bn3mhlgh8sta1" path="res://scenes/UI/battle/buff_panel.gd" id="7_qhfc1"]
+[ext_resource type="PackedScene" uid="uid://611q2ndof75l" path="res://scenes/UI/CARD/cards/cards.tscn" id="10_i5p17"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_smeqk"]
 shader = ExtResource("1_0xyfg")
@@ -436,3 +437,17 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 65
 text = "返回"
+
+[node name="cards" parent="." unique_id=641939988 instance=ExtResource("10_i5p17")]
+layout_mode = 0
+offset_left = 642.0
+offset_top = 649.0
+offset_right = 812.0
+offset_bottom = 899.0
+
+[node name="cards2" parent="." unique_id=671108989 instance=ExtResource("10_i5p17")]
+layout_mode = 0
+offset_left = 907.0
+offset_top = 649.0
+offset_right = 1077.0
+offset_bottom = 899.0

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cj7oikkqtntyt"]
+
+[ext_resource type="Script" uid="uid://bdpk4t1q407o3" path="res://scenes/UI/CARD/playerSide/cardPile/card_pile.gd" id="1_nuxux"]
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="2_eplbv"]
+
+[node name="cardPile" type="Control" unique_id=867072039]
+custom_minimum_size = Vector2(170, 250)
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 169.0
+offset_bottom = 249.0
+size_flags_vertical = 4
+script = ExtResource("1_nuxux")
+metadata/_edit_horizontal_guides_ = [5.0]
+metadata/_edit_vertical_guides_ = [5.0, 55.0]
+
+[node name="cardBack" type="TextureRect" parent="." unique_id=1348005094]
+custom_minimum_size = Vector2(160, 240)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_eplbv")
+expand_mode = 1

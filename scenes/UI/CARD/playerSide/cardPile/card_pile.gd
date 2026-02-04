@@ -1,0 +1,20 @@
+extends Control
+
+class_name CardPile
+
+var pile:Array[CardResourse]
+@onready var card_back: TextureRect = $cardBack
+
+
+func _ready() -> void:
+	pile.clear()
+	pile.append_array(PlayerData.card_pile)
+
+
+func _physics_process(_delta: float) -> void:
+	check_pile()
+
+
+func check_pile():
+	if pile.is_empty():
+		card_back.hide()

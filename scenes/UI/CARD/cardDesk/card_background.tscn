@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cwyrn68nbjrr0"]
+
+[node name="cardBackground" type="Control"]
+custom_minimum_size = Vector2(170, 250)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 110.0
+offset_bottom = 160.0

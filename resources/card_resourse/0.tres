@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CardResourse" format=3 uid="uid://mv12k1cal23l"]
+
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_oo2iv"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
+
+[sub_resource type="Gradient" id="Gradient_0eypf"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2x8qa"]
+gradient = SubResource("Gradient_0eypf")
+
+[resource]
+script = ExtResource("1_owrbs")
+name = "GO DOT"
+cost = 6
+bottom = SubResource("GradientTexture2D_2x8qa")
+image = ExtResource("1_oo2iv")
+attribute_texture = ExtResource("1_oo2iv")
+description = "炒鸡强力的牌"
+attribute_type = "点"
+type = "攻击"
+quality = "传说"
+metadata/_custom_type_script = "uid://06fc3tr82g3l"
