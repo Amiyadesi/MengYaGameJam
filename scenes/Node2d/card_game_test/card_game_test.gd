@@ -134,7 +134,7 @@ func stage_machine():
 					pass
 				
 				gameStage.enemy:
-					pass
+					print("敌人的回合")
 		
 			current_stage = next_stage
 		
@@ -145,6 +145,8 @@ func stage_machine():
 			pass
 		
 		gameStage.start:
+			print("我的回合开始，抽卡")
+			get_card_from_pile(1)
 			
 			############
 			
@@ -172,6 +174,39 @@ func stage_change(_next_stage:gameStage)->void:
 	current_stage = gameStage.change 
 
 
+@export var draw_pile:CardPile
+@export var card_desk:CardDesk
+
+func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡牌的坐标
+	var cardToAdd
+
+	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as card
+	
+	cardToAdd.cardResourse = cardresourse
+
+	cardToAdd.initCard()
+	 
+	cardToAdd.global_position = appearPos.global_position
+	cardToAdd.z_index = 10
+	to_desk.add_card(cardToAdd)
+
+	return cardToAdd
+
+
+
+
+func get_card_from_pile(quantity:int):
+	for i in range(quantity):
+		if draw_pile.pile.size() > 0 and card_desk.card_count() < 5:
+			var pile = draw_pile.pile
+			var count = pile.size()
+			var a = randi_range(0,count-1)
+			var card_resource = pile[a]
+			add_new_card(card_resource,card_desk,draw_pile)
+			draw_pile.pile.remove_at(a)
+
+
+
 func _on_p_stage_finish() -> void:
 	if current_stage == gameStage.during:
 		stage_change(gameStage.over)
@@ -182,9 +217,9 @@ func _on_e_stage_finish() -> void:
 		stage_change(gameStage.start)
 
 
-func _on_button_button_up() -> void:
+func _on_button_button_up() -> void:#测试用
 	p_stageFinish.emit()
 
 
-func _on_button_2_button_up() -> void:
+func _on_button_2_button_up() -> void:#测试用
 	e_stageFinish.emit()

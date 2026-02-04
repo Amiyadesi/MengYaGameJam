@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cyfjoegmychqu"]
+
+[ext_resource type="Script" uid="uid://c87e61bdlbgqp" path="res://scenes/UI/CARD/cardDesk/card_desk.gd" id="1_o3q0o"]
+
+[sub_resource type="Gradient" id="Gradient_5enbd"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kotnf"]
+gradient = SubResource("Gradient_5enbd")
+
+[node name="cardDesk" type="Control" unique_id=1799461404 groups=["cardDropable"]]
+custom_minimum_size = Vector2(850, 250)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 550.0
+offset_bottom = 160.0
+script = ExtResource("1_o3q0o")
+metadata/_edit_vertical_guides_ = [550.0]
+metadata/_edit_horizontal_guides_ = [160.0]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1037838773]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_kotnf")
+
+[node name="cardPoiDeck" type="HBoxContainer" parent="." unique_id=492325755]
+custom_minimum_size = Vector2(850, 250)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="cardWareHouse" type="Control" parent="." unique_id=823562146]
+custom_minimum_size = Vector2(850, 250)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
