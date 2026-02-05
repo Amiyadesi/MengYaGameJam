@@ -3,13 +3,13 @@ extends Control
 class_name Card
 var preDeck:CardDesk
 
+@onready var light: ColorRect = $cardFace/ColorRect
 @onready var card_bottom: TextureRect = $cardFace/cardBottom
 @onready var cost: Label = $cardFace/cost
 @onready var name_lable: Label = $cardFace/name
 @onready var card_image: TextureRect = $cardFace/cardImage
 @onready var attribute_texture: TextureRect = $cardFace/attributeTexture
 @onready var description: Label = $cardFace/description
-@onready var pick_button: Button = $Button
 
 func _physics_process(delta: float) -> void:
 	state_machine(delta)
@@ -34,11 +34,16 @@ var nextState:cardState
 @export var follow_target:CanvasItem
 var target_rotation: float = 0.0  # 目标旋转角度
 var rotation_speed: float = 8.0  # 旋转速度
+var is_mouse_enter:bool
 
 var oppo
 
 func _ready() -> void:
 	oppo = get_tree().get_first_node_in_group("opponent")
+	mouse_entered.connect(func(): is_mouse_enter = true)
+	mouse_exited.connect(func(): is_mouse_enter = false)
+	
+	
 
 func state_machine(delta: float):
 	match cardCurrentState:
@@ -174,4 +179,16 @@ func draw_card(resource: CardResource = null) -> void:
 	type = resource.type
 	quality = resource.quality
 
-	
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == 1:
+			if Rect2(global_position,size*scale).has_point(event.global_position):
+				if event.pressed:
+					_on_button_button_down()
+					get_viewport().set_input_as_handled()
+				else:
+					_on_button_button_up()
+					get_viewport().set_input_as_handled()
+					

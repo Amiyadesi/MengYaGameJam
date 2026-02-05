@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://di3wsqumh2v5g"]
 
 [ext_resource type="Script" uid="uid://dmi3xkp4wvnbq" path="res://scenes/UI/setting_screen/setting.gd" id="2_66e23"]
-[ext_resource type="Shader" uid="uid://bc5kimb8pccw1" path="res://scenes/UI/start_menu/dissolve.gdshader" id="3_dsexh"]
+[ext_resource type="Shader" uid="uid://bc5kimb8pccw1" path="res://resources/shader/dissolve.gdshader" id="3_dsexh"]
 [ext_resource type="PackedScene" uid="uid://cb6axu6gfb0n" path="res://scenes/UI/setting_screen/volume_slider.tscn" id="4_66e23"]
 [ext_resource type="Texture2D" uid="uid://cqak5qywhs2e1" path="res://assets/textures/dissolve_tex/7.png" id="4_dsexh"]
 [ext_resource type="Texture2D" uid="uid://dcavsd16q35ye" path="res://assets/textures/setting/setting_base/setting_board.png" id="4_rqixo"]
@@ -327,9 +327,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -28.0
-offset_top = 149.0
+offset_top = 179.0
 offset_right = 28.0
-offset_bottom = 203.0
+offset_bottom = 233.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_rqixo")

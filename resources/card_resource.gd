@@ -1,4 +1,4 @@
-extends Resource
+extends GameResource
 
 class_name CardResource
 

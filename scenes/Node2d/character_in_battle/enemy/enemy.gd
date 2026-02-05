@@ -2,7 +2,7 @@ extends CharacterBattle
 
 class_name EnemyBattle
 
-@export var resource:EnemyBattleResourse
+@export var resource:EnemyBattleResource
 
 @export var texture:Sprite2D
 
@@ -35,6 +35,7 @@ func init_enemy() -> void:
 
 func on_action() -> void :
 	################################
+	
 	print(self,"行动")
 	await get_tree().create_timer(5).timeout
 	actionFinish.emit()

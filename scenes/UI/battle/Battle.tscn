@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ur71muth05s8"]
 
 [ext_resource type="Shader" uid="uid://0540pddotvwe" path="res://resources/shader/gradient.gdshader" id="1_0xyfg"]
+[ext_resource type="Script" uid="uid://ds0bai4pdc5ag" path="res://scenes/UI/battle/battle_manager.gd" id="1_hs3jp"]
 [ext_resource type="Script" uid="uid://cheie2th8imwp" path="res://scenes/UI/battle/battle.gd" id="1_i5p17"]
 [ext_resource type="Texture2D" uid="uid://5i1m5718ln2w" path="res://assets/textures/bg/TopographicMap.png" id="1_myoqd"]
 [ext_resource type="Texture2D" uid="uid://vxxblnb7ph58" path="res://assets/textures/bg/point.png" id="2_myoqd"]
@@ -12,6 +13,8 @@
 [ext_resource type="PackedScene" uid="uid://cj7oikkqtntyt" path="res://scenes/UI/card/playerSide/cardPile/card_pile.tscn" id="7_2whjk"]
 [ext_resource type="Script" uid="uid://bn3mhlgh8sta1" path="res://scenes/UI/battle/buff_panel.gd" id="7_qhfc1"]
 [ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/card/cardDesk/card_desk.tscn" id="12_2t1a0"]
+[ext_resource type="PackedScene" uid="uid://de1crv03hjw6m" path="res://scenes/UI/card/cards/display_card.tscn" id="13_2t1a0"]
+[ext_resource type="Script" uid="uid://c5e83vvcyvcfh" path="res://scenes/UI/battle/chose_screen.gd" id="13_p2lit"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_smeqk"]
 shader = ExtResource("1_0xyfg")
@@ -81,13 +84,168 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="Battle" type="Control" unique_id=286124714]
+[sub_resource type="Animation" id="Animation_2whjk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Battle:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Battle:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ChoseScreen/DisplayCard:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(96, 162)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ChoseScreen/DisplayCard2:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(710, 162)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ChoseScreen/DisplayCard3:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1324, 162)]
+}
+
+[sub_resource type="Animation" id="Animation_1sqo7"]
+resource_name = "enter_2"
+
+[sub_resource type="Animation" id="Animation_2t1a0"]
+resource_name = "enter"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChoseScreen/DisplayCard:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(96, 162)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ChoseScreen/DisplayCard2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(710, 162)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ChoseScreen/DisplayCard3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.2),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1324, 162)]
+}
+
+[sub_resource type="Animation" id="Animation_j71yo"]
+resource_name = "exit_2"
+
+[sub_resource type="Animation" id="Animation_p2lit"]
+resource_name = "exit"
+
+[sub_resource type="Animation" id="Animation_hs3jp"]
+resource_name = "in_battle"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Battle:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Battle:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cwoni"]
+resource_name = "out_battle"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1sqo7"]
+_data = {
+&"RESET": SubResource("Animation_2whjk"),
+&"enter_2": SubResource("Animation_1sqo7"),
+&"enter_3": SubResource("Animation_2t1a0"),
+&"exit_2": SubResource("Animation_j71yo"),
+&"exit_3": SubResource("Animation_p2lit"),
+&"in_battle": SubResource("Animation_hs3jp"),
+&"out_battle": SubResource("Animation_cwoni")
+}
+
+[node name="BattleManager" type="Control" unique_id=286124714]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_hs3jp")
 
 [node name="BG" type="Control" parent="." unique_id=2113820903]
 layout_mode = 1
@@ -119,7 +277,15 @@ texture = ExtResource("2_myoqd")
 expand_mode = 1
 script = ExtResource("4_smeqk")
 
-[node name="Battle" type="CanvasLayer" parent="." unique_id=1763230782 node_paths=PackedStringArray("player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
+[node name="Battle" type="Control" parent="." unique_id=558270698 node_paths=PackedStringArray("player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_i5p17")
 player_spawn_point = NodePath("PlayerPoint")
 enemy_spawn_line = NodePath("Line2D")
@@ -127,6 +293,7 @@ draw_pile = NodePath("MarginContainer/cardPile")
 card_desk = NodePath("cardDesk")
 
 [node name="MarginContainer" type="MarginContainer" parent="Battle" unique_id=556323092]
+layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.8
 anchor_right = 0.12
@@ -151,6 +318,7 @@ visible = false
 layout_mode = 2
 
 [node name="EndRound" parent="Battle" unique_id=491107958 instance=ExtResource("4_6c35x")]
+layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -166,6 +334,7 @@ theme_override_font_sizes/font_size = 50
 text = "回合结束"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Battle" unique_id=1599568770]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -417,21 +586,25 @@ theme_override_font_sizes/font_size = 65
 text = "返回"
 
 [node name="cardDesk" parent="Battle" unique_id=1799461404 instance=ExtResource("12_2t1a0")]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.2
 anchor_top = 0.8
 anchor_right = 0.8
 anchor_bottom = 1.0
-offset_top = -38.0
-offset_right = 0.0
-offset_bottom = -4.0
+offset_left = 13.0
+offset_top = -59.0
+offset_right = 13.0
+offset_bottom = -25.0
 grow_horizontal = 2
 grow_vertical = 2
-sector_angle = 57.525
-sector_radius = 618.485
+mouse_filter = 2
+sector_angle = 60.0
+sector_radius = 1200.0
+card_spacing = 300.0
+center_offset = Vector2(450, 1500)
 
 [node name="PlayerPoint" type="Control" parent="Battle" unique_id=760725033]
-layout_mode = 3
 anchors_preset = 0
 offset_left = 326.0
 offset_top = 595.0
@@ -492,5 +665,67 @@ text = "返回"
 h_expend = 0.0
 v_expend = 0.0
 
-[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1823495299]
-visible = false
+[node name="ChoseScreen" type="CanvasLayer" parent="." unique_id=1823495299]
+script = ExtResource("13_p2lit")
+
+[node name="Control" type="Control" parent="ChoseScreen" unique_id=538197836]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Polygon2D" type="Polygon2D" parent="ChoseScreen" unique_id=653602259]
+position = Vector2(746, 0)
+color = Color(0.22352941, 1, 1, 1)
+polygon = PackedVector2Array(-2, -3, 437, -3, 218, 74)
+
+[node name="Control2" type="Control" parent="ChoseScreen" unique_id=929329855]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DisplayCard" parent="ChoseScreen" unique_id=842906495 instance=ExtResource("13_2t1a0")]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 96.0
+offset_top = 162.0
+offset_right = 596.0
+offset_bottom = 918.0
+size_flags_horizontal = 3
+
+[node name="DisplayCard2" parent="ChoseScreen" unique_id=1428532143 instance=ExtResource("13_2t1a0")]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 710.0
+offset_top = 162.0
+offset_right = 1210.0
+offset_bottom = 918.0
+size_flags_horizontal = 3
+
+[node name="DisplayCard3" parent="ChoseScreen" unique_id=1569667224 instance=ExtResource("13_2t1a0")]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 1324.0
+offset_top = 162.0
+offset_right = 1824.0
+offset_bottom = 918.0
+size_flags_horizontal = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=365659112]
+libraries/ = SubResource("AnimationLibrary_1sqo7")
+autoplay = &"in_battle"
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=192432335]
+color = Color(0.17129534, 0.17129537, 0.17129534, 1)
+blend_mode = 1

@@ -1,6 +1,6 @@
 extends Resource
 
-class_name EnemyBattleResourse
+class_name EnemyBattleResource
 
 @export var id:int
 @export var enemyName:String

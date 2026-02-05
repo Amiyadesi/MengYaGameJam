@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="2_53qya"]
 [ext_resource type="Texture2D" uid="uid://5i1m5718ln2w" path="res://assets/textures/bg/TopographicMap.png" id="2_k2vcw"]
 [ext_resource type="Texture2D" uid="uid://bq0sscn771bmd" path="res://assets/textures/main_menu/decoration/decoration2.png" id="3_3nmki"]
-[ext_resource type="Shader" uid="uid://bc5kimb8pccw1" path="res://scenes/UI/start_menu/dissolve.gdshader" id="3_bliiw"]
+[ext_resource type="Shader" uid="uid://bc5kimb8pccw1" path="res://resources/shader/dissolve.gdshader" id="3_bliiw"]
 [ext_resource type="Texture2D" uid="uid://di0kkhkmq31u4" path="res://assets/textures/main_menu/button/button1.png" id="4_1l6ax"]
 [ext_resource type="Script" uid="uid://bl1jpior4hjh8" path="res://scenes/UI/battle/bg_1.gd" id="4_3nmki"]
 [ext_resource type="Script" uid="uid://ga6tsawuscqf" path="res://scenes/UI/start_menu/thanks.gd" id="4_8tvmg"]
@@ -800,7 +800,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -0.0029296875
+offset_top = 300.0
+offset_bottom = 299.99707
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_36cfb")
@@ -813,9 +814,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 1080.0
+offset_top = 300.0
 offset_right = 0.00048828125
-offset_bottom = 1079.9983
+offset_bottom = 299.9983
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("7_iudb8")
@@ -878,36 +879,36 @@ metadata/_custom_type_script = "uid://bimelmc1ce1b2"
 [node name="TextureRect" type="TextureRect" parent="Menu" unique_id=1862671564]
 material = SubResource("ShaderMaterial_bliiw")
 layout_mode = 0
-offset_left = 845.0
+offset_left = 1546.0
 offset_top = 123.0
-offset_right = 1070.0006
+offset_right = 1771.0006
 offset_bottom = 365.0
 texture = ExtResource("6_3nmki")
 
 [node name="TextureRect2" type="TextureRect" parent="Menu" unique_id=503598445]
 material = SubResource("ShaderMaterial_bliiw")
 layout_mode = 0
-offset_left = 1074.0
+offset_left = 1555.0
 offset_top = 37.0
-offset_right = 1341.0
+offset_right = 1822.0
 offset_bottom = 279.0
 texture = ExtResource("7_c1v5i")
 
 [node name="TextureRect4" type="TextureRect" parent="Menu" unique_id=624127712]
 material = SubResource("ShaderMaterial_bliiw")
 layout_mode = 0
-offset_left = 1337.0
+offset_left = 1560.0
 offset_top = 120.0
-offset_right = 1568.0002
+offset_right = 1791.0002
 offset_bottom = 362.0
 texture = ExtResource("8_36cfb")
 
 [node name="TextureRect5" type="TextureRect" parent="Menu" unique_id=478330838]
 material = SubResource("ShaderMaterial_np5od")
 layout_mode = 0
-offset_left = 1583.0
+offset_left = 1359.0
 offset_top = 66.0
-offset_right = 1821.0
+offset_right = 1597.0
 offset_bottom = 308.0
 texture = ExtResource("9_bliiw")
 
@@ -940,10 +941,10 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 1216.0
-offset_top = 545.0
-offset_right = 1512.0001
-offset_bottom = 652.0001
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 296.00012
+offset_bottom = 107.00012
 grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
@@ -959,10 +960,10 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 1168.0
-offset_top = 715.0
-offset_right = 1464.0004
-offset_bottom = 822.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 296.00037
+offset_bottom = 107.0
 grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
@@ -979,10 +980,10 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 1086.0
-offset_top = 907.0
-offset_right = 1382.0006
-offset_bottom = 1014.00006
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 296.0006
+offset_bottom = 107.00006
 grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4

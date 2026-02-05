@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://de1crv03hjw6m"]
+
+[ext_resource type="Script" uid="uid://bofwxl5e3ecq1" path="res://scenes/UI/card/cards/display_card.gd" id="1_w8dvt"]
+[ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_heyws"]
+[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/ca.png" id="2_w8dvt"]
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="3_2xanq"]
+
+[sub_resource type="Gradient" id="Gradient_2xanq"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.95, 0.95, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dme1v"]
+gradient = SubResource("Gradient_2xanq")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_knknt"]
+shader = ExtResource("2_heyws")
+shader_parameter/mask_tex = SubResource("GradientTexture2D_dme1v")
+
+[sub_resource type="Environment" id="Environment_bkmeq"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 1.81
+
+[node name="DisplayCard" type="Control" unique_id=842906495]
+layout_mode = 3
+anchor_right = 0.377
+anchor_bottom = 1.0
+script = ExtResource("1_w8dvt")
+
+[node name="cardFace" type="Panel" parent="." unique_id=2093786420]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="cardFace" unique_id=1491087241]
+z_index = 100
+material = SubResource("ShaderMaterial_knknt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.000002
+offset_top = -36.0
+offset_right = -20.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.07, 1.07)
+color = Color(1.4900565, 0, 1.4900565, 1)
+
+[node name="cardBottom" type="TextureRect" parent="cardFace" unique_id=1893444041]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 240)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_w8dvt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="cardFace" unique_id=1742225480]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="cardFace/VBoxContainer" unique_id=181012089]
+layout_mode = 2
+
+[node name="cost" type="Label" parent="cardFace/VBoxContainer/HBoxContainer" unique_id=1856674927]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 80
+text = "6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="name" type="Label" parent="cardFace/VBoxContainer/HBoxContainer" unique_id=1247688997]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "吃我飘飘拳"
+horizontal_alignment = 1
+
+[node name="attributeTexture" type="TextureRect" parent="cardFace/VBoxContainer/HBoxContainer" unique_id=235350577]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+texture = ExtResource("3_2xanq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="cardFace/VBoxContainer" unique_id=131732048]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="cardImage" type="TextureRect" parent="cardFace/VBoxContainer" unique_id=50270889]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("3_2xanq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="description" type="RichTextLabel" parent="cardFace/VBoxContainer" unique_id=1767782660]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 75)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/normal_font_size = 80
+text = "炒鸡强力的牌"
+horizontal_alignment = 1
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="cardFace" unique_id=1044676233]
+environment = SubResource("Environment_bkmeq")

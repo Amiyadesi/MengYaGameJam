@@ -28,12 +28,12 @@ func _ready() -> void:
 
 func start() -> void:
 	for i in ver_lines.size():
-		ver_lines[i].set_verline_animation(true)
+		ver_lines[i].set_verline_animation(true,block_size)
 	for i in hor_lines.size():
-		hor_lines[i].set_horline_animation(true)
+		hor_lines[i].set_horline_animation(true,block_size)
 	
 func close() -> void:
 	for i in hor_lines.size():
-		hor_lines[i].set_verline_animation(false)
+		hor_lines[i].set_verline_animation(false,block_size)
 	for i in ver_lines.size():
-		ver_lines[i].set_horline_animation(false)
+		ver_lines[i].set_horline_animation(false,block_size)

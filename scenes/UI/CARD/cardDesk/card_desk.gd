@@ -55,9 +55,11 @@ func _update_card_fan_layout(cards: Array) -> void:
 		
 		# 根据旋转角度添加垂直补偿，让视觉上保持同一高度
 		# 旋转角度越大，向下补偿越多
-		var rotation_compensation = abs(rotation_angle) * 100.0  # 150.0是调整系数
+		var rotation_compensation = abs(rotation_angle) * 150.0  # 150.0是调整系数
 		if rotation_angle < 0:
 			y += rotation_compensation
+		else:
+			y -= rotation_compensation/10
 		
 		# 更新follow_target的位置
 		card.follow_target.global_position = Vector2(x, y)

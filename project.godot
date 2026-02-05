@@ -25,6 +25,7 @@ SaveManager="*uid://dxwhkqq1xh5th"
 GuiTransitions="*uid://lbwvyqfdnu7x"
 BuffManager="*uid://dgojtvabrc0uy"
 PlayerData="*uid://k7bocaik2b8e"
+GameEvent="*uid://cc60mh7q0coap"
 
 [display]
 
@@ -100,3 +101,4 @@ ui_scroll_down={
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+viewport/hdr_2d=true
