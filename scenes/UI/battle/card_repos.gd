@@ -17,8 +17,8 @@ func _ready() -> void:
 		i.queue_free()
 	for i in card_pile.pile:
 		var card :Card = CardScene.instantiate()
-		card.initCard(i)
 		card_container.add_child(card)
+		card.cardResourse = i
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

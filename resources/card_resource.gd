@@ -1,6 +1,6 @@
 extends Resource
 
-class_name CardResourse
+class_name CardResource
 
 
 @export var id:int

@@ -1,4 +1,4 @@
-extends Control
+extends CanvasLayer
 
 
 
@@ -48,7 +48,7 @@ func init_enemy_group(enemy_name_group:Array[String]) -> void:
 		var new_enemy:EnemyBattle = null
 		if enemy_name == "normal_enemy":
 			new_enemy = preload("res://scenes/Node2d/character_in_battle/enemy/enemy.tscn").instantiate() as EnemyBattle
-			new_enemy.resourse = preload("res://resources/enemy_battle_resourse/0.tres")
+			new_enemy.resource = preload("res://resources/enemy_battle_resourse/0.tres")
 			new_enemy.init_enemy()
 			add_child(new_enemy)
 			EnemyGroup.append(new_enemy)
@@ -184,13 +184,13 @@ func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡�
 
 	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
 	
-	cardToAdd.cardResourse = cardresourse
 
-	cardToAdd.initCard()
 	 
 	cardToAdd.global_position = appearPos.global_position
 	cardToAdd.z_index = 10
 	to_desk.add_card(cardToAdd)
+	cardToAdd.cardResourse = cardresourse
+	
 
 	return cardToAdd
 

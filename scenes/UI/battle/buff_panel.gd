@@ -17,11 +17,11 @@ func _process(delta: float) -> void:
 	pass
 
 func open() -> void:
-	visible = true
+	get_parent().visible = true
 	var tween = create_tween()
 	tween.tween_property(self,"position:y",0,.3).from(-180)
 
 func close() -> void:
 	var tween = create_tween()
 	tween.tween_property(self,"position:y",-180,.3)
-	tween.tween_callback(hide)
+	tween.tween_callback(get_parent().hide)

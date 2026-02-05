@@ -341,8 +341,8 @@ material = SubResource("ShaderMaterial_xxjb6")
 layout_mode = 0
 offset_left = 450.0
 offset_top = 177.0
-offset_right = 700.0005
-offset_bottom = 421.00006
+offset_right = 700.0
+offset_bottom = 421.00027
 texture = ExtResource("5_oiv86")
 
 [node name="TextureRect3" type="TextureRect" parent="Setting" unique_id=1828892647]
@@ -351,8 +351,9 @@ material = SubResource("ShaderMaterial_e4fl2")
 layout_mode = 0
 offset_left = 519.0
 offset_top = 431.0
-offset_right = 711.0001
-offset_bottom = 623.00055
+offset_right = 711.0
+offset_bottom = 623.00073
+scale = Vector2(0.1, 0.1)
 texture = ExtResource("6_v0f0o")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Setting" unique_id=1082381509]
@@ -363,9 +364,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -28.0
-offset_top = -24.0
+offset_top = 179.0
 offset_right = -28.0
-offset_bottom = -24.0
+offset_bottom = 179.0
 grow_horizontal = 2
 grow_vertical = 2
 

@@ -3,7 +3,13 @@ extends Control
 class_name Card
 var preDeck:CardDesk
 
-
+@onready var card_bottom: TextureRect = $cardFace/cardBottom
+@onready var cost: Label = $cardFace/cost
+@onready var name_lable: Label = $cardFace/name
+@onready var card_image: TextureRect = $cardFace/cardImage
+@onready var attribute_texture: TextureRect = $cardFace/attributeTexture
+@onready var description: Label = $cardFace/description
+@onready var pick_button: Button = $Button
 
 func _physics_process(delta: float) -> void:
 	state_machine(delta)
@@ -100,14 +106,38 @@ func _on_button_button_up() -> void:
 			return
 		preDeck.add_card(self)
 
-@export var cardResourse:CardResourse
+@export var cardResourse:CardResource: set = draw_card
 @export var cardid:int
-@export var cardName:String
-@export var cardCost:int
-@export var cardBottom:Texture2D
-@export var cardImage:Texture2D
-@export var cardAttributeTexture:Texture2D
-@export var cardDescription:String
+@export var cardName:String:
+	set(v):
+		if v == "": return
+		cardName = v
+		name_lable.text = cardName
+@export var cardCost:int:
+	set(v):
+		if v == 0: return
+		cardCost = v
+		cost.text = str(cardCost)
+@export var cardBottom:Texture2D:
+	set(v):
+		if v == null: return
+		cardBottom = v
+		card_bottom.texture = cardBottom
+@export var cardImage:Texture2D:
+	set(v):
+		if v == null: return
+		cardImage = v
+		card_image.texture = cardImage
+@export var cardAttributeTexture:Texture2D:
+	set(v):
+		if v == null: return
+		cardAttributeTexture = v
+		cardAttributeTexture.texture = cardAttributeTexture
+@export var cardDescription:String:
+	set(v):
+		if v == "": return
+		cardDescription = v
+		description.text = cardDescription
 
 
 @export_enum("点","线","三角形","四边形","环") var attribute_type:String
@@ -116,46 +146,32 @@ func _on_button_button_up() -> void:
 
 
 
-func initCard(append_resourse: CardResourse = null) -> void:
+
+func changeCard(append_resourse: CardResource = null) -> void:
 	add_to_group("card")
-	
-	
-	var resourse: CardResourse
-	if cardResourse != null:
-		resourse = cardResourse
-	elif append_resourse != null:
-		resourse = append_resourse
+	if append_resourse != null:
+		cardResourse = append_resourse
 	else:
 		print("读取资源空")
 		return
-	
-	cardid = resourse.id
-	cardName = resourse.name
-	cardCost = resourse.cost
-	cardBottom = resourse.bottom
-	cardImage = resourse.image
-	cardDescription = resourse.description
-	
-
-	attribute_type = resourse.attribute_type
-	type = resourse.type
-	quality = resourse.quality
 
 
 	cardCurrentState = cardState.following
 	
-	drawCard()
 
-var pickButton :Button
-
-
-func drawCard() -> void:
-	pickButton = $Button
+func draw_card(resource: CardResource = null) -> void:
+	if resource == null: return
 	
-	$cardFace/cardBottom.texture = cardBottom
-	$cardFace/cost.text = str(cardCost)
-	$cardFace/name.text = cardName
-	$cardFace/cardImage.texture = cardImage
-	$cardFace/attributeTexture.texture = cardAttributeTexture
-	$cardFace/description.text = cardDescription
+	cardid = resource.id
+	cardName = resource.name
+	cardCost = resource.cost
+	cardBottom = resource.bottom
+	cardImage = resource.image
+	cardDescription = resource.description
+	
+
+	attribute_type = resource.attribute_type
+	type = resource.type
+	quality = resource.quality
+
 	

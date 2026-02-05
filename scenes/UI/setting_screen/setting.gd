@@ -81,6 +81,6 @@ func _get_ellipse_position(center: Vector2, angle: float) -> Vector2:
 
 
 func exit() -> void:
-	animation_player.play_backwards("in")
+	animation_player.play("in",-1,-3)
 	await animation_player.animation_finished
 	get_parent().queue_free()

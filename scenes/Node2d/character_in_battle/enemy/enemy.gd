@@ -2,7 +2,7 @@ extends CharacterBattle
 
 class_name EnemyBattle
 
-@export var resourse:EnemyBattleResourse
+@export var resource:EnemyBattleResourse
 
 @export var texture:Sprite2D
 
@@ -17,14 +17,20 @@ var enemyName:String
 
 func _ready() -> void:
 	action.connect(on_action)
+	await  get_tree().create_timer(randf_range(0,1)).timeout
+	var tween =create_tween()
+	tween.set_loops()
+	tween.tween_property(self,"position:y",position.y-20,.5)
+	tween.tween_property(self,"position:y",position.y+20,.5)
+	
 
 func init_enemy() -> void:
-	id = resourse.id
-	enemyName = resourse.enemyName
-	texture.texture = resourse.enemyTexture
-	max_health = resourse.max_health
-	health = resourse.health
-	damage = resourse.damage
+	id = resource.id
+	enemyName = resource.enemyName
+	texture.texture = resource.enemyTexture
+	max_health = resource.max_health
+	health = resource.health
+	damage = resource.damage
 
 
 func on_action() -> void :

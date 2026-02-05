@@ -27,6 +27,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iudb8"]
 shader = ExtResource("1_33sit")
 shader_parameter/tiling = Vector2(1, 1)
+shader_parameter/alpha = 1.0
 shader_parameter/speed = 0.03
 shader_parameter/direction = Vector2(1, -1)
 
@@ -58,6 +59,7 @@ fill_to = Vector2(0.5, 0)
 shader = ExtResource("1_33sit")
 shader_parameter/gradient_tex = SubResource("GradientTexture2D_myoqd")
 shader_parameter/tiling = Vector2(0.6, 0.6)
+shader_parameter/alpha = 1.0
 shader_parameter/speed = 0.01
 shader_parameter/direction = Vector2(0, 1)
 
@@ -592,18 +594,6 @@ tracks/19/keys = {
 "update": 0,
 "values": [Vector2(0, 300), Vector2(0, 0)]
 }
-tracks/20/type = "value"
-tracks/20/imported = false
-tracks/20/enabled = true
-tracks/20/path = NodePath("Menu:modulate")
-tracks/20/interp = 1
-tracks/20/loop_wrap = true
-tracks/20/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 0,
-"values": []
-}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_36cfb"]
 _data = {
@@ -839,8 +829,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1502.0
 offset_top = 380.0
-offset_right = -11.998047
-offset_bottom = -299.98975
+offset_right = -11.996094
+offset_bottom = -299.99194
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("10_2fa30")
@@ -850,8 +840,8 @@ stretch_mode = 2
 layout_mode = 0
 offset_left = 459.0
 offset_top = 397.0
-offset_right = 935.00415
-offset_bottom = 876.011
+offset_right = 934.9934
+offset_bottom = 876.0126
 texture = ExtResource("9_np5od")
 expand_mode = 1
 
@@ -859,8 +849,8 @@ expand_mode = 1
 layout_mode = 0
 offset_left = 616.0
 offset_top = 29.0
-offset_right = 933.0149
-offset_bottom = 310.00153
+offset_right = 933.02356
+offset_bottom = 310.00415
 texture = ExtResource("10_0t7he")
 expand_mode = 1
 
@@ -890,7 +880,7 @@ material = SubResource("ShaderMaterial_bliiw")
 layout_mode = 0
 offset_left = 845.0
 offset_top = 123.0
-offset_right = 1070.0005
+offset_right = 1070.0006
 offset_bottom = 365.0
 texture = ExtResource("6_3nmki")
 
@@ -1079,8 +1069,10 @@ layout_mode = 1
 anchors_preset = 7
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -31.0
-offset_bottom = 0.0
+offset_left = -150.0
+offset_top = -122.0
+offset_right = 150.0
+offset_bottom = -13.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 73
 text = "返回游戏"

@@ -1,7 +1,7 @@
 extends Node
 
 
-@export var card_pile:Array[CardResourse] 
+@export var card_pile:Array[CardResource] 
 
 
 func _ready() -> void:

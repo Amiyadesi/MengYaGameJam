@@ -16,6 +16,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_smeqk"]
 shader = ExtResource("1_0xyfg")
 shader_parameter/tiling = Vector2(1, 1)
+shader_parameter/alpha = 1.0
 shader_parameter/speed = 0.03
 shader_parameter/direction = Vector2(1, -1)
 
@@ -32,6 +33,7 @@ fill_to = Vector2(0.5, 0)
 shader = ExtResource("1_0xyfg")
 shader_parameter/gradient_tex = SubResource("GradientTexture2D_myoqd")
 shader_parameter/tiling = Vector2(0.6, 0.6)
+shader_parameter/alpha = 1.0
 shader_parameter/speed = 0.03
 shader_parameter/direction = Vector2(0, 1)
 
@@ -79,20 +81,15 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="Battle" type="Control" unique_id=286124714 node_paths=PackedStringArray("player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
+[node name="Battle" type="Control" unique_id=286124714]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_i5p17")
-player_spawn_point = NodePath("PlayerPoint")
-enemy_spawn_line = NodePath("Line2D")
-draw_pile = NodePath("MarginContainer/cardPile")
-card_desk = NodePath("cardDesk")
 
-[node name="Control" type="Control" parent="." unique_id=2113820903]
+[node name="BG" type="Control" parent="." unique_id=2113820903]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -100,7 +97,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Bg2" type="TextureRect" parent="Control" unique_id=2145086503]
+[node name="Bg2" type="TextureRect" parent="BG" unique_id=2145086503]
 material = SubResource("ShaderMaterial_smeqk")
 layout_mode = 1
 anchors_preset = 15
@@ -110,7 +107,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_myoqd")
 
-[node name="Bg1" type="TextureRect" parent="Control" unique_id=2072337030]
+[node name="Bg1" type="TextureRect" parent="BG" unique_id=2072337030]
 material = SubResource("ShaderMaterial_24eft")
 layout_mode = 1
 anchors_preset = 15
@@ -122,8 +119,14 @@ texture = ExtResource("2_myoqd")
 expand_mode = 1
 script = ExtResource("4_smeqk")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=556323092]
-layout_mode = 1
+[node name="Battle" type="CanvasLayer" parent="." unique_id=1763230782 node_paths=PackedStringArray("player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
+script = ExtResource("1_i5p17")
+player_spawn_point = NodePath("PlayerPoint")
+enemy_spawn_line = NodePath("Line2D")
+draw_pile = NodePath("MarginContainer/cardPile")
+card_desk = NodePath("cardDesk")
+
+[node name="MarginContainer" type="MarginContainer" parent="Battle" unique_id=556323092]
 anchors_preset = -1
 anchor_top = 0.8
 anchor_right = 0.12
@@ -135,7 +138,7 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="CardRepos" parent="MarginContainer" unique_id=1318297190 instance=ExtResource("4_6c35x")]
+[node name="CardRepos" parent="Battle/MarginContainer" unique_id=1318297190 instance=ExtResource("4_6c35x")]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 51
@@ -143,12 +146,11 @@ text = "牌库"
 h_expend = 0.0
 v_expend = 0.0
 
-[node name="cardPile" parent="MarginContainer" unique_id=867072039 instance=ExtResource("7_2whjk")]
+[node name="cardPile" parent="Battle/MarginContainer" unique_id=867072039 instance=ExtResource("7_2whjk")]
 visible = false
 layout_mode = 2
 
-[node name="EndRound" parent="." unique_id=491107958 instance=ExtResource("4_6c35x")]
-layout_mode = 1
+[node name="EndRound" parent="Battle" unique_id=491107958 instance=ExtResource("4_6c35x")]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -163,8 +165,7 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 50
 text = "回合结束"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1599568770]
-layout_mode = 1
+[node name="VBoxContainer" type="VBoxContainer" parent="Battle" unique_id=1599568770]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -173,20 +174,20 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_constants/separation = -1
 
-[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=234766790]
+[node name="PanelContainer" type="PanelContainer" parent="Battle/VBoxContainer" unique_id=234766790]
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_smeqk")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=81825125]
+[node name="HBoxContainer" type="HBoxContainer" parent="Battle/VBoxContainer/PanelContainer" unique_id=81825125]
 layout_mode = 2
 
-[node name="Control2" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1518483458]
+[node name="Control2" type="Control" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1518483458]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="GlobalPoint" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=2047766158]
+[node name="GlobalPoint" type="Label" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer" unique_id=2047766158]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
@@ -194,11 +195,11 @@ theme_override_font_sizes/font_size = 50
 text = "全局点数:"
 vertical_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=12418794]
+[node name="HBoxContainer2" type="HBoxContainer" parent="Battle/VBoxContainer/PanelContainer" unique_id=12418794]
 layout_mode = 2
 alignment = 2
 
-[node name="BuffButton" parent="VBoxContainer/PanelContainer/HBoxContainer2" unique_id=1058575225 instance=ExtResource("4_6c35x")]
+[node name="BuffButton" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer2" unique_id=1058575225 instance=ExtResource("4_6c35x")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(126, 75)
 layout_mode = 2
@@ -207,33 +208,33 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 48
 text = "BUFF"
 
-[node name="Control3" type="Control" parent="VBoxContainer/PanelContainer/HBoxContainer2" unique_id=1094820601]
+[node name="Control3" type="Control" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer2" unique_id=1094820601]
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=568422488]
+[node name="VBoxContainer" type="VBoxContainer" parent="Battle/VBoxContainer/PanelContainer" unique_id=568422488]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="RoundLabel" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=1505401681]
+[node name="RoundLabel" type="Label" parent="Battle/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1505401681]
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "当前回合:"
 
-[node name="ScoreLabel" type="Label" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=741084829]
+[node name="ScoreLabel" type="Label" parent="Battle/VBoxContainer/PanelContainer/VBoxContainer" unique_id=741084829]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "当前分数:"
 horizontal_alignment = 1
 script = ExtResource("4_24eft")
 
-[node name="Control" type="Control" parent="VBoxContainer/PanelContainer/VBoxContainer" unique_id=49481523]
+[node name="Control" type="Control" parent="Battle/VBoxContainer/PanelContainer/VBoxContainer" unique_id=49481523]
 custom_minimum_size = Vector2(0, 5)
 layout_mode = 2
 
-[node name="CardRepos" type="Panel" parent="VBoxContainer" unique_id=1690056910 node_paths=PackedStringArray("card_pile")]
+[node name="CardRepos" type="Panel" parent="Battle/VBoxContainer" unique_id=1690056910 node_paths=PackedStringArray("card_pile")]
 visible = false
 z_index = 100
 layout_mode = 2
@@ -243,7 +244,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_nfyn2")
 script = ExtResource("6_nfyn2")
 card_pile = NodePath("../../MarginContainer/cardPile")
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/CardRepos" unique_id=132554641]
+[node name="ScrollContainer" type="ScrollContainer" parent="Battle/VBoxContainer/CardRepos" unique_id=132554641]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15
@@ -253,153 +254,153 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer/CardRepos/ScrollContainer" unique_id=1454538501]
+[node name="GridContainer" type="GridContainer" parent="Battle/VBoxContainer/CardRepos/ScrollContainer" unique_id=1454538501]
 layout_mode = 2
 theme_override_constants/h_separation = 172
 theme_override_constants/v_separation = 60
 columns = 5
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=487778125]
+[node name="TextureRect" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=487778125]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect2" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1112694925]
+[node name="TextureRect2" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1112694925]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect3" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=468208855]
+[node name="TextureRect3" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=468208855]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect4" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=20642600]
+[node name="TextureRect4" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=20642600]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect5" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=684497198]
+[node name="TextureRect5" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=684497198]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect6" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1026134462]
+[node name="TextureRect6" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1026134462]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect7" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=554078744]
+[node name="TextureRect7" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=554078744]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect8" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1885990301]
+[node name="TextureRect8" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1885990301]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect9" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1821231324]
+[node name="TextureRect9" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1821231324]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect10" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=741086063]
+[node name="TextureRect10" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=741086063]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect11" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1964876672]
+[node name="TextureRect11" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1964876672]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect12" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1796874093]
+[node name="TextureRect12" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1796874093]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect13" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=469750413]
+[node name="TextureRect13" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=469750413]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect14" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1160015669]
+[node name="TextureRect14" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1160015669]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect15" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=2049191084]
+[node name="TextureRect15" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=2049191084]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect16" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=879464071]
+[node name="TextureRect16" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=879464071]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect17" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1667320827]
+[node name="TextureRect17" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1667320827]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect18" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1158008076]
+[node name="TextureRect18" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1158008076]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect19" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=121404184]
+[node name="TextureRect19" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=121404184]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect20" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1346425085]
+[node name="TextureRect20" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1346425085]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect21" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=737939821]
+[node name="TextureRect21" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=737939821]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect22" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=38888776]
+[node name="TextureRect22" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=38888776]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect23" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1503442768]
+[node name="TextureRect23" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1503442768]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect24" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=2052186990]
+[node name="TextureRect24" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=2052186990]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect25" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1118328411]
+[node name="TextureRect25" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1118328411]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect26" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=78023980]
+[node name="TextureRect26" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=78023980]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect27" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=506272050]
+[node name="TextureRect27" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=506272050]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect28" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=146115141]
+[node name="TextureRect28" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=146115141]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect29" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=726309888]
+[node name="TextureRect29" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=726309888]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect30" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1434535908]
+[node name="TextureRect30" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1434535908]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect31" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=575998498]
+[node name="TextureRect31" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=575998498]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect32" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=597229023]
+[node name="TextureRect32" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=597229023]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect33" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=107566940]
+[node name="TextureRect33" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=107566940]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect34" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=779055887]
+[node name="TextureRect34" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=779055887]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="TextureRect35" type="TextureRect" parent="VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1305120313]
+[node name="TextureRect35" type="TextureRect" parent="Battle/VBoxContainer/CardRepos/ScrollContainer/GridContainer" unique_id=1305120313]
 layout_mode = 2
 texture = ExtResource("6_xv4r0")
 
-[node name="ReturnButton" parent="VBoxContainer/CardRepos" unique_id=243088589 instance=ExtResource("4_6c35x")]
+[node name="ReturnButton" parent="Battle/VBoxContainer/CardRepos" unique_id=243088589 instance=ExtResource("4_6c35x")]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -415,8 +416,7 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 65
 text = "返回"
 
-[node name="cardDesk" parent="." unique_id=1799461404 instance=ExtResource("12_2t1a0")]
-layout_mode = 1
+[node name="cardDesk" parent="Battle" unique_id=1799461404 instance=ExtResource("12_2t1a0")]
 anchors_preset = -1
 anchor_left = 0.2
 anchor_top = 0.8
@@ -430,18 +430,20 @@ grow_vertical = 2
 sector_angle = 57.525
 sector_radius = 618.485
 
-[node name="PlayerPoint" type="Control" parent="." unique_id=760725033]
+[node name="PlayerPoint" type="Control" parent="Battle" unique_id=760725033]
+layout_mode = 3
 anchors_preset = 0
 offset_left = 326.0
 offset_top = 595.0
 offset_right = 326.0
 offset_bottom = 595.0
 
-[node name="Line2D" type="Line2D" parent="." unique_id=551411097]
+[node name="Line2D" type="Line2D" parent="Battle" unique_id=551411097]
 position = Vector2(1286, 597)
 points = PackedVector2Array(-17, -4, 549, -8)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1186045232]
+visible = false
 
 [node name="BuffPanel" type="PanelContainer" parent="CanvasLayer" unique_id=1095517258]
 offset_top = -180.0
@@ -490,4 +492,5 @@ text = "返回"
 h_expend = 0.0
 v_expend = 0.0
 
-[editable path="cardDesk"]
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1823495299]
+visible = false
