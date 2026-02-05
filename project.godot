@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="几何光点"
-run/main_scene="uid://dp5yxxhdylcgd"
+run/main_scene="uid://m7meuxe2g2fu"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -45,6 +45,14 @@ enabled=PackedStringArray("res://addons/simple-gui-transitions/plugin.cfg")
 folder_colors={
 "res://scenes/UI/CARD/": "teal"
 }
+
+[global_group]
+
+cardDropable=""
+AimingArea=""
+CharacterBattle=""
+cardPile=""
+PlayerBattle=""
 
 [gui_transitions]
 

@@ -11,18 +11,20 @@ var preDeck:CardDesk
 @onready var attribute_texture: TextureRect = $cardFace/attributeTexture
 @onready var description: Label = $cardFace/description
 
+
 func _physics_process(delta: float) -> void:
 	state_machine(delta)
+
 
 
 enum cardState{
 	change,
 	following,
 	dragging,
+	aiming,
 	using,
 	covering
 	}
-
 
 
 var velocity = Vector2.ZERO
@@ -36,23 +38,32 @@ var target_rotation: float = 0.0  # 目标旋转角度
 var rotation_speed: float = 8.0  # 旋转速度
 var is_mouse_enter:bool
 
-var oppo
+var oppo:CharacterBattle
+var _player:CharacterBattle
+
 
 func _ready() -> void:
+<<<<<<< HEAD
 	oppo = get_tree().get_first_node_in_group("opponent")
 	mouse_entered.connect(func(): is_mouse_enter = true)
 	mouse_exited.connect(func(): is_mouse_enter = false)
 	
 	
+=======
+	_player = get_tree().get_first_node_in_group("PlayerBattle")
+>>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c
 
+
+@export var grabbing_position:Vector2
 func state_machine(delta: float):
 	match cardCurrentState:
 		cardState.change:
-			if nextState != cardState.covering:
-				pass
-
+			if nextState == cardState.using:
+				if _player == null:
+					print("卡牌",self,"未识别到玩家,发生错误")
+				else:
+					cardEffect.trigger(_player,oppo)
 			cardCurrentState = nextState
-		
 		
 		
 		cardState.following:
@@ -71,11 +82,24 @@ func state_machine(delta: float):
 
 		cardState.dragging:
 			var target_position = get_global_mouse_position() - size/2
-			global_position = global_position.lerp(target_position, 0.6)
-			# 拖拽时恢复竖直
+			if (target_position + size/2).y < grabbing_position.y:
+				global_position = global_position.lerp(grabbing_position - size/2,0.6)
+			else:
+				global_position = global_position.lerp(target_position, 0.6)
+				# 拖拽时恢复竖直
 			rotation = lerp_angle(rotation, 0.0, rotation_speed * delta)
 
 
+		cardState.aiming:
+			var target_position = get_global_mouse_position() - size/2
+			if (target_position + size/2).y < grabbing_position.y:
+				global_position = global_position.lerp(grabbing_position - size/2,0.6)
+			else:
+				global_position = global_position.lerp(target_position, 0.6)
+				# 拖拽时恢复竖直
+			rotation = lerp_angle(rotation, 0.0, rotation_speed * delta)
+			
+			
 			
 		cardState.covering:
 			$cardBack.show()
@@ -83,66 +107,82 @@ func state_machine(delta: float):
 
 		
 		cardState.using:
+			modulate.a -= 0.04#测试用
+			if modulate.a <= 0:
+				queue_free()
+			
 			pass
 
 
+func change_state(_next_state:cardState):
+	nextState = _next_state
+	cardCurrentState = cardState.change
+
+
 func _on_button_button_down() -> void:
-	if cardCurrentState != cardState.covering:
-		nextState = cardState.dragging
-		cardCurrentState = cardState.change
+	if cardCurrentState != cardState.covering and cardCurrentState != cardState.aiming:
+		change_state(cardState.dragging)
 		if follow_target != null:
 			follow_target.queue_free()
 
 
 func _on_button_button_up() -> void:
-	if cardCurrentState != cardState.covering:
-		var mouse_position = get_global_mouse_position()
-		var nodes = get_tree().get_nodes_in_group("usageZone")
-		for node in nodes:
-			if node.get_global_rect().has_point(mouse_position):
-				nextState = cardState.using
-				cardCurrentState = cardState.change
-				return
-	
-		nextState = cardState.following
-		cardCurrentState = cardState.change
+	if cardCurrentState == cardState.aiming:
+		change_state(cardState.using)
+		return
+		
+	if cardCurrentState != cardState.covering :
+		change_state(cardState.following)
 		if preDeck == null:
 			print(self,"无前置牌堆")
 			return
 		preDeck.add_card(self)
 
 @export var cardResourse:CardResource: set = draw_card
+
 @export var cardid:int
+
 @export var cardName:String:
 	set(v):
 		if v == "": return
 		cardName = v
 		name_lable.text = cardName
+
 @export var cardCost:int:
 	set(v):
 		if v == 0: return
 		cardCost = v
 		cost.text = str(cardCost)
+
 @export var cardBottom:Texture2D:
 	set(v):
 		if v == null: return
 		cardBottom = v
 		card_bottom.texture = cardBottom
+
 @export var cardImage:Texture2D:
 	set(v):
 		if v == null: return
 		cardImage = v
 		card_image.texture = cardImage
+
 @export var cardAttributeTexture:Texture2D:
 	set(v):
 		if v == null: return
 		cardAttributeTexture = v
 		cardAttributeTexture.texture = cardAttributeTexture
+
 @export var cardDescription:String:
 	set(v):
 		if v == "": return
 		cardDescription = v
 		description.text = cardDescription
+
+@export var cardEffect:CardEffect:
+	set(v):
+		if v == null: return
+		cardEffect = v
+
 
 
 @export_enum("点","线","三角形","四边形","环") var attribute_type:String
@@ -156,6 +196,7 @@ func changeCard(append_resourse: CardResource = null) -> void:
 	add_to_group("card")
 	if append_resourse != null:
 		cardResourse = append_resourse
+
 	else:
 		print("读取资源空")
 		return
@@ -178,6 +219,7 @@ func draw_card(resource: CardResource = null) -> void:
 	attribute_type = resource.attribute_type
 	type = resource.type
 	quality = resource.quality
+<<<<<<< HEAD
 
 
 
@@ -192,3 +234,31 @@ func _input(event: InputEvent) -> void:
 					_on_button_button_up()
 					get_viewport().set_input_as_handled()
 					
+=======
+	
+	cardEffect = resource.effect_script.new()
+	
+	connect_aiming_signal()
+
+
+func connect_aiming_signal():
+	var potential_targets = get_tree().get_nodes_in_group("CharacterBattle")
+	for target in potential_targets:
+		if target is CharacterBattle:
+			target.aimingArea.aiming.connect(check_aiming)
+			target.aimingArea.unaiming.connect(check_unaiming)
+	
+	
+func check_aiming(target:CharacterBattle):
+	if cardCurrentState == cardState.dragging:
+		oppo = target
+		change_state(cardState.aiming)
+
+
+func check_unaiming(target:CharacterBattle):
+	if oppo == target:
+		oppo = null
+
+	if cardCurrentState == cardState.aiming:
+		change_state(cardState.dragging)
+>>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c

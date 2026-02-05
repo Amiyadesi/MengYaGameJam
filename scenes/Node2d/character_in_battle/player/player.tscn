@@ -1,14 +1,19 @@
 [gd_scene format=3 uid="uid://cgnf63ardmmkv"]
 
 [ext_resource type="Script" uid="uid://bbubpjfv2k1bq" path="res://scenes/Node2d/character_in_battle/player/player.gd" id="1_ttpr5"]
+[ext_resource type="Script" uid="uid://we6tt8ggytti" path="res://scenes/Node2d/character_in_battle/aiming_area.gd" id="2_ttpr5"]
 
 [sub_resource type="Gradient" id="Gradient_5xlq6"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_ttpr5"]
 gradient = SubResource("Gradient_5xlq6")
 
-[node name="Player" type="CharacterBody2D" unique_id=486208590]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gssdi"]
+size = Vector2(65, 145)
+
+[node name="Player" type="CharacterBody2D" unique_id=486208590 node_paths=PackedStringArray("aimingArea") groups=["CharacterBattle"]]
 script = ExtResource("1_ttpr5")
+aimingArea = NodePath("AimingArea")
 
 [node name="texture" type="Sprite2D" parent="." unique_id=1902729799]
 position = Vector2(0, -72)
@@ -16,3 +21,11 @@ scale = Vector2(1, 2.2734375)
 texture = SubResource("GradientTexture2D_ttpr5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1173218989]
+
+[node name="AimingArea" type="Area2D" parent="." unique_id=807880253]
+script = ExtResource("2_ttpr5")
+metadata/_custom_type_script = "uid://we6tt8ggytti"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AimingArea" unique_id=1206625210]
+position = Vector2(-0.5, -72.5)
+shape = SubResource("RectangleShape2D_gssdi")

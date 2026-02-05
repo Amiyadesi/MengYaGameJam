@@ -3,12 +3,15 @@ extends CharacterBody2D
 class_name CharacterBattle
 
 
+@export var aimingArea:AimingArea
 
 
-@export var max_health:float = 100
-@onready var health: float = max_health:
+
+
+@export var max_health:int = 100
+@onready var health: int = max_health:
 	set(v):
-		v = clampf(v,0,max_health)
+		v = clampi(v,0,max_health)
 		if health == v:
 			return
 		health = v
@@ -20,6 +23,10 @@ var Strength:int = 0
 
 var Defense:int = 0
 
+
+
+func _ready() -> void:
+	add_to_group("CharacterBattle")
 
 
 func attack(target:CharacterBattle,value:int):

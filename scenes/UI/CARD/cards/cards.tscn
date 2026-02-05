@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://611q2ndof75l"]
 
-[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/card/cards/cards.gd" id="1_k6wyi"]
+[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/CARD/cards/cards.gd" id="1_k6wyi"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_xchjj"]
+<<<<<<< HEAD
 [ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_52jiq"]
 [ext_resource type="Texture2D" uid="uid://dcufuohuao1nf" path="res://assets/textures/card/card_bg.png" id="2_tgloh"]
 
@@ -23,6 +24,9 @@ shader_parameter/mask_tex = SubResource("GradientTexture2D_dme1v")
 background_mode = 3
 glow_enabled = true
 glow_intensity = 1.81
+=======
+[ext_resource type="Texture2D" uid="uid://dcufuohuao1nf" path="res://assets/textures/card/card_1.png" id="2_tgloh"]
+>>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c
 
 [node name="cards3" type="Control" unique_id=671108989]
 custom_minimum_size = Vector2(160, 240)
@@ -33,14 +37,27 @@ offset_bottom = 240.0
 scale = Vector2(1.5, 1.5)
 size_flags_vertical = 4
 script = ExtResource("1_k6wyi")
+grabbing_position = Vector2(960, 720)
 metadata/_edit_horizontal_guides_ = [0.0]
 
 [node name="cardFace" type="Panel" parent="." unique_id=683949581]
-custom_minimum_size = Vector2(100, 150)
+custom_minimum_size = Vector2(160, 240)
 layout_mode = 1
+<<<<<<< HEAD
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+=======
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -120.0
+offset_right = 80.0
+offset_bottom = 120.0
+>>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -63,15 +80,22 @@ color = Color(1.4900565, 0, 1.4900565, 1)
 [node name="cardBottom" type="TextureRect" parent="cardFace" unique_id=528364129]
 custom_minimum_size = Vector2(160, 240)
 layout_mode = 1
+<<<<<<< HEAD
 offset_left = -0.6666679
 offset_top = 3.9999983
 offset_right = 159.33333
 offset_bottom = 244.0
+=======
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+>>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c
 scale = Vector2(1.165, 1.165)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = ExtResource("2_tgloh")
 expand_mode = 1
-stretch_mode = 5
 
 [node name="cost" type="Label" parent="cardFace" unique_id=237180580]
 custom_minimum_size = Vector2(30, 30)
@@ -125,10 +149,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -35.0
-offset_top = 5.0
-offset_right = -5.0
-offset_bottom = 35.0
+offset_left = -37.0
+offset_top = 4.0
+offset_right = -7.0
+offset_bottom = 34.0
 grow_horizontal = 0
 texture = ExtResource("1_xchjj")
 expand_mode = 1
@@ -142,9 +166,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -60.0
-offset_top = -102.0
+offset_top = -94.0
 offset_right = 60.0
-offset_bottom = -27.0
+offset_bottom = -19.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)

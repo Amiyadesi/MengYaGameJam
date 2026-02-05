@@ -14,8 +14,10 @@ var id:int
 #enemytexture直接给节点
 var enemyName:String
 
+var _player:CharacterBattle
 
 func _ready() -> void:
+	_player = get_tree().get_first_node_in_group("PlayerBattle")
 	action.connect(on_action)
 	await  get_tree().create_timer(randf_range(0,1)).timeout
 	var tween =create_tween()
@@ -23,6 +25,11 @@ func _ready() -> void:
 	tween.tween_property(self,"position:y",position.y-20,.5)
 	tween.tween_property(self,"position:y",position.y+20,.5)
 	
+
+func _physics_process(_delta: float) -> void:
+	if health == 0:
+		queue_free()
+
 
 func init_enemy() -> void:
 	id = resource.id
@@ -35,8 +42,13 @@ func init_enemy() -> void:
 
 func on_action() -> void :
 	################################
-	
-	print(self,"行动")
+	print(self,"攻击了")
+	if _player == null:
+		print(self,"未找到player，发生错误")
+	else:
+		attack(_player,50)
+		print("Player还剩",_player.health,"点血")
+
 	await get_tree().create_timer(5).timeout
 	actionFinish.emit()
 
