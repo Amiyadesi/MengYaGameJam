@@ -2,7 +2,7 @@ shader_type canvas_item;
 
 uniform sampler2D gradient_tex;
 uniform vec2 tiling = vec2(1);
-uniform float speed = .03;
+uniform float speed = .01;
 uniform vec2 direction = vec2(0,-1.);
 
 void vertex() {
