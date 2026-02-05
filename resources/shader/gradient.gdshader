@@ -2,6 +2,7 @@ shader_type canvas_item;
 
 uniform sampler2D gradient_tex;
 uniform vec2 tiling = vec2(1);
+uniform float alpha:hint_range(0.0, 1.0, 0.01) = 1;
 uniform float speed = .03;
 uniform vec2 direction = vec2(0,-1.);
 
@@ -15,6 +16,7 @@ void fragment() {
 	vec4 origin_color = texture(TEXTURE,fract(uv));
 	vec4 gradient_color = texture(gradient_tex,UV);
 	COLOR = gradient_color*origin_color;
+	COLOR.a *= alpha;
 }
 
 //void light() {
