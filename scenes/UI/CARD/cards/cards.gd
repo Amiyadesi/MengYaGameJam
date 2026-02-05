@@ -39,7 +39,7 @@ var rotation_speed: float = 8.0  # 旋转速度
 var is_mouse_enter:bool
 
 var oppo:CharacterBattle
-var _player:CharacterBattle
+var _player:PlayerBattle
 
 
 func _ready() -> void:
@@ -122,14 +122,22 @@ func change_state(_next_state:cardState):
 
 func _on_button_button_down() -> void:
 	if cardCurrentState != cardState.covering and cardCurrentState != cardState.aiming:
-		
 		change_state(cardState.dragging)
-		
+
 
 
 func _on_button_button_up() -> void:
 	if cardCurrentState == cardState.aiming:
-		change_state(cardState.using)
+		if cardCost <= _player.expenses:
+			_player.expenses -= cardCost
+			print("player剩余费用:",_player.expenses)
+			change_state(cardState.using)
+
+
+		else:
+			print("费用不够")
+			change_state(cardState.following)
+			
 		return
 		
 	if cardCurrentState != cardState.covering :

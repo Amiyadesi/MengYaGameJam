@@ -69,8 +69,8 @@ libraries/ = SubResource("AnimationLibrary_h7xsr")
 autoplay = &"be_aimed"
 
 [node name="Label" type="Label" parent="." unique_id=72828685]
-visible = false
 modulate = Color(0, 0, 0, 1)
+z_index = 1
 offset_left = 107.0
 offset_top = -271.0
 offset_right = 220.00006

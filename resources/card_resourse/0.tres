@@ -9,7 +9,7 @@
 [resource]
 script = ExtResource("1_owrbs")
 name = "GO DOT"
-cost = 4
+cost = 3
 bottom = ExtResource("1_oo2iv")
 image = ExtResource("3_yiuhw")
 attribute_texture = ExtResource("1_2x8qa")

@@ -13,6 +13,7 @@ func _ready() -> void:
 #		print("aiming_area位置绑定错误")
 #	else:
 #		print("绑定成功")
+	animate_lable.hide()
  
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exit)

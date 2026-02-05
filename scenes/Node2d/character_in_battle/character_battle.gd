@@ -16,12 +16,14 @@ class_name CharacterBattle
 			return
 		health = v
 
+
 var damage:int = 0
 
 
-var Strength:int = 0
 
+var Strength:int = 0
 var Defense:int = 0
+var Dot:int = 0#类似毒伤扣毒
 
 
 
@@ -32,7 +34,7 @@ func _ready() -> void:
 func attack(target:CharacterBattle,value:int):
 	var new_value = value
 	if Strength > 0:
-		new_value = new_value * 1.5
+		new_value = new_value + Strength
 
 	target.under_attack(new_value)
 

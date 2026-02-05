@@ -2,6 +2,14 @@ extends CharacterBattle
 
 class_name PlayerBattle
 
+@export var max_expenses: int = 3#费用
+@onready var expenses: int = 0:
+	set(v):
+		v = clampi(v,0,max_expenses)
+		if expenses == v:
+			return
+		expenses = v
+
 
 func _ready() -> void:
 	add_to_group("PlayerBattle")
@@ -11,8 +19,8 @@ func _ready() -> void:
 	tween.set_loops()
 	tween.tween_property(self,"position:y",position.y-20,1)
 	tween.tween_property(self,"position:y",position.y+20,1)
-	
-	
+
+
 func _physics_process(_delta: float) -> void:
 	if health == 0:
-		queue_free()
+		queue_free()##################################################

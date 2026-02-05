@@ -45,7 +45,7 @@ func on_action() -> void :
 	if _player == null:
 		print(self,"未找到player，发生错误")
 	else:
-		attack(_player,50)
+		attack(_player,damage)
 		print("Player还剩",_player.health,"点血")
 
 	await get_tree().create_timer(5).timeout

@@ -144,7 +144,8 @@ func stage_machine():
 			pass
 		
 		gameStage.start:
-			print("我的回合开始，抽卡")
+			print("我的回合开始，回费,抽卡")
+			Player.expenses = Player.max_expenses
 			get_card_from_pile(1)
 			
 			############
@@ -163,7 +164,6 @@ func stage_machine():
 		
 		gameStage.enemy:
 			pass
-
 
 
 
@@ -195,7 +195,6 @@ func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡�
 
 
 
-
 func get_card_from_pile(quantity:int):
 	for i in range(quantity):
 		if draw_pile.pile.size() > 0 and card_desk.card_count() < 5:
@@ -208,21 +207,10 @@ func get_card_from_pile(quantity:int):
 
 
 
-#func enemies_action():
-#	var count = EnemyGroup.size()
-#	for i in range(count):
-#		EnemyGroup[i].action.emit()
-#		await EnemyGroup[i].actionFinish
-#		if i == count-1:#最后一次
-#			e_stageFinish.emit()
-
-	
-	
 func enemies_action():
 	var enemy_array = EnemyGroup
 
 	_recursive_enemy_action(enemy_array, 0)
-
 
 
 func _recursive_enemy_action(enemy_array: Array, index: int):
@@ -232,26 +220,21 @@ func _recursive_enemy_action(enemy_array: Array, index: int):
 	# 处理当前索引的敌人
 	var current_enemy = enemy_array[index]
 
+
 	if is_instance_valid(current_enemy) and current_enemy.has_signal("action") and current_enemy.has_signal("actionFinish"):
 		current_enemy.action.emit()
 		await current_enemy.actionFinish
 	# 行动完成后，索引+1，递归处理下一个敌人
 	_recursive_enemy_action(enemy_array, index + 1)
-	
-	
-	
 
 
 func _on_p_stage_finish() -> void:
 	if current_stage == gameStage.during:
-
 		stage_change(gameStage.over)
 
 
 func _on_e_stage_finish() -> void:
-
 	if current_stage == gameStage.enemy:
-
 		stage_change(gameStage.start)
 
 
