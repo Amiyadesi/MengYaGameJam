@@ -1,13 +1,11 @@
 extends Node2D
 
 
-
 signal p_stageFinish
 signal e_stageFinish
 
 
-
-var Player:CharacterBattle
+var Player:PlayerBattle
 var EnemyGroup:Array[EnemyBattle]
 
 
@@ -17,14 +15,11 @@ var EnemyGroup:Array[EnemyBattle]
 
 func _ready() -> void:
 	init_Player("normal_player")
-#	var group:Array[String]
-#	for i in range(100):
-#		group.append("normal_enemy")
-#	init_enemy_group(group)
+
 	init_enemy_group(["normal_enemy","normal_enemy"])
 	
-#	p_stageFinish.connect(_on_p_stage_finish)
-#	e_stageFinish.connect(_on_p_stage_finish)
+	p_stageFinish.connect(_on_p_stage_finish)
+	e_stageFinish.connect(_on_e_stage_finish)
 
 
 
@@ -104,6 +99,7 @@ func _physics_process(_delta: float) -> void:
 	stage_machine()
 
 
+
 enum gameStage{
 	change,
 	handle_BUFF,
@@ -137,6 +133,7 @@ func stage_machine():
 				gameStage.enemy:
 					print("敌人的回合")
 					enemies_action()
+
 		
 			current_stage = next_stage
 		
@@ -179,18 +176,20 @@ func stage_change(_next_stage:gameStage)->void:
 @export var draw_pile:CardPile
 @export var card_desk:CardDesk
 
+
 func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡牌的坐标
 	var cardToAdd
 
 	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
 	
-	cardToAdd.cardResourse = cardresourse
-
-	cardToAdd.initCard()
-	 
+#	cardToAdd.cardResourse = cardresourse
 	cardToAdd.global_position = appearPos.global_position
 	cardToAdd.z_index = 10
+#	cardToAdd.initCard()
+	 
 	to_desk.add_card(cardToAdd)
+	cardToAdd.cardResourse = cardresourse
+	
 
 	return cardToAdd
 
@@ -216,15 +215,14 @@ func get_card_from_pile(quantity:int):
 #		await EnemyGroup[i].actionFinish
 #		if i == count-1:#最后一次
 #			e_stageFinish.emit()
-	
-	
+
 	
 	
 func enemies_action():
-
 	var enemy_array = EnemyGroup
 
 	_recursive_enemy_action(enemy_array, 0)
+
 
 
 func _recursive_enemy_action(enemy_array: Array, index: int):
@@ -242,18 +240,18 @@ func _recursive_enemy_action(enemy_array: Array, index: int):
 	
 	
 	
-	
-	
-	
 
 
 func _on_p_stage_finish() -> void:
 	if current_stage == gameStage.during:
+
 		stage_change(gameStage.over)
 
 
 func _on_e_stage_finish() -> void:
+
 	if current_stage == gameStage.enemy:
+
 		stage_change(gameStage.start)
 
 
