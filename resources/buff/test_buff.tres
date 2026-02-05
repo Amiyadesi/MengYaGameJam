@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="BuffResource" format=3 uid="uid://ctvsn31pkxwnd"]
 
 [ext_resource type="Script" uid="uid://cw0bacqj823xl" path="res://resources/buff_resource.gd" id="1_q6g2t"]
+[ext_resource type="Texture2D" uid="uid://vxxblnb7ph58" path="res://assets/textures/bg/point.png" id="1_svmis"]
 
 [resource]
 script = ExtResource("1_q6g2t")
 name = &"text"
 description = "用来测试的buff"
+buff_icon = ExtResource("1_svmis")
 metadata/_custom_type_script = "uid://cw0bacqj823xl"

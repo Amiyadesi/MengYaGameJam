@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemyBattleResourse" format=3 uid="uid://c8ff1w4b7xf83"]
+[gd_resource type="Resource" script_class="EnemyBattleResource" format=3 uid="uid://c8ff1w4b7xf83"]
 
 [ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/EnemyBattleResourse.gd" id="1_kq3rf"]
 

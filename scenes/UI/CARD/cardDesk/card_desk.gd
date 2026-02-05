@@ -99,7 +99,8 @@ func add_card(cardToAdd:Card)->void:
 	cardToAdd.global_position = global_poi
 	
 	cardToAdd.preDeck = self
-	cardToAdd.cardCurrentState = cardToAdd.cardState.following
+	
+	cardToAdd.change_state(Card.cardState.following)
 
 
 

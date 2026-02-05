@@ -1,3 +1,4 @@
+class_name DisplayCard
 extends Control
 
 signal click(resource:GameResource)
@@ -13,6 +14,7 @@ signal click(resource:GameResource)
 @onready var description: RichTextLabel = %description
 
 var hover_tween: Tween
+var is_mouse_entered: bool
 var original_scale: Vector2
 
 # Called when the node enters the scene tree for the first time.
@@ -20,8 +22,13 @@ func _ready() -> void:
 	original_scale = scale
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
+	load_resource(display_resource)
+	
 
-
+func _gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton && is_mouse_entered && event.button_index == 1 && event.pressed:
+		print(display_resource)
+		click.emit(display_resource)
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -30,6 +37,7 @@ func _process(delta: float) -> void:
 func _on_mouse_entered() -> void:
 	if hover_tween:
 		hover_tween.kill()
+	is_mouse_entered = true
 	hover_tween = create_tween()
 	hover_tween.tween_property(self, "scale", original_scale * 1.1, 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 
@@ -37,6 +45,7 @@ func _on_mouse_entered() -> void:
 func _on_mouse_exited() -> void:
 	if hover_tween:
 		hover_tween.kill()
+	is_mouse_entered = false
 	hover_tween = create_tween()
 	hover_tween.tween_property(self, "scale", original_scale, 0.2).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 
@@ -45,7 +54,7 @@ func _on_mouse_exited() -> void:
 func load_resource(resource: GameResource = null) -> void:
 	if resource == null:
 		return
-	
+	display_resource = resource
 	# 判断资源类型
 	if resource is CardResource:
 		load_card_resource(resource)

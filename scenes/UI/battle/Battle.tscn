@@ -113,7 +113,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("ChoseScreen/DisplayCard:position")
+tracks/2/path = NodePath("ChoseScreen/Control/DisplayCard:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -125,7 +125,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("ChoseScreen/DisplayCard2:position")
+tracks/3/path = NodePath("ChoseScreen/Control/DisplayCard2:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -137,7 +137,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("ChoseScreen/DisplayCard3:position")
+tracks/4/path = NodePath("ChoseScreen/Control/DisplayCard3:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -146,55 +146,267 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(1324, 162)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ChoseScreen/Control:size")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1920, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ChoseScreen/Polygon2D:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(746, -77)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ChoseScreen/Polygon2D:color")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.22352941, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("ChoseScreen/Label:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("ChoseScreen/Label:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_1sqo7"]
 resource_name = "enter_2"
-
-[sub_resource type="Animation" id="Animation_2t1a0"]
-resource_name = "enter"
 length = 1.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ChoseScreen/DisplayCard:position")
+tracks/0/path = NodePath("ChoseScreen/Control/DisplayCard3:visible")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(1.2),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(96, 162)]
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 1,
+"values": [false]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ChoseScreen/DisplayCard2:position")
+tracks/1/path = NodePath("ChoseScreen/Control/DisplayCard2:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(1.2),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.6, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
 "update": 0,
-"values": [Vector2(710, 162)]
+"values": [Vector2(710, 162), Vector2(1225, 162)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("ChoseScreen/DisplayCard3:position")
+tracks/2/path = NodePath("ChoseScreen/Control/DisplayCard:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(1.2),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0.6, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
 "update": 0,
-"values": [Vector2(1324, 162)]
+"values": [Vector2(710, 162), Vector2(212, 162)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ChoseScreen/Control:size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(1920, 0), Vector2(1920, 1080)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ChoseScreen/Polygon2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(746, -86), Vector2(746, 2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ChoseScreen:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ChoseScreen/Label:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.6, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(0, 0, 0, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ChoseScreen/Label:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
-[sub_resource type="Animation" id="Animation_j71yo"]
-resource_name = "exit_2"
-
-[sub_resource type="Animation" id="Animation_p2lit"]
-resource_name = "exit"
+[sub_resource type="Animation" id="Animation_2t1a0"]
+resource_name = "enter"
+length = 1.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ChoseScreen/Control/DisplayCard:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.6, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(710, 162), Vector2(96, 162)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ChoseScreen/Control/DisplayCard2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(710, 162), Vector2(710, 162)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ChoseScreen/Control/DisplayCard3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.6, 1.2),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(710, 162), Vector2(1324, 162)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ChoseScreen/Control:size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(1920, 0), Vector2(1920, 1080)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ChoseScreen/Polygon2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Vector2(746, -77), Vector2(746, 2)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("ChoseScreen/Polygon2D:color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(-2, -2),
+"update": 0,
+"values": [Color(0.22352941, 1, 1, 0), Color(0.22352941, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("ChoseScreen:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("ChoseScreen/Control/DisplayCard3:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_hs3jp"]
 resource_name = "in_battle"
@@ -207,7 +419,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
+"transitions": PackedFloat32Array(-2, -2),
 "update": 1,
 "values": [false, true]
 }
@@ -219,23 +431,29 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0.5, 1),
-"transitions": PackedFloat32Array(1, 1),
+"transitions": PackedFloat32Array(-2, -2),
 "update": 0,
 "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
-
-[sub_resource type="Animation" id="Animation_cwoni"]
-resource_name = "out_battle"
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ChoseScreen:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(-2),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_1sqo7"]
 _data = {
 &"RESET": SubResource("Animation_2whjk"),
 &"enter_2": SubResource("Animation_1sqo7"),
 &"enter_3": SubResource("Animation_2t1a0"),
-&"exit_2": SubResource("Animation_j71yo"),
-&"exit_3": SubResource("Animation_p2lit"),
-&"in_battle": SubResource("Animation_hs3jp"),
-&"out_battle": SubResource("Animation_cwoni")
+&"in_battle": SubResource("Animation_hs3jp")
 }
 
 [node name="BattleManager" type="Control" unique_id=286124714]
@@ -245,6 +463,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_hs3jp")
 
 [node name="BG" type="Control" parent="." unique_id=2113820903]
@@ -254,6 +473,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Bg2" type="TextureRect" parent="BG" unique_id=2145086503]
 material = SubResource("ShaderMaterial_smeqk")
@@ -263,6 +483,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("1_myoqd")
 
 [node name="Bg1" type="TextureRect" parent="BG" unique_id=2072337030]
@@ -273,6 +494,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_myoqd")
 expand_mode = 1
 script = ExtResource("4_smeqk")
@@ -300,6 +522,7 @@ anchor_right = 0.12
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
@@ -324,9 +547,9 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -208.0
+offset_left = -219.0
 offset_top = -293.0
-offset_right = 0.0
+offset_right = -11.0
 offset_bottom = -216.0
 grow_horizontal = 0
 grow_vertical = 0
@@ -350,6 +573,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_smeqk")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Battle/VBoxContainer/PanelContainer" unique_id=81825125]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Control2" type="Control" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer" unique_id=1518483458]
 custom_minimum_size = Vector2(10, 0)
@@ -366,6 +590,7 @@ vertical_alignment = 1
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Battle/VBoxContainer/PanelContainer" unique_id=12418794]
 layout_mode = 2
+mouse_filter = 2
 alignment = 2
 
 [node name="BuffButton" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer2" unique_id=1058575225 instance=ExtResource("4_6c35x")]
@@ -381,11 +606,13 @@ text = "BUFF"
 custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_horizontal = 0
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Battle/VBoxContainer/PanelContainer" unique_id=568422488]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 
 [node name="RoundLabel" type="Label" parent="Battle/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1505401681]
 layout_mode = 2
@@ -576,10 +803,10 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -138.0
-offset_top = -98.0
-offset_right = 0.0
-offset_bottom = 0.0
+offset_left = -153.0
+offset_top = -117.0
+offset_right = -15.0
+offset_bottom = -19.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 65
@@ -669,63 +896,75 @@ v_expend = 0.0
 script = ExtResource("13_p2lit")
 
 [node name="Control" type="Control" parent="ChoseScreen" unique_id=538197836]
+clip_contents = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -1080.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Polygon2D" type="Polygon2D" parent="ChoseScreen" unique_id=653602259]
-position = Vector2(746, 0)
-color = Color(0.22352941, 1, 1, 1)
-polygon = PackedVector2Array(-2, -3, 437, -3, 218, 74)
-
-[node name="Control2" type="Control" parent="ChoseScreen" unique_id=929329855]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="DisplayCard" parent="ChoseScreen" unique_id=842906495 instance=ExtResource("13_2t1a0")]
+[node name="DisplayCard" parent="ChoseScreen/Control" unique_id=842906495 instance=ExtResource("13_2t1a0")]
 unique_name_in_owner = true
+layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 96.0
 offset_top = 162.0
-offset_right = 596.0
+offset_right = 612.353
 offset_bottom = 918.0
 size_flags_horizontal = 3
 
-[node name="DisplayCard2" parent="ChoseScreen" unique_id=1428532143 instance=ExtResource("13_2t1a0")]
+[node name="DisplayCard2" parent="ChoseScreen/Control" unique_id=1428532143 instance=ExtResource("13_2t1a0")]
 unique_name_in_owner = true
+layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 710.0
 offset_top = 162.0
-offset_right = 1210.0
+offset_right = 1226.353
 offset_bottom = 918.0
 size_flags_horizontal = 3
 
-[node name="DisplayCard3" parent="ChoseScreen" unique_id=1569667224 instance=ExtResource("13_2t1a0")]
+[node name="DisplayCard3" parent="ChoseScreen/Control" unique_id=1569667224 instance=ExtResource("13_2t1a0")]
 unique_name_in_owner = true
+layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 1324.0
 offset_top = 162.0
-offset_right = 1824.0
+offset_right = 1840.353
 offset_bottom = 918.0
 size_flags_horizontal = 3
 
+[node name="Polygon2D" type="Polygon2D" parent="ChoseScreen" unique_id=653602259]
+position = Vector2(746, -77)
+color = Color(0.22352941, 1, 1, 1)
+polygon = PackedVector2Array(-2, -3, 437, -3, 218, 74)
+
+[node name="Label" type="Label" parent="ChoseScreen" unique_id=106679103]
+visible = false
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 254
+text = "➔"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=365659112]
 libraries/ = SubResource("AnimationLibrary_1sqo7")
-autoplay = &"in_battle"
-
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=192432335]
-color = Color(0.17129534, 0.17129537, 0.17129534, 1)
-blend_mode = 1
+autoplay = &"enter_3"

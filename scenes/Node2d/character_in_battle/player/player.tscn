@@ -11,6 +11,44 @@ gradient = SubResource("Gradient_5xlq6")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gssdi"]
 size = Vector2(65, 145)
 
+[sub_resource type="Animation" id="Animation_ttpr5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(45, -143)]
+}
+
+[sub_resource type="Animation" id="Animation_gssdi"]
+resource_name = "loop"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.4),
+"transitions": PackedFloat32Array(-0.5, -0.5, -0.5),
+"update": 0,
+"values": [Vector2(45, -143), Vector2(71, -143), Vector2(29, -143)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ysgen"]
+_data = {
+&"RESET": SubResource("Animation_ttpr5"),
+&"loop": SubResource("Animation_gssdi")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=486208590 node_paths=PackedStringArray("aimingArea") groups=["CharacterBattle"]]
 script = ExtResource("1_ttpr5")
 aimingArea = NodePath("AimingArea")
@@ -22,10 +60,25 @@ texture = SubResource("GradientTexture2D_ttpr5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1173218989]
 
-[node name="AimingArea" type="Area2D" parent="." unique_id=807880253]
+[node name="AimingArea" type="Area2D" parent="." unique_id=807880253 node_paths=PackedStringArray("animate_lable")]
 script = ExtResource("2_ttpr5")
+animate_lable = NodePath("../Label")
 metadata/_custom_type_script = "uid://we6tt8ggytti"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AimingArea" unique_id=1206625210]
 position = Vector2(-0.5, -72.5)
 shape = SubResource("RectangleShape2D_gssdi")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=268319919]
+libraries/ = SubResource("AnimationLibrary_ysgen")
+autoplay = &"loop"
+
+[node name="Label" type="Label" parent="." unique_id=114764605]
+visible = false
+modulate = Color(0, 0, 0, 1)
+offset_left = 45.0
+offset_top = -143.0
+offset_right = 158.00006
+offset_bottom = 2.0
+theme_override_font_sizes/font_size = 105
+text = "🡸"

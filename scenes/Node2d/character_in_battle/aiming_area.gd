@@ -4,6 +4,7 @@ class_name AimingArea
 
 signal aiming(target:CharacterBattle)
 signal unaiming(target:CharacterBattle)
+@export var animate_lable:Label
 
 
 func _ready() -> void:
@@ -18,7 +19,13 @@ func _ready() -> void:
 	
 
 func _on_mouse_entered() -> void:
-	aiming.emit(owner)
+	if PlayerData.is_drag:
+		aiming.emit(owner)
+		if animate_lable != null:
+			animate_lable.visible = true
 
 func _on_mouse_exit() -> void:
-	unaiming.emit(owner)
+	if PlayerData.is_drag:
+		unaiming.emit(owner)
+		if animate_lable != null:
+			animate_lable.visible = false

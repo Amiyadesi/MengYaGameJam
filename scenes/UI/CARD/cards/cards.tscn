@@ -1,32 +1,33 @@
 [gd_scene format=3 uid="uid://611q2ndof75l"]
 
-[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/CARD/cards/cards.gd" id="1_k6wyi"]
+[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/card/cards/cards.gd" id="1_k6wyi"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_xchjj"]
-<<<<<<< HEAD
 [ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_52jiq"]
-[ext_resource type="Texture2D" uid="uid://dcufuohuao1nf" path="res://assets/textures/card/card_bg.png" id="2_tgloh"]
+[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="3_52jiq"]
 
 [sub_resource type="Gradient" id="Gradient_dgddq"]
 interpolation_mode = 2
 offsets = PackedFloat32Array(0.95, 0.95, 1)
 colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_dme1v"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dgddq"]
 gradient = SubResource("Gradient_dgddq")
 fill = 2
 fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e0x7j"]
 shader = ExtResource("2_52jiq")
-shader_parameter/mask_tex = SubResource("GradientTexture2D_dme1v")
+shader_parameter/mask_tex = SubResource("GradientTexture2D_dgddq")
 
-[sub_resource type="Environment" id="Environment_52jiq"]
-background_mode = 3
-glow_enabled = true
-glow_intensity = 1.81
-=======
-[ext_resource type="Texture2D" uid="uid://dcufuohuao1nf" path="res://assets/textures/card/card_1.png" id="2_tgloh"]
->>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_52jiq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dgddq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dme1v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e0x7j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4ri07"]
 
 [node name="cards3" type="Control" unique_id=671108989]
 custom_minimum_size = Vector2(160, 240)
@@ -41,28 +42,16 @@ grabbing_position = Vector2(960, 720)
 metadata/_edit_horizontal_guides_ = [0.0]
 
 [node name="cardFace" type="Panel" parent="." unique_id=683949581]
-custom_minimum_size = Vector2(160, 240)
+custom_minimum_size = Vector2(100, 150)
 layout_mode = 1
-<<<<<<< HEAD
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-=======
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -80.0
-offset_top = -120.0
-offset_right = 80.0
-offset_bottom = 120.0
->>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="cardFace" unique_id=1426330280]
-z_index = 100
+show_behind_parent = true
 material = SubResource("ShaderMaterial_e0x7j")
 layout_mode = 1
 anchors_preset = 15
@@ -80,22 +69,15 @@ color = Color(1.4900565, 0, 1.4900565, 1)
 [node name="cardBottom" type="TextureRect" parent="cardFace" unique_id=528364129]
 custom_minimum_size = Vector2(160, 240)
 layout_mode = 1
-<<<<<<< HEAD
 offset_left = -0.6666679
 offset_top = 3.9999983
 offset_right = 159.33333
 offset_bottom = 244.0
-=======
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
->>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c
 scale = Vector2(1.165, 1.165)
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = ExtResource("2_tgloh")
+texture = ExtResource("3_52jiq")
 expand_mode = 1
+stretch_mode = 5
 
 [node name="cost" type="Label" parent="cardFace" unique_id=237180580]
 custom_minimum_size = Vector2(30, 30)
@@ -149,10 +131,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -37.0
-offset_top = 4.0
-offset_right = -7.0
-offset_bottom = 34.0
+offset_left = -35.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = 35.0
 grow_horizontal = 0
 texture = ExtResource("1_xchjj")
 expand_mode = 1
@@ -166,9 +148,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -60.0
-offset_top = -94.0
+offset_top = -102.0
 offset_right = 60.0
-offset_bottom = -19.0
+offset_bottom = -27.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -178,5 +160,22 @@ text = "炒鸡强力的牌"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="cardFace" unique_id=1628146848]
-environment = SubResource("Environment_52jiq")
+[node name="Button" type="Button" parent="." unique_id=1338019687]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_52jiq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_dgddq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_dme1v")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_e0x7j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4ri07")
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]

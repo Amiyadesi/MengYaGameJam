@@ -43,15 +43,12 @@ var _player:CharacterBattle
 
 
 func _ready() -> void:
-<<<<<<< HEAD
 	oppo = get_tree().get_first_node_in_group("opponent")
 	mouse_entered.connect(func(): is_mouse_enter = true)
 	mouse_exited.connect(func(): is_mouse_enter = false)
 	
 	
-=======
 	_player = get_tree().get_first_node_in_group("PlayerBattle")
->>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c
 
 
 @export var grabbing_position:Vector2
@@ -62,8 +59,14 @@ func state_machine(delta: float):
 				if _player == null:
 					print("卡牌",self,"未识别到玩家,发生错误")
 				else:
+					PlayerData.is_drag = false
 					cardEffect.trigger(_player,oppo)
+			elif nextState == cardState.dragging || nextState == cardState.aiming:
+				PlayerData.is_drag = true
+			elif nextState == cardState.following:
+				PlayerData.is_drag = false
 			cardCurrentState = nextState
+			
 		
 		
 		cardState.following:
@@ -102,9 +105,7 @@ func state_machine(delta: float):
 			
 			
 		cardState.covering:
-			$cardBack.show()
-			$cardFace.hide()
-
+			pass
 		
 		cardState.using:
 			modulate.a -= 0.04#测试用
@@ -121,9 +122,9 @@ func change_state(_next_state:cardState):
 
 func _on_button_button_down() -> void:
 	if cardCurrentState != cardState.covering and cardCurrentState != cardState.aiming:
+		
 		change_state(cardState.dragging)
-		if follow_target != null:
-			follow_target.queue_free()
+		
 
 
 func _on_button_button_up() -> void:
@@ -136,7 +137,6 @@ func _on_button_button_up() -> void:
 		if preDeck == null:
 			print(self,"无前置牌堆")
 			return
-		preDeck.add_card(self)
 
 @export var cardResourse:CardResource: set = draw_card
 
@@ -170,7 +170,7 @@ func _on_button_button_up() -> void:
 	set(v):
 		if v == null: return
 		cardAttributeTexture = v
-		cardAttributeTexture.texture = cardAttributeTexture
+		attribute_texture.texture = cardAttributeTexture
 
 @export var cardDescription:String:
 	set(v):
@@ -207,6 +207,7 @@ func changeCard(append_resourse: CardResource = null) -> void:
 
 func draw_card(resource: CardResource = null) -> void:
 	if resource == null: return
+	cardResourse = resource
 	
 	cardid = resource.id
 	cardName = resource.name
@@ -214,29 +215,15 @@ func draw_card(resource: CardResource = null) -> void:
 	cardBottom = resource.bottom
 	cardImage = resource.image
 	cardDescription = resource.description
+	cardAttributeTexture = resource.attribute_texture
 	
 
 	attribute_type = resource.attribute_type
 	type = resource.type
 	quality = resource.quality
-<<<<<<< HEAD
-
-
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton:
-		if event.button_index == 1:
-			if Rect2(global_position,size*scale).has_point(event.global_position):
-				if event.pressed:
-					_on_button_button_down()
-					get_viewport().set_input_as_handled()
-				else:
-					_on_button_button_up()
-					get_viewport().set_input_as_handled()
-					
-=======
 	
-	cardEffect = resource.effect_script.new()
+	if resource.effect_script != null:
+		cardEffect = resource.effect_script.new()
 	
 	connect_aiming_signal()
 
@@ -247,8 +234,8 @@ func connect_aiming_signal():
 		if target is CharacterBattle:
 			target.aimingArea.aiming.connect(check_aiming)
 			target.aimingArea.unaiming.connect(check_unaiming)
-	
-	
+
+
 func check_aiming(target:CharacterBattle):
 	if cardCurrentState == cardState.dragging:
 		oppo = target
@@ -258,7 +245,5 @@ func check_aiming(target:CharacterBattle):
 func check_unaiming(target:CharacterBattle):
 	if oppo == target:
 		oppo = null
-
 	if cardCurrentState == cardState.aiming:
 		change_state(cardState.dragging)
->>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c

@@ -6,7 +6,6 @@ class_name EnemyBattle
 
 @export var texture:Sprite2D
 
-
 signal action
 signal actionFinish
 

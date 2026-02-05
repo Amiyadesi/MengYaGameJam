@@ -23,8 +23,8 @@ func _ready() -> void:
 #	init_enemy_group(group)
 	init_enemy_group(["normal_enemy","normal_enemy"])
 	
-#	p_stageFinish.connect(_on_p_stage_finish)
-#	e_stageFinish.connect(_on_p_stage_finish)
+	p_stageFinish.connect(_on_p_stage_finish)
+	e_stageFinish.connect(_on_e_stage_finish)
 
 
 
@@ -262,4 +262,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("3"):
 		get_card_from_pile(1)
 	elif event.is_action_pressed("4"):
+		p_stageFinish.emit()
+	elif event.is_action_pressed("2"):
 		e_stageFinish.emit()

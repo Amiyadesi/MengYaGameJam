@@ -13,14 +13,20 @@ const CardScene := preload("res://scenes/UI/card/cards/cards.tscn")
 func _ready() -> void:
 	return_button.pressed.connect(hide)
 	card_repos.pressed.connect(show)
-	for i in card_container.get_children():
-		i.queue_free()
-	for i in card_pile.pile:
-		var card :Card = CardScene.instantiate()
-		card_container.add_child(card)
-		card.cardResourse = i
+	visibility_changed.connect(func():
+		if visible:
+			refresh())
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+
+func refresh() -> void:
+	for i in card_container.get_children():
+		i.queue_free()
+	for i in card_pile.pile:
+		var card :Card = CardScene.instantiate()
+		card.change_state(Card.cardState.covering)
+		card_container.add_child(card)
+		card.cardResourse = i

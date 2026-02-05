@@ -1,32 +1,21 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://mv12k1cal23l"]
 
-<<<<<<< HEAD
-[ext_resource type="Texture2D" uid="uid://dcufuohuao1nf" path="res://assets/textures/card/card_bg.png" id="1_0eypf"]
-=======
-[ext_resource type="Texture2D" uid="uid://dcufuohuao1nf" path="res://assets/textures/card/card_1.png" id="1_2x8qa"]
->>>>>>> 43a246e2482fc917635ab2b76f4d2119c3c6ae9c
-[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_oo2iv"]
+[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_2x8qa"]
+[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_oo2iv"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" uid="uid://cpxxjxughdxuh" path="res://resources/card_effect/0.gd" id="2_yiuhw"]
-
-[sub_resource type="Gradient" id="Gradient_oo2iv"]
-offsets = PackedFloat32Array(0, 0.35689655, 1)
-colors = PackedColorArray(0, 0, 0, 1, 1, 0.35686275, 0.35686275, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_0eypf"]
-gradient = SubResource("Gradient_oo2iv")
-fill_from = Vector2(0, 1)
+[ext_resource type="Script" uid="uid://cpxxjxughdxuh" path="res://resources/card_effect/0.gd" id="3_6y3j5"]
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="3_yiuhw"]
 
 [resource]
 script = ExtResource("1_owrbs")
 name = "GO DOT"
-cost = 6
-bottom = ExtResource("1_2x8qa")
-image = ExtResource("1_oo2iv")
-attribute_texture = SubResource("GradientTexture2D_0eypf")
-description = "炒鸡强力的牌"
+cost = 4
+bottom = ExtResource("1_oo2iv")
+image = ExtResource("3_yiuhw")
+attribute_texture = ExtResource("1_2x8qa")
+description = "这是一张超级牛B的牌"
 attribute_type = "点"
 type = "攻击"
 quality = "传说"
-effect_script = ExtResource("2_yiuhw")
+effect_script = ExtResource("3_6y3j5")
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://de1crv03hjw6m"]
 
 [ext_resource type="Script" uid="uid://bofwxl5e3ecq1" path="res://scenes/UI/card/cards/display_card.gd" id="1_w8dvt"]
+[ext_resource type="Resource" uid="uid://ctvsn31pkxwnd" path="res://resources/buff/test_buff.tres" id="2_2xanq"]
 [ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_heyws"]
-[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/ca.png" id="2_w8dvt"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="3_2xanq"]
 
 [sub_resource type="Gradient" id="Gradient_2xanq"]
@@ -19,6 +19,9 @@ fill_from = Vector2(0.5, 0.5)
 shader = ExtResource("2_heyws")
 shader_parameter/mask_tex = SubResource("GradientTexture2D_dme1v")
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w8dvt"]
+load_path = "res://.godot/imported/ca.png-e09d89e67d060c4afaf61f73d7c6221b.ctex"
+
 [sub_resource type="Environment" id="Environment_bkmeq"]
 background_mode = 3
 glow_enabled = true
@@ -28,7 +31,9 @@ glow_intensity = 1.81
 layout_mode = 3
 anchor_right = 0.377
 anchor_bottom = 1.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("1_w8dvt")
+display_resource = ExtResource("2_2xanq")
 
 [node name="cardFace" type="Panel" parent="." unique_id=2093786420]
 layout_mode = 1
@@ -37,6 +42,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="cardFace" unique_id=1491087241]
 z_index = 100
@@ -45,13 +51,14 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -20.000002
-offset_top = -36.0
-offset_right = -20.0
-offset_bottom = -36.0
+offset_left = -19.000002
+offset_top = -27.0
+offset_right = -19.0
+offset_bottom = -27.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.07, 1.07)
+scale = Vector2(1.055, 1.055)
+mouse_filter = 2
 color = Color(1.4900565, 0, 1.4900565, 1)
 
 [node name="cardBottom" type="TextureRect" parent="cardFace" unique_id=1893444041]
@@ -64,7 +71,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = ExtResource("2_w8dvt")
+mouse_filter = 2
+texture = SubResource("CompressedTexture2D_w8dvt")
 expand_mode = 1
 stretch_mode = 5
 
@@ -75,9 +83,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="cardFace/VBoxContainer" unique_id=181012089]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="cost" type="Label" parent="cardFace/VBoxContainer/HBoxContainer" unique_id=1856674927]
 unique_name_in_owner = true
@@ -105,6 +115,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 0.2
+mouse_filter = 2
 texture = ExtResource("3_2xanq")
 expand_mode = 1
 stretch_mode = 5
@@ -113,11 +124,13 @@ stretch_mode = 5
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.3
+mouse_filter = 2
 
 [node name="cardImage" type="TextureRect" parent="cardFace/VBoxContainer" unique_id=50270889]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 texture = ExtResource("3_2xanq")
 expand_mode = 1
 stretch_mode = 5
@@ -127,6 +140,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(120, 75)
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_font_sizes/normal_font_size = 80

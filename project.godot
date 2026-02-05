@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="几何光点"
-run/main_scene="uid://m7meuxe2g2fu"
+run/main_scene="uid://dp5yxxhdylcgd"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -104,9 +104,12 @@ ui_scroll_down={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_2="card"
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-viewport/hdr_2d=true
