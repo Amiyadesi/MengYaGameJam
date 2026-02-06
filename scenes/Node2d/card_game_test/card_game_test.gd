@@ -236,9 +236,13 @@ func _on_p_stage_finish() -> void:
 func _on_e_stage_finish() -> void:
 	if current_stage == gameStage.enemy:
 		
-		Player.TurnFinish.emit()
+		if is_instance_valid(Player):
+			Player.TurnFinish.emit()
 		for enemy in EnemyGroup:
-			enemy.TurnFinish.emit()
+			if is_instance_valid(enemy):
+				enemy.TurnFinish.emit()
+			else:
+				EnemyGroup.erase(enemy)
 		stage_change(gameStage.start)
 
 

@@ -304,7 +304,6 @@ texture = SubResource("GradientTexture2D_dsexh")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=972234331]
 libraries/ = SubResource("AnimationLibrary_kdvxs")
-autoplay = &"in"
 
 [node name="Setting" type="Control" parent="." unique_id=2030408754]
 layout_mode = 3
@@ -327,9 +326,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -28.0
-offset_top = 179.0
+offset_top = 149.0
 offset_right = 28.0
-offset_bottom = 233.0
+offset_bottom = 203.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("4_rqixo")
@@ -341,8 +340,8 @@ material = SubResource("ShaderMaterial_xxjb6")
 layout_mode = 0
 offset_left = 450.0
 offset_top = 177.0
-offset_right = 700.0
-offset_bottom = 421.00027
+offset_right = 700.0001
+offset_bottom = 421.00024
 texture = ExtResource("5_oiv86")
 
 [node name="TextureRect3" type="TextureRect" parent="Setting" unique_id=1828892647]

@@ -64,7 +64,7 @@ func state_machine(delta: float):
 					cardEffect.trigger(_player,oppo)
 			elif nextState == cardState.dragging || nextState == cardState.aiming:
 				PlayerData.is_drag = true
-			elif nextState == cardState.following:
+			else:
 				PlayerData.is_drag = false
 			cardCurrentState = nextState
 			
@@ -139,6 +139,7 @@ func _on_button_button_up() -> void:
 
 		else:
 			print("费用不够")
+			PlayerData.not_drag.emit()
 			change_state(cardState.following)
 			
 		return
@@ -236,7 +237,7 @@ func draw_card(resource: CardResource = null) -> void:
 	
 
 	attribute_type = resource.attribute_type
-#	type = resource.type
+	#type = resource.type
 	quality = resource.quality
 	
 	if resource.effect_script != null:

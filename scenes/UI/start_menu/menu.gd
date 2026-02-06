@@ -7,6 +7,7 @@ const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.ts
 @onready var setting: Button = %Setting
 @onready var quit: Button = %Quit
 @onready var thanks: Button = %Thanks
+@onready var audio_stream_player: AudioStreamPlayer = $"../AudioStreamPlayer"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,6 +16,8 @@ func _ready() -> void:
 		var transition :Transition = TransitionScene.instantiate()
 		transition.next_scene_path = "res://scenes/UI/battle/Battle.tscn"
 		add_child(transition)
+		var tween = create_tween()
+		tween.tween_property(audio_stream_player,"volume_linear",0,.5)
 		)
 	setting.pressed.connect(func():
 		var setting_screen = SettingScreen.instantiate()

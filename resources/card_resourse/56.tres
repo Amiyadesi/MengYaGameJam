@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://dqfn7dt8nxcn3"]
+
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_script"]
+
+[sub_resource type="Gradient" id="Gradient_2"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
+gradient = SubResource("Gradient_2")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ya41c"]
+load_path = "res://.godot/imported/card_1.png-2a53e371eb4a18a16af0212e30fb458a.ctex"
+
+[sub_resource type="Gradient" id="Gradient_1"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1"]
+gradient = SubResource("Gradient_1")
+
+[resource]
+script = ExtResource("2_script")
+id = 56
+name = "可以称帝啦"
+cost = 2
+bottom = SubResource("CompressedTexture2D_ya41c")
+image = SubResource("GradientTexture2D_1")
+attribute_texture = SubResource("GradientTexture2D_2")
+description = "跳过怪物回合"
+attribute_type = "环"
+quality = "稀有"
+metadata/_custom_type_script = "uid://06fc3tr82g3l"
