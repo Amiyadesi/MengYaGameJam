@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://dsdwv1okw6nah"]
+
+[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_owe8b"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_ftg3l"]
+
+[sub_resource type="Gradient" id="Gradient_hi1xx"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf7k7"]
+gradient = SubResource("Gradient_hi1xx")
+
+[sub_resource type="Gradient" id="Gradient_mr452"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_37bcd"]
+gradient = SubResource("Gradient_mr452")
+
+[resource]
+script = ExtResource("2_ftg3l")
+id = 14
+name = "天击"
+cost = 2
+bottom = ExtResource("1_owe8b")
+image = SubResource("GradientTexture2D_37bcd")
+attribute_texture = SubResource("GradientTexture2D_nf7k7")
+description = "8点伤害无视防御"
+attribute_type = "线"
+quality = "高级"
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

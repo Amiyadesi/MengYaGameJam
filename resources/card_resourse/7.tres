@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://l7dkqp1cj4kg"]
+
+[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_j4e3u"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_rw4hc"]
+
+[sub_resource type="Gradient" id="Gradient_hi1xx"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf7k7"]
+gradient = SubResource("Gradient_hi1xx")
+
+[sub_resource type="Gradient" id="Gradient_mr452"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_37bcd"]
+gradient = SubResource("Gradient_mr452")
+
+[resource]
+script = ExtResource("2_rw4hc")
+id = 7
+name = "往日"
+cost = 2
+bottom = ExtResource("1_j4e3u")
+image = SubResource("GradientTexture2D_37bcd")
+attribute_texture = SubResource("GradientTexture2D_nf7k7")
+description = "抽一张牌并使这张牌的费用变为零"
+attribute_type = "点"
+quality = "稀有"
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

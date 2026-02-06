@@ -16,6 +16,11 @@ var enemyName:String
 var _player:CharacterBattle
 
 func _ready() -> void:
+	TurnFinish.connect(on_TurnFinish)
+	add_to_group("CharacterBattle")
+
+	
+	
 	_player = get_tree().get_first_node_in_group("PlayerBattle")
 	action.connect(on_action)
 	await  get_tree().create_timer(randf_range(0,1)).timeout
@@ -48,7 +53,7 @@ func on_action() -> void :
 		attack(_player,damage)
 		print("Player还剩",_player.health,"点血")
 
-	await get_tree().create_timer(5).timeout
+	await get_tree().create_timer(0.5).timeout
 	actionFinish.emit()
 
 	pass

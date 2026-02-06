@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://bu08ockrwv602"]
+
+[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_eecyh"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_7qhjc"]
+
+[sub_resource type="Gradient" id="Gradient_hi1xx"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf7k7"]
+gradient = SubResource("Gradient_hi1xx")
+
+[sub_resource type="Gradient" id="Gradient_mr452"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_37bcd"]
+gradient = SubResource("Gradient_mr452")
+
+[resource]
+script = ExtResource("2_7qhjc")
+id = 15
+name = "让我看看"
+cost = 1
+bottom = ExtResource("1_eecyh")
+image = SubResource("GradientTexture2D_37bcd")
+attribute_texture = SubResource("GradientTexture2D_nf7k7")
+description = "对群体各造成6点伤害"
+attribute_type = "线"
+quality = "高级"
+is_consume = true
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

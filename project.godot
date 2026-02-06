@@ -53,6 +53,7 @@ AimingArea=""
 CharacterBattle=""
 cardPile=""
 PlayerBattle=""
+CardGameManager=""
 
 [gui_transitions]
 

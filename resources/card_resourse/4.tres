@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://25f1wn4wg0j5"]
+
+[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_1c0pu"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_q8xmr"]
+
+[sub_resource type="Gradient" id="Gradient_hi1xx"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf7k7"]
+gradient = SubResource("Gradient_hi1xx")
+
+[sub_resource type="Gradient" id="Gradient_mr452"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_37bcd"]
+gradient = SubResource("Gradient_mr452")
+
+[resource]
+script = ExtResource("2_q8xmr")
+id = 4
+name = "你看又唱"
+cost = 1
+bottom = ExtResource("1_1c0pu")
+image = SubResource("GradientTexture2D_37bcd")
+attribute_texture = SubResource("GradientTexture2D_nf7k7")
+description = "力量加2"
+attribute_type = "点"
+quality = "高级"
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

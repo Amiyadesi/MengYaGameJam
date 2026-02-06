@@ -1,5 +1,7 @@
 extends Node2D
 
+class_name CardGameManager
+
 
 signal p_stageFinish
 signal e_stageFinish
@@ -14,6 +16,7 @@ var EnemyGroup:Array[EnemyBattle]
 
 
 func _ready() -> void:
+	add_to_group("CardGameManager")
 	init_Player("normal_player")
 
 	init_enemy_group(["normal_enemy","normal_enemy"])
@@ -117,6 +120,7 @@ var next_stage:gameStage = gameStage.handle_BUFF
 func stage_machine():
 	match current_stage:
 		gameStage.change:
+			
 			match next_stage:
 				gameStage.handle_BUFF:
 					pass
@@ -147,12 +151,10 @@ func stage_machine():
 			print("我的回合开始，回费,抽卡")
 			Player.expenses = Player.max_expenses
 			get_card_from_pile(1)
-			
 			############
-			
 			stage_change(gameStage.during)
 			pass
-		
+
 		gameStage.during:
 			
 			pass
@@ -182,13 +184,11 @@ func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡�
 
 	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
 	
-#	cardToAdd.cardResourse = cardresourse
 	cardToAdd.global_position = appearPos.global_position
 	cardToAdd.z_index = 10
-#	cardToAdd.initCard()
 	 
 	to_desk.add_card(cardToAdd)
-	cardToAdd.cardResourse = cardresourse
+	cardToAdd.cardResource = cardresourse
 	
 
 	return cardToAdd
@@ -197,7 +197,7 @@ func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡�
 
 func get_card_from_pile(quantity:int):
 	for i in range(quantity):
-		if draw_pile.pile.size() > 0 and card_desk.card_count() < 5:
+		if draw_pile.pile.size() > 0 and card_desk.card_count() < 10:
 			var pile = draw_pile.pile
 			var count = pile.size()
 			var a = randi_range(0,count-1)
@@ -235,6 +235,10 @@ func _on_p_stage_finish() -> void:
 
 func _on_e_stage_finish() -> void:
 	if current_stage == gameStage.enemy:
+		
+		Player.TurnFinish.emit()
+		for enemy in EnemyGroup:
+			enemy.TurnFinish.emit()
 		stage_change(gameStage.start)
 
 

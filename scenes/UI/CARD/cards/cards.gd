@@ -52,6 +52,7 @@ func _ready() -> void:
 
 
 @export var grabbing_position:Vector2
+
 func state_machine(delta: float):
 	match cardCurrentState:
 		cardState.change:
@@ -110,6 +111,8 @@ func state_machine(delta: float):
 		cardState.using:
 			modulate.a -= 0.04#测试用
 			if modulate.a <= 0:
+				if PlayerData.card_pile.has(cardResource):
+					PlayerData.card_pile.erase(cardResource)
 				queue_free()
 			
 			pass
@@ -146,7 +149,7 @@ func _on_button_button_up() -> void:
 			print(self,"无前置牌堆")
 			return
 
-@export var cardResourse:CardResource: set = draw_card
+@export var cardResource:CardResource: set = draw_card
 
 @export var cardid:int
 
@@ -186,6 +189,11 @@ func _on_button_button_up() -> void:
 		cardDescription = v
 		description.text = cardDescription
 
+@export var cardIsConsume:bool:###########################
+	set(v):
+		cardIsConsume = v
+
+
 @export var cardEffect:CardEffect:
 	set(v):
 		if v == null: return
@@ -194,16 +202,16 @@ func _on_button_button_up() -> void:
 
 
 @export_enum("点","线","三角形","四边形","环") var attribute_type:String
-@export_enum("消耗","攻击","技能") var type:String
+#@export_enum("消耗","攻击","技能") var type:String
 @export_enum("普通","高级","稀有","传说") var quality:String
 
 
 
 
-func changeCard(append_resourse: CardResource = null) -> void:
+func changeCard(append_resource: CardResource = null) -> void:
 	add_to_group("card")
-	if append_resourse != null:
-		cardResourse = append_resourse
+	if append_resource != null:
+		cardResource = append_resource
 
 	else:
 		print("读取资源空")
@@ -215,7 +223,7 @@ func changeCard(append_resourse: CardResource = null) -> void:
 
 func draw_card(resource: CardResource = null) -> void:
 	if resource == null: return
-	cardResourse = resource
+	cardResource = resource
 	
 	cardid = resource.id
 	cardName = resource.name
@@ -223,11 +231,12 @@ func draw_card(resource: CardResource = null) -> void:
 	cardBottom = resource.bottom
 	cardImage = resource.image
 	cardDescription = resource.description
+	cardIsConsume = resource.is_consume
 	cardAttributeTexture = resource.attribute_texture
 	
 
 	attribute_type = resource.attribute_type
-	type = resource.type
+#	type = resource.type
 	quality = resource.quality
 	
 	if resource.effect_script != null:

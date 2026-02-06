@@ -12,6 +12,11 @@ class_name PlayerBattle
 
 
 func _ready() -> void:
+	TurnFinish.connect(on_TurnFinish)
+	add_to_group("CharacterBattle")
+
+	
+	
 	add_to_group("PlayerBattle")
 	max_health = 100
 	await  get_tree().create_timer(randf_range(0,1)).timeout
