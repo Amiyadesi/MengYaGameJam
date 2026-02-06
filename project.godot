@@ -54,6 +54,7 @@ CharacterBattle=""
 cardPile=""
 PlayerBattle=""
 CardGameManager=""
+card=""
 
 [gui_transitions]
 

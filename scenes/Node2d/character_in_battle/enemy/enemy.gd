@@ -14,6 +14,7 @@ var id:int
 var enemyName:String
 
 var _player:CharacterBattle
+var cardgamemanager:CardGameManager
 
 func _ready() -> void:
 	TurnFinish.connect(on_TurnFinish)
@@ -22,6 +23,7 @@ func _ready() -> void:
 	
 	
 	_player = get_tree().get_first_node_in_group("PlayerBattle")
+	cardgamemanager = get_tree().get_first_node_in_group("CardGameManager") as CardGameManager
 	action.connect(on_action)
 	await  get_tree().create_timer(randf_range(0,1)).timeout
 	var tween =create_tween()
@@ -32,6 +34,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if health == 0:
+		cardgamemanager.EnemyGroup.erase(self)
 		queue_free()
 
 

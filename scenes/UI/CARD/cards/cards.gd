@@ -43,11 +43,12 @@ var _player:PlayerBattle
 
 
 func _ready() -> void:
+	
 	oppo = get_tree().get_first_node_in_group("opponent")
 	mouse_entered.connect(func(): is_mouse_enter = true)
 	mouse_exited.connect(func(): is_mouse_enter = false)
 	
-	
+	add_to_group("card")
 	_player = get_tree().get_first_node_in_group("PlayerBattle")
 
 

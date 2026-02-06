@@ -3,5 +3,5 @@ extends CardEffect
 
 
 
-func trigger(_user:CharacterBattle,_target:CharacterBattle):
+func trigger(_user:PlayerBattle,_target:CharacterBattle):
 	_user.attack(_target,666)
