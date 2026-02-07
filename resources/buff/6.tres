@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BuffResource" format=3]
+
+[ext_resource type="Script" path="res://resources/buff_resource.gd" id="1_owrbs"]
+
+[resource]
+script = ExtResource("1_owrbs")
+is_static = false
+name = "夷陵之火"
+description = "三角形dot每层段数加一"
+effect = 0

@@ -1,27 +1,17 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://cudtj2mratlil"]
+[gd_resource type="Resource" script_class="CardResource" format=3]
 
-[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_card"]
-[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_script"]
-
-[sub_resource type="Gradient" id="Gradient_2"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
-gradient = SubResource("Gradient_2")
-
-[sub_resource type="Gradient" id="Gradient_1"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_1"]
-gradient = SubResource("Gradient_1")
+[ext_resource type="Texture2D" path="res://assets/textures/card/card_25.png" id="1_card"]
+[ext_resource type="Script" path="res://resources/card_resource.gd" id="1_owrbs"]
+[ext_resource type="Script" path="res://resources/card_effect/24.gd" id="3_effect"]
 
 [resource]
-script = ExtResource("2_script")
+script = ExtResource("1_owrbs")
 id = 25
 name = "赖着不走"
 cost = 2
 bottom = ExtResource("1_card")
-image = SubResource("GradientTexture2D_1")
-attribute_texture = SubResource("GradientTexture2D_2")
-description = "dot层数延续"
+description = "dot层数延续回合数加1"
 attribute_type = "三角形"
-quality = "高级"
-metadata/_custom_type_script = "uid://06fc3tr82g3l"
+quality = 1
+is_consume = false
+effect_script = ExtResource("3_effect")

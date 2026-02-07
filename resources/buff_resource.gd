@@ -2,8 +2,7 @@ extends GameResource
 
 class_name BuffResource
 
-## 是否为全局buff
-@export var is_static:bool
+@export var buff_id:int
 ## buff名称
 @export var name:StringName
 ## buff描述

@@ -1,26 +1,19 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://5jl51m16ncyg"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://dourcpjht34ml"]
 
-[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_1.png" id="1_eall4"]
-[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_70k0l"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
+[ext_resource type="Script" uid="uid://davdi37ijakqc" path="res://resources/card_effect/7.gd" id="3_effect"]
 
-[sub_resource type="Gradient" id="Gradient_hi1xx"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf7k7"]
-gradient = SubResource("Gradient_hi1xx")
-
-[sub_resource type="Gradient" id="Gradient_mr452"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_37bcd"]
-gradient = SubResource("Gradient_mr452")
+[sub_resource type="Resource" id="Resource_eall4"]
+metadata/__load_path__ = "res://assets/textures/card/card_8.png"
 
 [resource]
-script = ExtResource("2_70k0l")
+script = ExtResource("1_owrbs")
 id = 8
 name = "走为上计"
 cost = 2
-bottom = ExtResource("1_eall4")
-image = SubResource("GradientTexture2D_37bcd")
-attribute_texture = SubResource("GradientTexture2D_nf7k7")
+bottom = SubResource("Resource_eall4")
 description = "分数结算乘2"
 attribute_type = "点"
+quality = 2
+effect_script = ExtResource("3_effect")
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

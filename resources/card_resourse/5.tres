@@ -1,27 +1,17 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://bu5vka0xmhtg6"]
+[gd_resource type="Resource" script_class="CardResource" format=3]
 
-[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_637up"]
-[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_23ufc"]
-
-[sub_resource type="Gradient" id="Gradient_hi1xx"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf7k7"]
-gradient = SubResource("Gradient_hi1xx")
-
-[sub_resource type="Gradient" id="Gradient_mr452"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_37bcd"]
-gradient = SubResource("Gradient_mr452")
+[ext_resource type="Texture2D" path="res://assets/textures/card/card_5.png" id="1_card"]
+[ext_resource type="Script" path="res://resources/card_resource.gd" id="1_owrbs"]
+[ext_resource type="Script" path="res://resources/card_effect/4.gd" id="3_effect"]
 
 [resource]
-script = ExtResource("2_23ufc")
+script = ExtResource("1_owrbs")
 id = 5
 name = "无名火"
 cost = 1
-bottom = ExtResource("1_637up")
-image = SubResource("GradientTexture2D_37bcd")
-attribute_texture = SubResource("GradientTexture2D_nf7k7")
-description = "下一次线类伤害乘2"
+bottom = ExtResource("1_card")
+description = "给敌人挂上怒火状态"
 attribute_type = "点"
-quality = "高级"
-metadata/_custom_type_script = "uid://06fc3tr82g3l"
+quality = 1
+is_consume = false
+effect_script = ExtResource("3_effect")

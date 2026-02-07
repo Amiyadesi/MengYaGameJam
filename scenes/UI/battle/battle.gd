@@ -9,7 +9,7 @@ signal e_stageFinish
 
 var Player:PlayerBattle
 var EnemyGroup:Array[EnemyBattle]
-
+var is_in_battle:bool
 
 @export var player_spawn_point:Control
 @export var enemy_spawn_line:Line2D
@@ -23,6 +23,8 @@ func _ready() -> void:
 	
 	p_stageFinish.connect(_on_p_stage_finish)
 	e_stageFinish.connect(_on_e_stage_finish)
+	await GameEvent.chosen_event
+	is_in_battle = true
 
 
 
@@ -99,7 +101,8 @@ func calculate_enemy_positions_on_line(enemy_count:int,spawn_line:Line2D) -> Arr
 
 
 func _physics_process(_delta: float) -> void:
-	stage_machine()
+	if is_in_battle:
+		stage_machine()
 
 
 

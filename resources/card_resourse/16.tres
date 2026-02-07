@@ -1,28 +1,18 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://web4vj3ms3dq"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://ccc8pwbuenef8"]
 
-[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_1.png" id="1_b431l"]
-[ext_resource type="Script" path="res://resources/card_effect/16.gd" id="2_h6c2s"]
-[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_xg2c3"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
+[ext_resource type="Script" uid="uid://bl7iojnyuuwe5" path="res://resources/card_effect/15.gd" id="3_effect"]
 
-[sub_resource type="Gradient" id="Gradient_hi1xx"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf7k7"]
-gradient = SubResource("Gradient_hi1xx")
-
-[sub_resource type="Gradient" id="Gradient_mr452"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_37bcd"]
-gradient = SubResource("Gradient_mr452")
+[sub_resource type="Resource" id="Resource_b431l"]
+metadata/__load_path__ = "res://assets/textures/card/card_16.png"
 
 [resource]
-script = ExtResource("2_xg2c3")
+script = ExtResource("1_owrbs")
 id = 16
-name = "偷梁换柱"
-bottom = ExtResource("1_b431l")
-image = SubResource("GradientTexture2D_37bcd")
-attribute_texture = SubResource("GradientTexture2D_nf7k7")
-description = "随机选择一张线牌使其费用转化成力量，转化的牌消耗"
+name = "蛐蛐你"
+bottom = SubResource("Resource_b431l")
+description = "造成8点伤害，抽2张牌"
 attribute_type = "线"
-quality = "稀有"
-effect_script = ExtResource("2_h6c2s")
+quality = 2
+effect_script = ExtResource("3_effect")
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

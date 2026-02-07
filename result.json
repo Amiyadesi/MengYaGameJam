@@ -1,0 +1,162 @@
+[
+    {
+        "buff_id": 1,
+        "name": "此路不通·一",
+        "special": "不能再抽到线牌"
+    },
+    {
+        "buff_id": 2,
+        "name": "此路不通·二",
+        "special": "不能再抽到三角形牌"
+    },
+    {
+        "buff_id": 3,
+        "name": "此路不通·三",
+        "special": "不能再抽到四边形牌"
+    },
+    {
+        "buff_id": 4,
+        "name": "此路不通·四",
+        "special": "不能再抽到点牌"
+    },
+    {
+        "buff_id": 5,
+        "name": "此路不通·五",
+        "special": "不能再抽到环牌"
+    },
+    {
+        "buff_id": 6,
+        "name": "夷陵之火",
+        "special": "三角形dot每层段数加一"
+    },
+    {
+        "buff_id": 7,
+        "name": "何意味",
+        "special": "商店触发概率提高"
+    },
+    {
+        "buff_id": 8,
+        "name": "送礼就送",
+        "special": "三角形dot每段基础伤加一"
+    },
+    {
+        "buff_id": 9,
+        "name": "解构",
+        "special": "四边形dot血量扣除上限加5%"
+    },
+    {
+        "buff_id": 10,
+        "name": "及时雨",
+        "special": "持有点加2"
+    },
+    {
+        "buff_id": 11,
+        "name": "真得控制",
+        "special": "分数结算获得点数加2"
+    },
+    {
+        "buff_id": 12,
+        "name": "死生契阔",
+        "special": "战斗时换一首BGM"
+    },
+    {
+        "buff_id": 13,
+        "name": "哈基咪的瞥视·一",
+        "special": "免疫怪物的三角形dot伤害"
+    },
+    {
+        "buff_id": 14,
+        "name": "一点就通",
+        "special": "线牌伤害乘二"
+    },
+    {
+        "buff_id": 15,
+        "name": "生命的起点",
+        "special": "持有点加3"
+    },
+    {
+        "buff_id": 16,
+        "name": "恭喜",
+        "special": "无效果，新年快乐"
+    },
+    {
+        "buff_id": 17,
+        "name": "有舍有得·一",
+        "special": "持有点加10，每局行动点上限减一"
+    },
+    {
+        "buff_id": 18,
+        "name": "哈基咪的瞥视·二",
+        "special": "免疫怪物的四边形dot伤害"
+    },
+    {
+        "buff_id": 19,
+        "name": "哈基咪的瞥视·三",
+        "special": "免疫流血效果"
+    },
+    {
+        "buff_id": 20,
+        "name": "哈基咪的瞥视·四",
+        "special": "免疫虚弱效果"
+    },
+    {
+        "buff_id": 21,
+        "name": "哈基咪的瞥视·五",
+        "special": "免疫瞄准效果"
+    },
+    {
+        "buff_id": 22,
+        "name": "自娱自乐",
+        "special": "无效果，情人节快乐"
+    },
+    {
+        "buff_id": 23,
+        "name": "有舍有得·二",
+        "special": "消耗10点持有点，每局行动点上限加一"
+    },
+    {
+        "buff_id": 24,
+        "name": "羡慕",
+        "special": "遇到的怪物血量上限翻两倍"
+    },
+    {
+        "buff_id": 25,
+        "name": "嫉妒",
+        "special": "遇到的怪物血量上限翻三倍"
+    },
+    {
+        "buff_id": 26,
+        "name": "便宜没好货",
+        "special": "商店货物降价1点"
+    },
+    {
+        "buff_id": 27,
+        "name": "货比三家",
+        "special": "商店货物降价3点"
+    },
+    {
+        "buff_id": 28,
+        "name": "魔术技巧",
+        "special": "战斗时敌人自带一层三角形dot"
+    },
+    {
+        "buff_id": 29,
+        "name": "让我看看",
+        "special": "战斗时敌人自带一层四边形dot"
+    },
+    {
+        "buff_id": 30,
+        "name": "我喜欢你",
+        "special": "三角形dot基础伤害减三，四边形dot扣除血量上限加10%"
+    },
+    {
+        "buff_id": 31,
+        "name": null,
+        "special": null
+    },
+    {
+        "buff_id": 32,
+        "name": null,
+        "special": null
+    }
+]
