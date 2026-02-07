@@ -103,6 +103,7 @@ func _physics_process(_delta: float) -> void:
 
 
 
+
 enum gameStage{
 	change,
 	handle_BUFF,
@@ -150,7 +151,7 @@ func stage_machine():
 		gameStage.start:
 			print("我的回合开始，回费,抽卡")
 			Player.expenses = Player.max_expenses
-			get_card_from_pile(1)
+			get_cards_from_pile(1)
 			############
 			stage_change(gameStage.during)
 			pass
@@ -195,7 +196,7 @@ func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡�
 
 
 
-func get_card_from_pile(quantity:int):
+func get_cards_from_pile(quantity:int):
 	for i in range(quantity):
 		if draw_pile.pile.size() > 0 and card_desk.card_count() < 10:
 			var pile = draw_pile.pile
@@ -205,6 +206,37 @@ func get_card_from_pile(quantity:int):
 			add_new_card(card_resource,card_desk,draw_pile)
 			draw_pile.pile.remove_at(a)
 
+
+func get_card_from_pile_and_change_cost(new_cost:int):
+	if draw_pile.pile.size() > 0 and card_desk.card_count() < 10:
+		var pile = draw_pile.pile
+		var count = pile.size()
+		var a = randi_range(0,count-1)
+		var card_resource = pile[a]
+		add_new_card_and_change_cost(card_resource,card_desk,draw_pile,new_cost)
+
+		draw_pile.pile.remove_at(a)
+
+
+func add_new_card_and_change_cost(cardresourse,to_desk,appearPos,new_cost:int)->Node: #drawPile为生成卡牌的坐标
+	var cardToAdd
+
+	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
+	
+	cardToAdd.global_position = appearPos.global_position
+	cardToAdd.z_index = 10
+	 
+	to_desk.add_card(cardToAdd)
+	cardToAdd.cardResource = cardresourse
+	cardToAdd.cardCost = new_cost
+
+	return cardToAdd
+
+
+
+func get_all_cards() -> Array[Card]:
+	var cards = get_tree().get_nodes_in_group("card")
+	return cards
 
 
 func enemies_action():

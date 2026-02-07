@@ -16,5 +16,6 @@ attribute_texture = ExtResource("1_2x8qa")
 description = "这是一张超级牛B的牌"
 attribute_type = "点"
 quality = "传说"
+is_consume = true
 effect_script = ExtResource("3_6y3j5")
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

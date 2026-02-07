@@ -21,11 +21,11 @@ signal TurnFinish
 var damage:int = 0
 
 
-
-var Strength:int = 0
-#var Defense:int = 0
-var Dot:int = 0#类似毒伤扣毒
-
+var shield: int = 0:
+	set(v):
+		v = max(0,v)
+		shield = v
+		
 
 
 func _ready() -> void:
@@ -33,34 +33,240 @@ func _ready() -> void:
 	add_to_group("CharacterBattle")
 
 
-func attack(target:CharacterBattle,value:int):
+var Strength:int = 0
+
+var rage:bool = false#怒火
+var weak:int = 0
+
+func line_attack(target:CharacterBattle,value:int):
 	var new_value = value
+	if weak:
+		new_value -= 1
+
+	
 	if Strength > 0:
 		new_value = new_value + Strength
+	
+	if rage:
+		new_value *= 2
+		rage = false
+	
+	
 
 	target.under_attack(new_value)
 
 
 
-func under_attack(value):
+func under_line_attack(value:int):
 	var new_value = value
-#	if Defense > 0:
-#		new_value = maxi(1,new_value * 2 / 3)
+	if new_value <= 0:
+		return
+	under_attack(new_value)
+
+
+var dot_triangle:int = 0
+var extra_dot_triangle:int = 0
+var poison_tempering:int = 0
+
+var cut:bool = false #使三角和四边都加点数，不清零,割伤
+
+
+func add_dot_triangle(target:CharacterBattle,value:int):
+	var new_value = value
+	if extra_dot_triangle > 0:
+		new_value += extra_dot_triangle
 	
+	if cut:
+		new_value += 2
+	
+	
+	if poison_tempering > 0:
+		new_value += poison_tempering
+		poison_tempering = 0
+
+	target.get_dot_triangle(new_value)
+
+
+var dot_heal:bool = false#减少负面状态
+
+var bleeding:bool = false
+
+func get_dot_triangle(value:int):
+	var new_value = value
+	
+	if bleeding:
+		new_value += 2
+		
+	if dot_heal:
+		new_value -= 1
+		dot_heal = false
+	
+
+########################################
+
+	dot_triangle += new_value
+
+
+var dot_quadrilateral:int = 0
+var extra_dot_quadrilateral:int = 0
+
+
+func add_dot_quadrilateral(target:CharacterBattle,value:int):
+	var new_value = value
+	if extra_dot_quadrilateral > 0:
+		new_value += extra_dot_quadrilateral
+	
+	if cut:
+		new_value += 2
+	
+	if poison_tempering > 0:
+		new_value += poison_tempering
+		poison_tempering = 0
+
+	target.get_dot_quadrilateral(new_value)
+
+
+
+func get_dot_quadrilateral(value:int):
+	var new_value = value
+	
+	if bleeding:
+		new_value += 2
+
+	if dot_heal:
+		new_value -= 1
+		dot_heal = false
+
+	dot_quadrilateral += new_value
+
+
+
+var extra_triangle_base_damage:int = 0
+var fragile:bool = false
+var extra_triangle_frequency:int = 0
+
+var be_hit:bool = false #瞄准,被瞄准
+
+var keep_dot_triangle:int = 0
+var keep_dot_quadrilateral:int = 0
+
+
+func settlement_dot_triangle():
+	if dot_triangle <= 0:
+		return
+
+	var base_damage:= 1
+	if extra_triangle_base_damage > 0:
+		base_damage += extra_triangle_base_damage
+
+	if fragile:
+		base_damage += 1
+		fragile = false
+	
+	if be_hit:
+		base_damage *= 2
+
+
+	var frequency:= 3
+	frequency *= dot_triangle
+	if extra_triangle_frequency > 0:
+		frequency += extra_dot_quadrilateral
+
+	for i in range(frequency):
+		under_attack(base_damage)
+	
+	if keep_dot_triangle > 0:
+		keep_dot_triangle -= 1
+		return
+	
+	dot_triangle = 0
+
+
+var extra_quadrilater_percentage:float:
+	set(v):
+		v = minf(v,0.9)
+		extra_quadrilater_percentage = v
+
+
+func settlement_dot_quadrilateral():
+	if dot_quadrilateral <= 0:
+		return
+		
+	var percentage = 0.1 + extra_quadrilater_percentage
+	
+	if be_hit:
+		percentage += 0.1
+
+
+	var base_damage = health * percentage
+
+	var frequency = dot_quadrilateral
+
+	for i in range(frequency):
+		under_attack(base_damage)
+	
+	
+	if keep_dot_quadrilateral > 0:
+		keep_dot_quadrilateral -= 1
+	
+	dot_quadrilateral = 0
+
+
+
+
+func attack(target:CharacterBattle,value:int):#此attack不受护盾阻挡
+	var new_value = value
+	if Strength > 0:
+		new_value = new_value + Strength
+
+	target.reduce_health(new_value)
+
+
+
+func under_attack(value:int):
+	var new_value = value
+
+	if shield > 0:
+		shield -= new_value
+	
+	if new_value > shield:
+		new_value -= shield
+	
+#可以加免伤逻辑计算new_value
+
+		health -= new_value
+
+
+
+
+func reduce_health(value:int):
+	var new_value = value
+#####################
 	health -= new_value
-
-
 
 
 func get_buff(buff_name:String,count:int):
 	match buff_name:
 		"Strength":
 			Strength += count
-		"Dot":
-			Dot += count
-	
+
+		"poison_tempering":
+			poison_tempering += count
+
+		"rage":
+			rage = true
+
+		"be_hit":
+			be_hit = true
 
 func on_TurnFinish():#结算一轮
+	
+	settlement_dot_triangle()
+	settlement_dot_quadrilateral()
 	Strength = 0
 	
+	if weak > 0 :
+		weak -= 1
 	
+	bleeding = false
+	return
