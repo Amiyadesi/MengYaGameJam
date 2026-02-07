@@ -1,27 +1,19 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://blpni0yhf0fb"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://cq72xouhx8p34"]
 
-[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_card"]
-[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
+[ext_resource type="Script" path="res://resources/card_effect/31.gd" id="3_effect"]
 
-[sub_resource type="Gradient" id="Gradient_2"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
-gradient = SubResource("Gradient_2")
-
-[sub_resource type="Gradient" id="Gradient_1"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_1"]
-gradient = SubResource("Gradient_1")
+[sub_resource type="Resource" id="Resource_rpgfy"]
+metadata/__load_path__ = "res://assets/textures/card/card_32.png"
 
 [resource]
-script = ExtResource("2_script")
+script = ExtResource("1_owrbs")
 id = 32
 name = "等下一个天亮"
 cost = 1
-bottom = ExtResource("1_card")
-image = SubResource("GradientTexture2D_1")
-attribute_texture = SubResource("GradientTexture2D_2")
-description = "若敌人有一层dot则基础伤加3，若无则加3层dot"
+bottom = SubResource("Resource_rpgfy")
+description = "若敌人有1层dot则基础伤加3，若无则加3层dot"
 attribute_type = "三角形"
-quality = "传说"
+quality = 3
+effect_script = ExtResource("3_effect")
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

@@ -1,28 +1,17 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://dy1f1vci4ma4f"]
+[gd_resource type="Resource" script_class="CardResource" format=3]
 
-[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_nr35v"]
-[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_2n4so"]
-
-[sub_resource type="Gradient" id="Gradient_hi1xx"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf7k7"]
-gradient = SubResource("Gradient_hi1xx")
-
-[sub_resource type="Gradient" id="Gradient_mr452"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_37bcd"]
-gradient = SubResource("Gradient_mr452")
+[ext_resource type="Texture2D" path="res://assets/textures/card/card_2.png" id="1_card"]
+[ext_resource type="Script" path="res://resources/card_resource.gd" id="1_owrbs"]
+[ext_resource type="Script" path="res://resources/card_effect/1.gd" id="3_effect"]
 
 [resource]
-script = ExtResource("2_2n4so")
+script = ExtResource("1_owrbs")
 id = 2
 name = "情谊"
 cost = 1
-bottom = ExtResource("1_nr35v")
-image = SubResource("GradientTexture2D_37bcd")
-attribute_texture = SubResource("GradientTexture2D_nf7k7")
-description = "抽三张牌"
+bottom = ExtResource("1_card")
+description = "抽3张牌"
 attribute_type = "点"
-quality = "普通"
+quality = 0
 is_consume = true
-metadata/_custom_type_script = "uid://06fc3tr82g3l"
+effect_script = ExtResource("3_effect")

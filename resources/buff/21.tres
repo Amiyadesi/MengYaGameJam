@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BuffResource" format=3]
+
+[ext_resource type="Script" path="res://resources/buff_resource.gd" id="1_owrbs"]
+
+[resource]
+script = ExtResource("1_owrbs")
+is_static = false
+name = "哈基咪的瞥视·五"
+description = "免疫瞄准效果"
+effect = 0

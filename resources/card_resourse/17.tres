@@ -1,27 +1,19 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://dsxj66bby7ov2"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://db7i5x2bl2wds"]
 
-[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_bgptq"]
-[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_s0dow"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
+[ext_resource type="Script" uid="uid://cxj56l6drucpw" path="res://resources/card_effect/16.gd" id="3_effect"]
 
-[sub_resource type="Gradient" id="Gradient_hi1xx"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_nf7k7"]
-gradient = SubResource("Gradient_hi1xx")
-
-[sub_resource type="Gradient" id="Gradient_mr452"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_37bcd"]
-gradient = SubResource("Gradient_mr452")
+[sub_resource type="Resource" id="Resource_b431l"]
+metadata/__load_path__ = "res://assets/textures/card/card_17.png"
 
 [resource]
-script = ExtResource("2_s0dow")
+script = ExtResource("1_owrbs")
 id = 17
-name = "八方来财"
-cost = 3
-bottom = ExtResource("1_bgptq")
-image = SubResource("GradientTexture2D_37bcd")
-attribute_texture = SubResource("GradientTexture2D_nf7k7")
-description = "造成20点伤害并复制这张牌到牌库且费用减一，0费卡使用后则不再复制"
+name = "达利园效应"
+cost = 2
+bottom = SubResource("Resource_b431l")
+description = "造成12点伤害并根据牌库剩余数量增加伤害"
 attribute_type = "线"
-quality = "稀有"
+quality = 2
+effect_script = ExtResource("3_effect")
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

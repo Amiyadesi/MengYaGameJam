@@ -15,6 +15,7 @@ signal click(resource:GameResource)
 
 var hover_tween: Tween
 var is_mouse_entered: bool
+var can_input:bool = true
 var original_scale: Vector2
 
 # Called when the node enters the scene tree for the first time.
@@ -26,9 +27,10 @@ func _ready() -> void:
 	
 
 func _gui_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton && is_mouse_entered && event.button_index == 1 && event.pressed:
+	if event is InputEventMouseButton && is_mouse_entered && event.button_index == 1 && event.pressed && can_input:
 		print(display_resource)
 		click.emit(display_resource)
+		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
