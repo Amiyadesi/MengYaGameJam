@@ -36,16 +36,22 @@ func _ready() -> void:
 var Strength:int = 0
 
 var rage:bool = false#怒火
-
+var weak:int = 0
 
 func line_attack(target:CharacterBattle,value:int):
 	var new_value = value
+	if weak:
+		new_value -= 1
+
+	
 	if Strength > 0:
 		new_value = new_value + Strength
 	
 	if rage:
 		new_value *= 2
 		rage = false
+	
+	
 
 	target.under_attack(new_value)
 
@@ -53,7 +59,8 @@ func line_attack(target:CharacterBattle,value:int):
 
 func under_line_attack(value:int):
 	var new_value = value
-############################################################
+	if new_value <= 0:
+		return
 	under_attack(new_value)
 
 
@@ -82,11 +89,19 @@ func add_dot_triangle(target:CharacterBattle,value:int):
 
 var dot_heal:bool = false#减少负面状态
 
+var bleeding:bool = false
+
 func get_dot_triangle(value:int):
 	var new_value = value
+	
+	if bleeding:
+		new_value += 2
+		
 	if dot_heal:
 		new_value -= 1
 		dot_heal = false
+	
+
 ########################################
 
 	dot_triangle += new_value
@@ -114,6 +129,9 @@ func add_dot_quadrilateral(target:CharacterBattle,value:int):
 
 func get_dot_quadrilateral(value:int):
 	var new_value = value
+	
+	if bleeding:
+		new_value += 2
 
 	if dot_heal:
 		new_value -= 1
@@ -131,6 +149,7 @@ var be_hit:bool = false #瞄准,被瞄准
 
 var keep_dot_triangle:int = 0
 var keep_dot_quadrilateral:int = 0
+
 
 func settlement_dot_triangle():
 	if dot_triangle <= 0:
@@ -241,7 +260,13 @@ func get_buff(buff_name:String,count:int):
 			be_hit = true
 
 func on_TurnFinish():#结算一轮
-	Strength = 0
+	
 	settlement_dot_triangle()
 	settlement_dot_quadrilateral()
+	Strength = 0
+	
+	if weak > 0 :
+		weak -= 1
+	
+	bleeding = false
 	return
