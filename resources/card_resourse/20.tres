@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://bibbxjiemmkmg"]
 
-[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_knhuw"]
+[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_1.png" id="1_knhuw"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_15648"]
 
 [sub_resource type="Gradient" id="Gradient_hi1xx"]
@@ -23,5 +23,4 @@ image = SubResource("GradientTexture2D_37bcd")
 attribute_texture = SubResource("GradientTexture2D_nf7k7")
 description = "消耗所有线牌，一张线牌加一行动点"
 attribute_type = "线"
-quality = "传说"
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

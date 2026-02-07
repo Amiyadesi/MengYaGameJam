@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://web4vj3ms3dq"]
 
-[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_b431l"]
+[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_1.png" id="1_b431l"]
+[ext_resource type="Script" path="res://resources/card_effect/16.gd" id="2_h6c2s"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_xg2c3"]
 
 [sub_resource type="Gradient" id="Gradient_hi1xx"]
@@ -20,7 +21,8 @@ name = "偷梁换柱"
 bottom = ExtResource("1_b431l")
 image = SubResource("GradientTexture2D_37bcd")
 attribute_texture = SubResource("GradientTexture2D_nf7k7")
-description = "选择一张牌，使其费用转化成力量"
+description = "随机选择一张线牌使其费用转化成力量，转化的牌消耗"
 attribute_type = "线"
 quality = "稀有"
+effect_script = ExtResource("2_h6c2s")
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

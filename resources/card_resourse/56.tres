@@ -25,5 +25,4 @@ image = SubResource("GradientTexture2D_1")
 attribute_texture = SubResource("GradientTexture2D_2")
 description = "跳过怪物回合"
 attribute_type = "环"
-quality = "稀有"
 metadata/_custom_type_script = "uid://06fc3tr82g3l"
