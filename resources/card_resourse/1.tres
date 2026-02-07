@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://dlujv3x3wqlkt"]
 
-[ext_resource type="Texture2D" uid="uid://wflniyaajq0a" path="res://assets/textures/card/card_1.png" id="1_5efn8"]
+[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_1.png" id="1_card"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_xoev8"]
 
 [sub_resource type="Gradient" id="Gradient_hi1xx"]
@@ -17,12 +17,11 @@ gradient = SubResource("Gradient_mr452")
 script = ExtResource("1_xoev8")
 id = 1
 name = "笑面虎"
-bottom = ExtResource("1_5efn8")
+bottom = ExtResource("1_card")
 image = SubResource("GradientTexture2D_37bcd")
 attribute_texture = SubResource("GradientTexture2D_nf7k7")
 description = "力量加一"
 attribute_type = "点"
-type = "技能"
 quality = "普通"
 is_consume = true
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

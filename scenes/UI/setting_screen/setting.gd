@@ -24,6 +24,7 @@ var _angle_rect_3: float = PI  # texture_rect_3 的当前角度（初始在对�
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	animation_player.play("in")
 	if is_in_menu:
 		back_menu.visible = false
 	SaveManager.load_settings()
@@ -82,5 +83,5 @@ func _get_ellipse_position(center: Vector2, angle: float) -> Vector2:
 
 func exit() -> void:
 	animation_player.play("in",-1,-3)
-	await animation_player.animation_finished
+	await get_tree().create_timer(1).timeout
 	get_parent().queue_free()

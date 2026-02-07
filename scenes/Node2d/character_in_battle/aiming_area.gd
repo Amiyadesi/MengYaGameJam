@@ -14,7 +14,10 @@ func _ready() -> void:
 #	else:
 #		print("绑定成功")
 	animate_lable.hide()
- 
+	PlayerData.not_drag.connect(func():
+		if animate_lable != null:
+			animate_lable.visible = false
+		)
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exit)
 	
@@ -26,7 +29,6 @@ func _on_mouse_entered() -> void:
 			animate_lable.visible = true
 
 func _on_mouse_exit() -> void:
-	if PlayerData.is_drag:
-		unaiming.emit(owner)
-		if animate_lable != null:
-			animate_lable.visible = false
+	unaiming.emit(owner)
+	if animate_lable != null:
+		animate_lable.visible = false

@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/card/cardDesk/card_desk.tscn" id="12_2t1a0"]
 [ext_resource type="PackedScene" uid="uid://de1crv03hjw6m" path="res://scenes/UI/card/cards/display_card.tscn" id="13_2t1a0"]
 [ext_resource type="Script" uid="uid://c5e83vvcyvcfh" path="res://scenes/UI/battle/chose_screen.gd" id="13_p2lit"]
+[ext_resource type="PackedScene" uid="uid://opcjr0m30bkl" path="res://scenes/UI/shop/shop.tscn" id="16_cwoni"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_smeqk"]
 shader = ExtResource("1_0xyfg")
@@ -965,6 +966,8 @@ text = "➔"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Shop" parent="." unique_id=1024696671 instance=ExtResource("16_cwoni")]
+visible = false
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=365659112]
 libraries/ = SubResource("AnimationLibrary_1sqo7")
-autoplay = &"enter_3"

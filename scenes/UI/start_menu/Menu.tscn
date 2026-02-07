@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://7yghn5a5upd7" path="res://assets/textures/main_menu/ball/ball3.png" id="10_0t7he"]
 [ext_resource type="Texture2D" uid="uid://bqer080ewifsg" path="res://assets/textures/main_menu/ball/ball1.png" id="10_2fa30"]
 [ext_resource type="Texture2D" uid="uid://clysjc6k6ps8b" path="res://assets/textures/main_menu/decoration/decoration1.png" id="11_c1v5i"]
+[ext_resource type="AudioStream" uid="uid://b0ixxnqkk4psp" path="res://assets/music/ui.wav" id="24_2fa30"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iudb8"]
 shader = ExtResource("1_33sit")
@@ -1099,3 +1100,7 @@ autoplay = &"in"
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1909424109]
 libraries/ = SubResource("AnimationLibrary_uio42")
 autoplay = &"moving"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1501786942]
+stream = ExtResource("24_2fa30")
+autoplay = true

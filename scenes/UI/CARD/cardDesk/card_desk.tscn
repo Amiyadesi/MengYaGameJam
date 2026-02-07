@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cyfjoegmychqu"]
 
-[ext_resource type="Script" uid="uid://c87e61bdlbgqp" path="res://scenes/UI/CARD/cardDesk/card_desk.gd" id="1_o3q0o"]
+[ext_resource type="Script" uid="uid://c87e61bdlbgqp" path="res://scenes/UI/card/cardDesk/card_desk.gd" id="1_o3q0o"]
 
 [sub_resource type="Gradient" id="Gradient_5enbd"]
 

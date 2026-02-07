@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://m7meuxe2g2fu"]
 
 [ext_resource type="Script" uid="uid://b6ngkalblo53g" path="res://scenes/Node2d/card_game_test/card_game_test.gd" id="1_s7eas"]
-[ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/CARD/cardDesk/card_desk.tscn" id="2_nmrsm"]
-[ext_resource type="PackedScene" uid="uid://cj7oikkqtntyt" path="res://scenes/UI/CARD/playerSide/cardPile/card_pile.tscn" id="3_s8sog"]
+[ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/card/cardDesk/card_desk.tscn" id="2_nmrsm"]
+[ext_resource type="PackedScene" uid="uid://cj7oikkqtntyt" path="res://scenes/UI/card/playerSide/cardPile/card_pile.tscn" id="3_s8sog"]
 
 [node name="CardGameTest" type="Node2D" unique_id=1880757979 node_paths=PackedStringArray("player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk") groups=["CardGameManager"]]
 script = ExtResource("1_s7eas")

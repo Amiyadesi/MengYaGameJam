@@ -1,5 +1,6 @@
 extends Node
 
+signal not_drag
 
 @export var card_pile:Array[CardResource] 
 

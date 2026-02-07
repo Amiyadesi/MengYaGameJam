@@ -184,12 +184,11 @@ func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡�
 
 	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
 	
-
-	 
 	cardToAdd.global_position = appearPos.global_position
 	cardToAdd.z_index = 10
+	 
 	to_desk.add_card(cardToAdd)
-	cardToAdd.cardResourse = cardresourse
+	cardToAdd.cardResource = cardresourse
 	
 
 	return cardToAdd

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cfrkmsg5xbdqd"
-path="res://.godot/imported/ca.png-e09d89e67d060c4afaf61f73d7c6221b.ctex"
+uid="uid://dku3u4h3alcqi"
+path="res://.godot/imported/slm.png-d24ab77dedb3d7ce8d86d1d2a4d5800b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/card/ca.png"
-dest_files=["res://.godot/imported/ca.png-e09d89e67d060c4afaf61f73d7c6221b.ctex"]
+source_file="res://assets/textures/不知道咋分/slm.png"
+dest_files=["res://.godot/imported/slm.png-d24ab77dedb3d7ce8d86d1d2a4d5800b.ctex"]
 
 [params]
 
