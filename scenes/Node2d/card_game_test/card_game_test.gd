@@ -147,7 +147,7 @@ func stage_machine():
 			stage_change(gameStage.start)
 			
 			pass
-		
+
 		gameStage.start:
 			print("我的回合开始，回费,抽卡")
 			Player.expenses = Player.max_expenses
