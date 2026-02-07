@@ -23,7 +23,6 @@ config/icon="res://icon.svg"
 
 SaveManager="*uid://dxwhkqq1xh5th"
 GuiTransitions="*uid://lbwvyqfdnu7x"
-BuffManager="*uid://dgojtvabrc0uy"
 PlayerData="*uid://k7bocaik2b8e"
 GameEvent="*uid://cc60mh7q0coap"
 BuffData="*uid://d2uoxjjdkuro8"

@@ -17,6 +17,11 @@ signal TurnFinish
 			return
 		health = v
 
+@onready var rage_color: ColorRect = $RageColor
+@onready var poision_particles_2d: GPUParticles2D = $PoisionParticles2D
+@onready var vulnerable_particles_2d: GPUParticles2D = $VulnerableParticles2D
+@onready var weak_tex: Sprite2D = $WeakTex
+@onready var blood_tex: Sprite2D = $BloodTex
 
 var damage:int = 0
 
@@ -25,6 +30,8 @@ var shield: int = 0:
 	set(v):
 		v = max(0,v)
 		shield = v
+		if v > 0:
+			state_container
 		
 
 
@@ -35,8 +42,20 @@ func _ready() -> void:
 
 var Strength:int = 0
 
-var rage:bool = false#怒火
-var weak:int = 0
+var rage:bool = false:#怒火
+	set(v):
+		rage = v
+		if rage:
+			rage_color.show()
+		else:
+			rage_color.hide()
+var weak:int = 0:
+	set(v):
+		weak = v
+		if v > 0:
+			weak_tex.show()
+		else:
+			weak_tex.hide()
 
 func line_attack(target:CharacterBattle,value:int):
 	var new_value = value
@@ -228,6 +247,7 @@ func under_attack(value:int):
 
 	if shield > 0:
 		shield -= new_value
+		new_value = 0
 	
 	if new_value > shield:
 		new_value -= shield

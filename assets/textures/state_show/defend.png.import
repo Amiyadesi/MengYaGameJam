@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bejsw1pdtklpc"
-path="res://.godot/imported/touguan.png-cf26b178ff9be77e54d3bf8f928efd3d.ctex"
+uid="uid://dkr5yvp1j8sdn"
+path="res://.godot/imported/defend.png-06ddf2b172a02cf18eb18c6e7d80fefb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/不知道咋分/touguan.png"
-dest_files=["res://.godot/imported/touguan.png-cf26b178ff9be77e54d3bf8f928efd3d.ctex"]
+source_file="res://assets/textures/state_show/defend.png"
+dest_files=["res://.godot/imported/defend.png-06ddf2b172a02cf18eb18c6e7d80fefb.ctex"]
 
 [params]
 

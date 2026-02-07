@@ -1,8 +1,10 @@
-[gd_resource type="Resource" script_class="CardResource" format=3]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/card/card_47.png" id="1_card"]
-[ext_resource type="Script" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" path="res://resources/card_effect/46.gd" id="3_effect"]
+[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_47.png" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_mr452"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
+[ext_resource type="Script" path="res://resources/card_effect/47.gd" id="3_effect"]
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="4_37bcd"]
 
 [resource]
 script = ExtResource("1_owrbs")
@@ -10,8 +12,11 @@ id = 47
 name = "请神上身"
 cost = 3
 bottom = ExtResource("1_card")
+image = ExtResource("4_37bcd")
+attribute_texture = ExtResource("1_mr452")
 description = "挂3层dot，加2行动点，4边形dot永久不消除"
 attribute_type = "四边形"
 quality = 3
 is_consume = false
 effect_script = ExtResource("3_effect")
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

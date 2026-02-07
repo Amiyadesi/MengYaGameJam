@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="BuffResource" format=3]
+[gd_resource type="Resource" script_class="BuffResource" format=3 uid="uid://bcji1sd8dvd58"]
 
-[ext_resource type="Script" path="res://resources/buff_resource.gd" id="1_owrbs"]
+[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://cw0bacqj823xl" path="res://resources/buff_resource.gd" id="1_owrbs"]
 
 [resource]
 script = ExtResource("1_owrbs")
-is_static = false
+id = 27
 name = "货比三家"
 description = "商店货物降价3点"
-effect = 0
+buff_icon = ExtResource("1_icon")

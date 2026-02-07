@@ -1,19 +1,22 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://naeo7pwwu1cm"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
+[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_20.png" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_mr452"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" uid="uid://c0q7ea0cu2vct" path="res://resources/card_effect/19.gd" id="3_effect"]
-
-[sub_resource type="Resource" id="Resource_knhuw"]
-metadata/__load_path__ = "res://assets/textures/card/card_20.png"
+[ext_resource type="Script" path="res://resources/card_effect/20.gd" id="3_effect"]
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="4_37bcd"]
 
 [resource]
 script = ExtResource("1_owrbs")
 id = 20
 name = "全场买单"
 cost = 3
-bottom = SubResource("Resource_knhuw")
+bottom = ExtResource("1_card")
+image = ExtResource("4_37bcd")
+attribute_texture = ExtResource("1_mr452")
 description = "消耗所有线牌，1张线牌加1行动点"
 attribute_type = "线"
 quality = 3
+is_consume = false
 effect_script = ExtResource("3_effect")
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

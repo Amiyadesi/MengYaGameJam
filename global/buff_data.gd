@@ -1,6 +1,5 @@
 extends Node
 
-class_name buffdata
 
 var BuffArray:Dictionary[String,bool] = {
 	"yilingzhihuo" = false,

@@ -1,17 +1,19 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://ibbrsry4hurh"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
+[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_9.png" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_mr452"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" path="res://resources/card_effect/8.gd" id="3_effect"]
-
-[sub_resource type="Resource" id="Resource_eall4"]
-metadata/__load_path__ = "res://assets/textures/card/card_9.png"
+[ext_resource type="Script" path="res://resources/card_effect/9.gd" id="3_effect"]
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="4_37bcd"]
 
 [resource]
 script = ExtResource("1_owrbs")
 id = 9
 name = "全体听令"
 cost = 3
-bottom = SubResource("Resource_eall4")
+bottom = ExtResource("1_card")
+image = ExtResource("4_37bcd")
+attribute_texture = ExtResource("1_mr452")
 description = "使牌桌上所有牌的费用为0"
 attribute_type = "点"
 quality = 3

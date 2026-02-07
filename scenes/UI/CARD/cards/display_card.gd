@@ -25,6 +25,12 @@ func _ready() -> void:
 	mouse_exited.connect(_on_mouse_exited)
 	load_resource(display_resource)
 	
+func ban_input() -> void:
+	can_input = false
+	mouse_entered.disconnect(_on_mouse_entered)
+	mouse_exited.disconnect(_on_mouse_exited)
+	var tween = create_tween()
+	tween.tween_property(self,"modulate:a",.5,.3)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton && is_mouse_entered && event.button_index == 1 && event.pressed && can_input:
@@ -93,3 +99,23 @@ func load_buff_resource(resource: BuffResource) -> void:
 		cost.visible = false
 	if attribute_texture:
 		attribute_texture.visible = false
+
+func shake( strength: float = 30, duration: float = 0.4) -> void:
+
+	var orig_pos := position
+	var shake_count := 10
+	var tween := create_tween()
+	
+	for i in shake_count:
+		var shake_offset := Vector2(randf_range(-10, 10), randf_range(-10, 10))
+		var target := orig_pos + strength * shake_offset
+		if i % 2 == 0: 
+			target = orig_pos
+		tween.tween_property(self, "position", target, duration / float(shake_count))
+		strength *= 0.75
+	
+	tween.finished.connect(
+	func(): 
+		if self:
+			self.position = orig_pos)
+			

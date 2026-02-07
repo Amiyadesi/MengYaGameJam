@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="BuffResource" format=3]
+[gd_resource type="Resource" script_class="BuffResource" format=3 uid="uid://cv86iijv8rapq"]
 
-[ext_resource type="Script" path="res://resources/buff_resource.gd" id="1_owrbs"]
+[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://cw0bacqj823xl" path="res://resources/buff_resource.gd" id="1_owrbs"]
 
 [resource]
 script = ExtResource("1_owrbs")
-is_static = false
+id = 20
 name = "哈基咪的瞥视·四"
 description = "免疫虚弱效果"
-effect = 0
+buff_icon = ExtResource("1_icon")
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

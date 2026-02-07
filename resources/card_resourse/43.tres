@@ -1,27 +1,22 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://o17i46x4tbd6"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
-[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_1.png" id="1_card"]
-[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="2_script"]
-
-[sub_resource type="Gradient" id="Gradient_2"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2"]
-gradient = SubResource("Gradient_2")
-
-[sub_resource type="Gradient" id="Gradient_1"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_1"]
-gradient = SubResource("Gradient_1")
+[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_43.png" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_mr452"]
+[ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
+[ext_resource type="Script" path="res://resources/card_effect/43.gd" id="3_effect"]
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="4_37bcd"]
 
 [resource]
-script = ExtResource("2_script")
+script = ExtResource("1_owrbs")
 id = 43
 name = "不食肉糜"
 cost = 3
 bottom = ExtResource("1_card")
-image = SubResource("GradientTexture2D_1")
-attribute_texture = SubResource("GradientTexture2D_2")
+image = ExtResource("4_37bcd")
+attribute_texture = ExtResource("1_mr452")
 description = "立即结算当前dot，加3行动点"
 attribute_type = "四边形"
-quality = "稀有"
+quality = 2
+is_consume = false
+effect_script = ExtResource("3_effect")
 metadata/_custom_type_script = "uid://06fc3tr82g3l"

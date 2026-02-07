@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://de1crv03hjw6m"]
 
 [ext_resource type="Script" uid="uid://bofwxl5e3ecq1" path="res://scenes/UI/card/cards/display_card.gd" id="1_w8dvt"]
-[ext_resource type="Resource" uid="uid://ctvsn31pkxwnd" path="res://resources/buff/test_buff.tres" id="2_2xanq"]
+[ext_resource type="Resource" path="res://resources/buff/5.tres" id="2_2xanq"]
 [ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_heyws"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="3_2xanq"]
 

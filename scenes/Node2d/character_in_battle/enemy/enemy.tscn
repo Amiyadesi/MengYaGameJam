@@ -3,6 +3,12 @@
 [ext_resource type="Script" uid="uid://g6jh463morvs" path="res://scenes/Node2d/character_in_battle/enemy/enemy.gd" id="1_tfp4k"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_tjqce"]
 [ext_resource type="Script" uid="uid://we6tt8ggytti" path="res://scenes/Node2d/character_in_battle/aiming_area.gd" id="3_foidv"]
+[ext_resource type="Shader" uid="uid://dk42a1hb0s32j" path="res://resources/shader/ragecolor.gdshader" id="4_h7xsr"]
+[ext_resource type="Texture2D" uid="uid://dkr5yvp1j8sdn" path="res://assets/textures/state_show/defend.png" id="5_7hlti"]
+[ext_resource type="Texture2D" uid="uid://dmmsavkq0m34w" path="res://assets/textures/state_show/du_particle.png" id="5_i2imy"]
+[ext_resource type="Texture2D" uid="uid://cft11ee3xdl2t" path="res://assets/textures/state_show/easy_damage.png" id="6_34vqe"]
+[ext_resource type="Texture2D" uid="uid://db84fpmx6vhyl" path="res://assets/textures/state_show/triangle_dot.png" id="6_m1vpm"]
+[ext_resource type="Texture2D" uid="uid://ciiug1jm14bei" path="res://assets/textures/state_show/rectangle_dot.png" id="7_jnd24"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h7xsr"]
 size = Vector2(128, 408)
@@ -45,6 +51,24 @@ _data = {
 &"be_aimed": SubResource("Animation_foidv")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_218br"]
+shader = ExtResource("4_h7xsr")
+shader_parameter/sample_tex = ExtResource("1_tjqce")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i2imy"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_34vqe"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yb7qs"]
+load_path = "res://.godot/imported/weak.png-e58d4d48e1c8fa19efb293011608704a.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7hlti"]
+load_path = "res://.godot/imported/touguan.png-cf26b178ff9be77e54d3bf8f928efd3d.ctex"
+
 [node name="Enemy" type="CharacterBody2D" unique_id=486208590 node_paths=PackedStringArray("texture", "aimingArea") groups=["CharacterBattle"]]
 script = ExtResource("1_tfp4k")
 texture = NodePath("Sprite2D")
@@ -77,3 +101,87 @@ offset_right = 220.00006
 offset_bottom = -126.0
 theme_override_font_sizes/font_size = 105
 text = "🡸"
+
+[node name="RageColor" type="ColorRect" parent="." unique_id=381856575]
+material = SubResource("ShaderMaterial_218br")
+offset_left = -62.0
+offset_top = -408.0
+offset_right = 63.0
+offset_bottom = -1.0
+mouse_filter = 2
+color = Color(1, 0, 0, 0.31764707)
+
+[node name="StateContainer" type="HBoxContainer" parent="." unique_id=2096874590]
+offset_left = -256.0
+offset_top = 1.0
+offset_right = 256.0
+offset_bottom = 101.0
+mouse_filter = 2
+
+[node name="Control" type="HBoxContainer" parent="StateContainer" unique_id=133206982]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="StateContainer/Control" unique_id=6126259]
+layout_mode = 2
+texture = ExtResource("5_7hlti")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="StateContainer/Control" unique_id=557488456]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "111"
+vertical_alignment = 1
+
+[node name="Control2" type="HBoxContainer" parent="StateContainer" unique_id=1998901301]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="StateContainer/Control2" unique_id=1102639055]
+layout_mode = 2
+texture = ExtResource("6_m1vpm")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="StateContainer/Control2" unique_id=1497654341]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "111"
+vertical_alignment = 1
+
+[node name="Control3" type="HBoxContainer" parent="StateContainer" unique_id=430548888]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TextureRect" type="TextureRect" parent="StateContainer/Control3" unique_id=750808382]
+layout_mode = 2
+texture = ExtResource("7_jnd24")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="StateContainer/Control3" unique_id=1843059709]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "111"
+vertical_alignment = 1
+
+[node name="PoisionParticles2D" type="GPUParticles2D" parent="." unique_id=956468976]
+position = Vector2(-1, -127)
+texture = ExtResource("5_i2imy")
+process_material = SubResource("ParticleProcessMaterial_i2imy")
+
+[node name="VulnerableParticles2D" type="GPUParticles2D" parent="." unique_id=360016103]
+position = Vector2(-1, -127)
+texture = ExtResource("6_34vqe")
+process_material = SubResource("ParticleProcessMaterial_34vqe")
+
+[node name="WeakTex" type="Sprite2D" parent="." unique_id=354103527]
+position = Vector2(-1.9999999, -282)
+scale = Vector2(0.21, 0.21)
+texture = SubResource("CompressedTexture2D_yb7qs")
+
+[node name="BloodTex" type="Sprite2D" parent="." unique_id=306603287]
+position = Vector2(0, -413)
+scale = Vector2(0.21, 0.21)
+texture = SubResource("CompressedTexture2D_7hlti")

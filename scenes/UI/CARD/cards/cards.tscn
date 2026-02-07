@@ -64,7 +64,7 @@ offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.07, 1.07)
-color = Color(1.4900565, 0, 1.4900565, 1)
+color = Color(1.0593188, 0, 1.4900565, 1)
 
 [node name="cardBottom" type="TextureRect" parent="cardFace" unique_id=528364129]
 custom_minimum_size = Vector2(160, 240)

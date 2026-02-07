@@ -1,17 +1,19 @@
-[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://de2yfi7m1jhxm"]
+[gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
+[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_56.png" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_mr452"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" path="res://resources/card_effect/55.gd" id="3_effect"]
-
-[sub_resource type="Resource" id="Resource_rixa7"]
-metadata/__load_path__ = "res://assets/textures/card/card_56.png"
+[ext_resource type="Script" path="res://resources/card_effect/56.gd" id="3_effect"]
+[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="4_37bcd"]
 
 [resource]
 script = ExtResource("1_owrbs")
 id = 56
 name = "可以称帝啦"
 cost = 2
-bottom = SubResource("Resource_rixa7")
+bottom = ExtResource("1_card")
+image = ExtResource("4_37bcd")
+attribute_texture = ExtResource("1_mr452")
 description = "玩家获得1层力量，怒火效果，1层淬毒，割伤效果，减1层自己身上的dot层数，摸3张牌，加3行动点"
 attribute_type = "环"
 quality = 2

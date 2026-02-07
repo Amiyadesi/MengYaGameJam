@@ -33,7 +33,6 @@ func _ready() -> void:
 	
 
 func _physics_process(_delta: float) -> void:
-	print(health)
 	if health == 0:
 		cardgamemanager.EnemyGroup.erase(self)
 		queue_free()

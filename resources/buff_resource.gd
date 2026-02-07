@@ -2,7 +2,7 @@ extends GameResource
 
 class_name BuffResource
 
-@export var buff_id:int
+@export var id:int
 ## buff名称
 @export var name:StringName
 ## buff描述

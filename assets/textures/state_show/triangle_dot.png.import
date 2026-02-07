@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dh6svwlqnge1g"
-path="res://.godot/imported/weak.png-e58d4d48e1c8fa19efb293011608704a.ctex"
+uid="uid://db84fpmx6vhyl"
+path="res://.godot/imported/triangle_dot.png-e4eef1f6bd4ad6d4e6c060f6e4cd989b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/不知道咋分/weak.png"
-dest_files=["res://.godot/imported/weak.png-e58d4d48e1c8fa19efb293011608704a.ctex"]
+source_file="res://assets/textures/state_show/triangle_dot.png"
+dest_files=["res://.godot/imported/triangle_dot.png-e4eef1f6bd4ad6d4e6c060f6e4cd989b.ctex"]
 
 [params]
 
