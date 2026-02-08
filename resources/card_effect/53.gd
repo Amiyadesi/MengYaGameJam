@@ -2,4 +2,4 @@ extends CardEffect
 
 
 func trigger(_user:PlayerBattle,_target:CharacterBattle):
-	_target.bleeding = true
+	_target.get_buff("bleeding",1)

@@ -2,4 +2,4 @@ extends CardEffect
 
 
 func trigger(_user:PlayerBattle,_target:CharacterBattle):
-	_target.weak += 2
+	_target.get_buff("weak",2)

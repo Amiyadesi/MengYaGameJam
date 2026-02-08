@@ -69,9 +69,7 @@ load_path = "res://.godot/imported/touguan.png-cf26b178ff9be77e54d3bf8f928efd3d.
 
 [node name="Player" type="CharacterBody2D" unique_id=486208590 node_paths=PackedStringArray("aimingArea") groups=["CharacterBattle"]]
 script = ExtResource("1_ttpr5")
-max_expenses = null
 aimingArea = NodePath("AimingArea")
-max_health = null
 
 [node name="texture" type="Sprite2D" parent="." unique_id=1902729799]
 position = Vector2(0, -203)

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://611q2ndof75l"]
 
-[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/card/cards/cards.gd" id="1_k6wyi"]
+[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/CARD/cards/cards.gd" id="1_k6wyi"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_xchjj"]
-[ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_52jiq"]
+[ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/CARD/cards/mask_light.gdshader" id="2_52jiq"]
 [ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_1.png" id="3_52jiq"]
 
 [sub_resource type="Gradient" id="Gradient_dgddq"]
@@ -29,7 +29,7 @@ shader_parameter/mask_tex = SubResource("GradientTexture2D_dgddq")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4ri07"]
 
-[node name="cards3" type="Control" unique_id=671108989]
+[node name="cards" type="Control" unique_id=671108989]
 custom_minimum_size = Vector2(160, 240)
 layout_mode = 3
 anchors_preset = 0
