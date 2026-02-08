@@ -3,10 +3,17 @@
 [ext_resource type="Script" uid="uid://bbubpjfv2k1bq" path="res://scenes/Node2d/character_in_battle/player/player.gd" id="1_ttpr5"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="2_38h0v"]
 [ext_resource type="Script" uid="uid://we6tt8ggytti" path="res://scenes/Node2d/character_in_battle/aiming_area.gd" id="2_ttpr5"]
+[ext_resource type="Script" uid="uid://csgq5v36adt5i" path="res://scenes/Node2d/character_in_battle/state_container.gd" id="4_7epxn"]
 [ext_resource type="Shader" uid="uid://dk42a1hb0s32j" path="res://resources/shader/ragecolor.gdshader" id="4_tgpi1"]
 [ext_resource type="Texture2D" uid="uid://dkr5yvp1j8sdn" path="res://assets/textures/state_show/defend.png" id="4_tpa06"]
 [ext_resource type="Texture2D" uid="uid://db84fpmx6vhyl" path="res://assets/textures/state_show/triangle_dot.png" id="5_tgpi1"]
 [ext_resource type="Texture2D" uid="uid://ciiug1jm14bei" path="res://assets/textures/state_show/rectangle_dot.png" id="6_7epxn"]
+[ext_resource type="Texture2D" uid="uid://58umwsv6x6tu" path="res://assets/textures/state_show/powaer.png" id="8_qdgdu"]
+[ext_resource type="Texture2D" uid="uid://dmmsavkq0m34w" path="res://assets/textures/state_show/du_particle.png" id="10_xjpox"]
+[ext_resource type="Texture2D" uid="uid://cft11ee3xdl2t" path="res://assets/textures/state_show/easy_damage.png" id="11_ghvc8"]
+[ext_resource type="Texture2D" uid="uid://wx2j87r3gb0i" path="res://assets/textures/state_show/weak.png" id="12_jdj1a"]
+[ext_resource type="Texture2D" uid="uid://cb0c7qy3v0ffs" path="res://assets/textures/state_show/target.png" id="13_qdgdu"]
+[ext_resource type="Texture2D" uid="uid://bah3472hatjyb" path="res://assets/textures/state_show/bleeding.png" id="14_dton0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gssdi"]
 size = Vector2(65, 145)
@@ -49,29 +56,22 @@ _data = {
 &"loop": SubResource("Animation_gssdi")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_7c810"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xjpox"]
 shader = ExtResource("4_tgpi1")
 shader_parameter/sample_tex = ExtResource("2_38h0v")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1v6b2"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ghvc8"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 98, 0)
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_btuti"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jdj1a"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 98, 0)
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yb7qs"]
-load_path = "res://.godot/imported/weak.png-e58d4d48e1c8fa19efb293011608704a.ctex"
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7hlti"]
-load_path = "res://.godot/imported/touguan.png-cf26b178ff9be77e54d3bf8f928efd3d.ctex"
-
-[node name="Player" type="CharacterBody2D" unique_id=486208590 node_paths=PackedStringArray("aimingArea") groups=["CharacterBattle"]]
+[node name="Player" type="CharacterBody2D" unique_id=486208590 node_paths=PackedStringArray("aimingArea", "sprite") groups=["CharacterBattle"]]
 script = ExtResource("1_ttpr5")
-max_expenses = null
 aimingArea = NodePath("AimingArea")
-max_health = null
+sprite = NodePath("texture")
 
 [node name="texture" type="Sprite2D" parent="." unique_id=1902729799]
 position = Vector2(0, -203)
@@ -103,63 +103,117 @@ offset_bottom = 2.0
 theme_override_font_sizes/font_size = 105
 text = "🡸"
 
-[node name="StateContainer" type="HBoxContainer" parent="." unique_id=203597655]
-offset_left = -256.0
+[node name="StateContainer" type="HBoxContainer" parent="." unique_id=1335798326]
+offset_left = -316.0
 offset_top = 1.0
-offset_right = 256.0
+offset_right = 308.0
 offset_bottom = 101.0
 mouse_filter = 2
+alignment = 1
 
-[node name="Control" type="HBoxContainer" parent="StateContainer" unique_id=953923578]
+[node name="Defend" type="HBoxContainer" parent="StateContainer" unique_id=628597078]
 layout_mode = 2
-size_flags_horizontal = 3
+script = ExtResource("4_7epxn")
 
-[node name="TextureRect" type="TextureRect" parent="StateContainer/Control" unique_id=1930991635]
+[node name="TextureRect" type="TextureRect" parent="StateContainer/Defend" unique_id=514694928]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 texture = ExtResource("4_tpa06")
-expand_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Label" type="Label" parent="StateContainer/Control" unique_id=2145867524]
-layout_mode = 2
+[node name="Label" type="Label" parent="StateContainer/Defend/TextureRect" unique_id=1213217400]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 40
 text = "111"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control2" type="HBoxContainer" parent="StateContainer" unique_id=1625813600]
+[node name="DotTriangle" type="HBoxContainer" parent="StateContainer" unique_id=1663429435]
 layout_mode = 2
-size_flags_horizontal = 3
+script = ExtResource("4_7epxn")
 
-[node name="TextureRect" type="TextureRect" parent="StateContainer/Control2" unique_id=1481501335]
+[node name="TextureRect" type="TextureRect" parent="StateContainer/DotTriangle" unique_id=1396316092]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 texture = ExtResource("5_tgpi1")
-expand_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Label" type="Label" parent="StateContainer/Control2" unique_id=208995613]
-layout_mode = 2
+[node name="Label" type="Label" parent="StateContainer/DotTriangle/TextureRect" unique_id=934777803]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 40
 text = "111"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Control3" type="HBoxContainer" parent="StateContainer" unique_id=1891624189]
+[node name="DotQuadrilateral" type="HBoxContainer" parent="StateContainer" unique_id=1133631392]
 layout_mode = 2
-size_flags_horizontal = 3
+script = ExtResource("4_7epxn")
 
-[node name="TextureRect" type="TextureRect" parent="StateContainer/Control3" unique_id=843049773]
+[node name="TextureRect" type="TextureRect" parent="StateContainer/DotQuadrilateral" unique_id=305805275]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 texture = ExtResource("6_7epxn")
-expand_mode = 2
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Label" type="Label" parent="StateContainer/Control3" unique_id=474320589]
-layout_mode = 2
+[node name="Label" type="Label" parent="StateContainer/DotQuadrilateral/TextureRect" unique_id=954816743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 40
 text = "111"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RageColor" type="ColorRect" parent="." unique_id=1205796866]
-material = SubResource("ShaderMaterial_7c810")
+[node name="Power" type="HBoxContainer" parent="StateContainer" unique_id=249232445]
+layout_mode = 2
+script = ExtResource("4_7epxn")
+
+[node name="TextureRect" type="TextureRect" parent="StateContainer/Power" unique_id=257089232]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+texture = ExtResource("8_qdgdu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="StateContainer/Power/TextureRect" unique_id=511574886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 40
+text = "111"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RageColor" type="ColorRect" parent="." unique_id=1555742546]
+visible = false
+material = SubResource("ShaderMaterial_xjpox")
 offset_left = -62.0
 offset_top = -408.0
 offset_right = 63.0
@@ -167,20 +221,32 @@ offset_bottom = -1.0
 mouse_filter = 2
 color = Color(1, 0, 0, 0.31764707)
 
-[node name="PoisionParticles2D" type="GPUParticles2D" parent="." unique_id=1059800944]
+[node name="PoisionParticles2D" type="GPUParticles2D" parent="." unique_id=1710839759]
 position = Vector2(-1, -127)
-process_material = SubResource("ParticleProcessMaterial_1v6b2")
+emitting = false
+texture = ExtResource("10_xjpox")
+process_material = SubResource("ParticleProcessMaterial_ghvc8")
 
-[node name="VulnerableParticles2D" type="GPUParticles2D" parent="." unique_id=2046594520]
+[node name="VulnerableParticles2D" type="GPUParticles2D" parent="." unique_id=1194923629]
 position = Vector2(-1, -127)
-process_material = SubResource("ParticleProcessMaterial_btuti")
+emitting = false
+texture = ExtResource("11_ghvc8")
+process_material = SubResource("ParticleProcessMaterial_jdj1a")
 
-[node name="WeakTex" type="Sprite2D" parent="." unique_id=881404283]
-position = Vector2(-1.9999999, -282)
+[node name="WeakTex" type="Sprite2D" parent="." unique_id=346699187]
+visible = false
+position = Vector2(2.9999998, -322)
 scale = Vector2(0.21, 0.21)
-texture = SubResource("CompressedTexture2D_yb7qs")
+texture = ExtResource("12_jdj1a")
 
-[node name="BloodTex" type="Sprite2D" parent="." unique_id=222516869]
+[node name="TargetTex" type="Sprite2D" parent="." unique_id=1367679835]
+visible = false
+position = Vector2(0, -206.99998)
+scale = Vector2(2.085, 2.085)
+texture = ExtResource("13_qdgdu")
+
+[node name="BloodTex" type="Sprite2D" parent="." unique_id=907778368]
+visible = false
 position = Vector2(0, -413)
 scale = Vector2(0.21, 0.21)
-texture = SubResource("CompressedTexture2D_7hlti")
+texture = ExtResource("14_dton0")

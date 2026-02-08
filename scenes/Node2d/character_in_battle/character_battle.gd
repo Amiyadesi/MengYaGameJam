@@ -2,10 +2,13 @@ extends CharacterBody2D
 
 class_name CharacterBattle
 
+const FloatText := preload("res://scenes/UI/organ/floating_text.tscn")
+
 signal TurnFinish
 
 
 @export var aimingArea:AimingArea
+@export var sprite:Sprite2D
 
 
 
@@ -22,6 +25,11 @@ signal TurnFinish
 @onready var vulnerable_particles_2d: GPUParticles2D = $VulnerableParticles2D
 @onready var weak_tex: Sprite2D = $WeakTex
 @onready var blood_tex: Sprite2D = $BloodTex
+@onready var target_tex: Sprite2D = $TargetTex
+@onready var defend: StateContainer = $StateContainer/Defend
+@onready var dot_triangle_container: StateContainer = $StateContainer/DotTriangle
+@onready var dot_quadrilateral_container: StateContainer = $StateContainer/DotQuadrilateral
+@onready var power: StateContainer = $StateContainer/Power
 
 var damage:int = 0
 
@@ -30,17 +38,18 @@ var shield: int = 0:
 	set(v):
 		v = max(0,v)
 		shield = v
-		if v > 0:
-			state_container
-		
+		defend.set_lable(v)
 
 
 func _ready() -> void:
 	TurnFinish.connect(on_TurnFinish)
-	add_to_group("CharacterBattle")
+	(rage_color.material as ShaderMaterial).set_shader_parameter("sample_tex",sprite.texture)
 
 
-var Strength:int = 0
+var Strength:int = 0:
+	set(v):
+		Strength = v
+		power.set_lable(v)
 
 var rage:bool = false:#怒火
 	set(v):
@@ -83,9 +92,18 @@ func under_line_attack(value:int):
 	under_attack(new_value)
 
 
-var dot_triangle:int = 0
+var dot_triangle:int = 0:
+	set(v):
+		dot_triangle = v
+		dot_quadrilateral_container.set_lable(v)
 var extra_dot_triangle:int = 0
-var poison_tempering:int = 0
+var poison_tempering:int = 0:
+	set(v):
+		poison_tempering = v
+		if v > 0:
+			poision_particles_2d.emitting = true
+		else:
+			poision_particles_2d.emitting = false
 
 var cut:bool = false #使三角和四边都加点数，不清零,割伤
 
@@ -106,9 +124,16 @@ func add_dot_triangle(target:CharacterBattle,value:int):
 	target.get_dot_triangle(new_value)
 
 
-var dot_heal:bool = false#减少负面状态
+var dot_heal:bool = false #减少负面状态
 
-var bleeding:bool = false
+
+var bleeding:bool = false:
+	set(v):
+		bleeding = v
+		if v:
+			blood_tex.show()
+		else:
+			blood_tex.hide()
 
 func get_dot_triangle(value:int):
 	var new_value = value
@@ -126,7 +151,10 @@ func get_dot_triangle(value:int):
 	dot_triangle += new_value
 
 
-var dot_quadrilateral:int = 0
+var dot_quadrilateral:int = 0:
+	set(v):
+		dot_quadrilateral = v
+		dot_quadrilateral_container.set_lable(v)
 var extra_dot_quadrilateral:int = 0
 
 
@@ -161,10 +189,22 @@ func get_dot_quadrilateral(value:int):
 
 
 var extra_triangle_base_damage:int = 0
-var fragile:bool = false
+var fragile:bool = false:
+	set(v):
+		fragile = v
+		if v:
+			vulnerable_particles_2d.emitting = true
+		else:
+			vulnerable_particles_2d.emitting = false
 var extra_triangle_frequency:int = 0
 
-var be_hit:bool = false #瞄准,被瞄准
+var be_hit:bool = false:#瞄准,被瞄准
+	set(v):
+		be_hit = v
+		if v:
+			target_tex.show()
+		else:
+			target_tex.hide()
 
 var keep_dot_triangle:int = 0
 var keep_dot_quadrilateral:int = 0
@@ -247,13 +287,14 @@ func under_attack(value:int):
 
 	if shield > 0:
 		shield -= new_value
-		new_value = 0
 	
 	if new_value > shield:
 		new_value -= shield
-	
 #可以加免伤逻辑计算new_value
-
+		var float_text := FloatText.instantiate()
+		float_text.global_position = self.global_position - Vector2(0,30)
+		add_child(float_text)
+		float_text.start(str(new_value))
 		health -= new_value
 
 

@@ -1,11 +1,13 @@
-[gd_resource type="Resource" script_class="BuffResource" format=3 uid="uid://drp7sjhhu1pcb"]
+[gd_resource type="Resource" script_class="BuffResource" format=3]
 
-[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
-[ext_resource type="Script" uid="uid://cw0bacqj823xl" path="res://resources/buff_resource.gd" id="1_owrbs"]
+[ext_resource type="Texture2D" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
+[ext_resource type="Script" path="res://resources/buff_resource.gd" id="1_owrbs"]
 
 [resource]
 script = ExtResource("1_owrbs")
 id = 9
+is_static = false
 name = "解构"
-description = "四边形dot血量扣除上限加5%"
+description = "敌人结算时，四边形dot血量扣除上限加5%"
 buff_icon = ExtResource("1_icon")
+effect = 0

@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 SaveManager="*uid://dxwhkqq1xh5th"
+ResourceManager="*uid://7vok4j2ksv17"
 GuiTransitions="*uid://lbwvyqfdnu7x"
 PlayerData="*uid://k7bocaik2b8e"
 GameEvent="*uid://cc60mh7q0coap"

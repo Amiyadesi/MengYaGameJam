@@ -8,6 +8,6 @@ script = ExtResource("1_owrbs")
 id = 25
 is_static = false
 name = "嫉妒"
-description = "遇到的怪物血量上限翻三倍"
+description = "遇到的怪物血量上限翻3倍"
 buff_icon = ExtResource("1_icon")
 effect = 0

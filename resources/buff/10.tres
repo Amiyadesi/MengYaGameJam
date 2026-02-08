@@ -8,6 +8,6 @@ script = ExtResource("1_owrbs")
 id = 10
 is_static = false
 name = "及时雨"
-description = "持有点加2"
+description = "获得时，持有点加2"
 buff_icon = ExtResource("1_icon")
 effect = 0

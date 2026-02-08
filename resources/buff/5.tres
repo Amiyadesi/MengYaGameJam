@@ -7,7 +7,7 @@
 script = ExtResource("1_owrbs")
 id = 5
 is_static = false
-name = "此路不通·五"
-description = "不能再抽到环牌"
+name = "让你飞起来"
+description = "对敌人线类伤害乘3"
 buff_icon = ExtResource("1_icon")
 effect = 0

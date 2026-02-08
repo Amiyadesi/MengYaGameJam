@@ -6,33 +6,40 @@ extends CanvasLayer
 @onready var coin_label: Label = $CoinLabel
 
 var lable_array:Array[Label]
-var card_array:Array[DisplayCard]
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	return_button.pressed.connect(exit)
+	var index:int = 0
 	for i in card_parent.get_children():
 		if i is Label:
 			lable_array.append(i)
 		else:
-			card_array.append(i)
 			i.click.connect(on_card_click.bind(i))
-			
+			i.display_resource = ResourceManager.get_rand_resource_by_type("card")
+			lable_array[index].text += str(calculate(i.display_resource))
+			index += 1
+
 	for i in buff_parent.get_children():
 		if i is DisplayCard:
-			card_array.append(i)
 			i.click.connect(on_card_click.bind(i))
-
+			i.display_resource = ResourceManager.get_rand_resource_by_type("buff")
+			
 
 
 
 func on_card_click(resource: GameResource,card: DisplayCard) -> void:
 	if verify_can_buy(resource):
 		card.ban_input()
+		
 	else:
 		pass
 	pass
+
+func get_resource(resource: GameResource) -> void:
+	if resource is CardResource:
+		PlayerData.card_pile.append(resource)
 
 func verify_can_buy(resource:GameResource) -> bool:
 	if resource is BuffResource:

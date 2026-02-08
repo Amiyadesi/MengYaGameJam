@@ -1,12 +1,13 @@
-[gd_resource type="Resource" script_class="BuffResource" format=3 uid="uid://cupiadodyxbyl"]
+[gd_resource type="Resource" script_class="BuffResource" format=3]
 
-[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
-[ext_resource type="Script" uid="uid://cw0bacqj823xl" path="res://resources/buff_resource.gd" id="1_owrbs"]
+[ext_resource type="Texture2D" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
+[ext_resource type="Script" path="res://resources/buff_resource.gd" id="1_owrbs"]
 
 [resource]
 script = ExtResource("1_owrbs")
 id = 24
+is_static = false
 name = "羡慕"
-description = "遇到的怪物血量上限翻两倍"
+description = "遇到的怪物血量上限翻2倍"
 buff_icon = ExtResource("1_icon")
-metadata/_custom_type_script = "uid://06fc3tr82g3l"
+effect = 0

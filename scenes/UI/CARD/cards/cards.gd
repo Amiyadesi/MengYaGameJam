@@ -167,11 +167,7 @@ func _on_button_button_up() -> void:
 		cardCost = v
 		cost.text = str(cardCost)
 
-@export var cardBottom:Texture2D:
-	set(v):
-		if v == null: return
-		cardBottom = v
-		card_bottom.texture = cardBottom
+
 
 @export var cardImage:Texture2D:
 	set(v):
@@ -179,11 +175,7 @@ func _on_button_button_up() -> void:
 		cardImage = v
 		card_image.texture = cardImage
 
-@export var cardAttributeTexture:Texture2D:
-	set(v):
-		if v == null: return
-		cardAttributeTexture = v
-		attribute_texture.texture = cardAttributeTexture
+
 
 @export var cardDescription:String:
 	set(v):
@@ -203,7 +195,7 @@ func _on_button_button_up() -> void:
 
 
 
-@export_enum("点","线","三角形","四边形","环") var attribute_type:String
+@export_enum("点","线","三角形","四边形","环") var attribute_type:int
 #@export_enum("消耗","攻击","技能") var type:String
 @export_enum("普通","高级","稀有","传说") var quality:int
 
@@ -222,7 +214,43 @@ func changeCard(append_resource: CardResource = null) -> void:
 
 	cardCurrentState = cardState.following
 	
+func change_visual_by_quality() -> void:
+	match quality:
+		0:
+			light.color = Color(0.282, 0.282, 0.282, 1.0)
+			card_bottom.texture = preload("res://assets/textures/card_bottom_picture/0.png")
+			
+		1:
+			light.color = Color(0.367, 0.509, 0.834, 1.0)
+			card_bottom.texture = preload("res://assets/textures/card_bottom_picture/1.png")
+			
+		2:
+			light.color = Color(0.676, 0.263, 0.675, 1.0)
+			card_bottom.texture = preload("res://assets/textures/card_bottom_picture/2.png")
+			
+		3:
+			light.color = Color(0.855, 0.796, 0.059, 1.0)
+			card_bottom.texture = preload("res://assets/textures/card_bottom_picture/3.png")
+			
 
+func change_visual_by_attribute_type() -> void:
+	match attribute_type:
+		0:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/dot.png")
+			
+		1:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/line.png")
+			
+		2:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/triangle.png")
+			
+		3:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/quadrilateral.png")
+			
+		4:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/ring.png")
+			
+			
 func draw_card(resource: CardResource = null) -> void:
 	if resource == null: return
 	cardResource = resource
@@ -230,16 +258,16 @@ func draw_card(resource: CardResource = null) -> void:
 	cardid = resource.id
 	cardName = resource.name
 	cardCost = resource.cost
-	cardBottom = resource.bottom
 	cardImage = resource.image
 	cardDescription = resource.description
 	cardIsConsume = resource.is_consume
-	cardAttributeTexture = resource.attribute_texture
 	
 
 	attribute_type = resource.attribute_type
 	#type = resource.type
 	quality = resource.quality
+	change_visual_by_quality()
+	change_visual_by_attribute_type()
 	
 	if resource.effect_script != null:
 		cardEffect = resource.effect_script.new()

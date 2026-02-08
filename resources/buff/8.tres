@@ -8,6 +8,6 @@ script = ExtResource("1_owrbs")
 id = 8
 is_static = false
 name = "送礼就送"
-description = "三角形dot每段基础伤加一"
+description = "敌人结算时，三角形dot每段基础伤加一"
 buff_icon = ExtResource("1_icon")
 effect = 0

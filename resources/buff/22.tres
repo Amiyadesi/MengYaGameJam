@@ -1,11 +1,13 @@
-[gd_resource type="Resource" script_class="BuffResource" format=3 uid="uid://ybixwsonownt"]
+[gd_resource type="Resource" script_class="BuffResource" format=3]
 
-[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
-[ext_resource type="Script" uid="uid://cw0bacqj823xl" path="res://resources/buff_resource.gd" id="1_owrbs"]
+[ext_resource type="Texture2D" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
+[ext_resource type="Script" path="res://resources/buff_resource.gd" id="1_owrbs"]
 
 [resource]
 script = ExtResource("1_owrbs")
 id = 22
-name = "自娱自乐"
-description = "无效果，情人节快乐"
+is_static = false
+name = "有舍有得·二"
+description = "获得时，消耗10点持有点，每局行动点上限加一"
 buff_icon = ExtResource("1_icon")
+effect = 0

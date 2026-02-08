@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BuffResource" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
+[ext_resource type="Script" path="res://resources/buff_resource.gd" id="1_owrbs"]
+
+[resource]
+script = ExtResource("1_owrbs")
+id = 4
+is_static = false
+name = "你很勇哦"
+description = "线类伤害加2"
+buff_icon = ExtResource("1_icon")
+effect = 0

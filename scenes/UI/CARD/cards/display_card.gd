@@ -76,14 +76,15 @@ func load_card_resource(resource: CardResource) -> void:
 		cost.text = str(resource.cost)
 	if name_lable:
 		name_lable.text = resource.name
-	if card_bottom:
-		card_bottom.texture = resource.bottom
 	if card_image:
 		card_image.texture = resource.image
-	if attribute_texture:
-		attribute_texture.texture = resource.attribute_texture
 	if description:
 		description.text = resource.description
+	if light:
+		change_visual_by_quality(resource.quality)
+	if attribute_texture:
+		change_visual_by_attribute_type(resource.attribute_type)
+
 
 
 # 加载 Buff 资源
@@ -91,7 +92,7 @@ func load_buff_resource(resource: BuffResource) -> void:
 	if name_lable:
 		name_lable.text = resource.name
 	if card_image:
-		card_image.texture = resource.buff_icon
+		card_image.hide()
 	if description:
 		description.text = resource.description
 	# Buff 不显示消耗和底图等
@@ -99,6 +100,48 @@ func load_buff_resource(resource: BuffResource) -> void:
 		cost.visible = false
 	if attribute_texture:
 		attribute_texture.visible = false
+	if light:
+		light.hide()
+	if card_bottom:
+		card_bottom.texture = preload("res://assets/textures/card_bottom_picture/buff_picture.png")
+		card_bottom.scale = Vector2.ONE*1.15*1.15
+
+func change_visual_by_quality(quality:int) -> void:
+	match quality:
+		0:
+			light.color = Color(0.282, 0.282, 0.282, 1.0)
+			card_bottom.texture = preload("res://assets/textures/card_bottom_picture/0.png")
+			
+		1:
+			light.color = Color(0.367, 0.509, 0.834, 1.0)
+			card_bottom.texture = preload("res://assets/textures/card_bottom_picture/1.png")
+			
+		2:
+			light.color = Color(0.676, 0.263, 0.675, 1.0)
+			card_bottom.texture = preload("res://assets/textures/card_bottom_picture/2.png")
+			
+		3:
+			light.color = Color(0.855, 0.796, 0.059, 1.0)
+			card_bottom.texture = preload("res://assets/textures/card_bottom_picture/3.png")
+			
+
+func change_visual_by_attribute_type(attribute_type:int) -> void:
+	match attribute_type:
+		0:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/dot.png")
+			
+		1:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/line.png")
+			
+		2:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/triangle.png")
+			
+		3:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/quadrilateral.png")
+			
+		4:
+			attribute_texture.texture = preload("res://assets/textures/card_elements/ring.png")
+			
 
 func shake( strength: float = 30, duration: float = 0.4) -> void:
 

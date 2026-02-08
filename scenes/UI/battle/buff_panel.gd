@@ -12,9 +12,7 @@ func _ready() -> void:
 	return_button.pressed.connect(close)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
 
 func open() -> void:
 	get_parent().visible = true

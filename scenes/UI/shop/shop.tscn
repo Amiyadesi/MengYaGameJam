@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://d0ej2uhb8x50q" path="res://scenes/UI/shop/shop.gd" id="1_ynnbe"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="2_2hvpq"]
 [ext_resource type="Resource" uid="uid://mv12k1cal23l" path="res://resources/card_resourse/0.tres" id="2_ix68r"]
-[ext_resource type="Resource" path="res://resources/buff/7.tres" id="4_ee8fj"]
 
 [node name="Shop" type="CanvasLayer" unique_id=1024696671]
 script = ExtResource("1_ynnbe")
@@ -17,7 +16,79 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DisplayCard" parent="CardParent" unique_id=842906495 instance=ExtResource("1_i4sbs")]
+[node name="Label1" type="Label" parent="CardParent" unique_id=1997049281]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 274.0
+offset_right = 242.0
+offset_bottom = 341.0
+theme_override_font_sizes/font_size = 48
+text = "Cost: "
+
+[node name="Label2" type="Label" parent="CardParent" unique_id=964792905]
+layout_mode = 0
+offset_left = 332.0
+offset_top = 273.0
+offset_right = 514.0
+offset_bottom = 340.0
+theme_override_font_sizes/font_size = 48
+text = "Cost: "
+
+[node name="Label3" type="Label" parent="CardParent" unique_id=590196386]
+layout_mode = 0
+offset_left = 609.0
+offset_top = 271.0
+offset_right = 791.0
+offset_bottom = 338.0
+theme_override_font_sizes/font_size = 48
+text = "Cost: "
+
+[node name="Label4" type="Label" parent="CardParent" unique_id=2190509]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 622.0
+offset_right = 802.0
+offset_bottom = 689.0
+theme_override_font_sizes/font_size = 48
+text = "Cost: "
+
+[node name="Label5" type="Label" parent="CardParent" unique_id=1607416656]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 621.0
+offset_right = 515.0
+offset_bottom = 688.0
+theme_override_font_sizes/font_size = 48
+text = "Cost: "
+
+[node name="Label6" type="Label" parent="CardParent" unique_id=1764354403]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 623.0
+offset_right = 248.0
+offset_bottom = 690.0
+theme_override_font_sizes/font_size = 48
+text = "Cost: "
+
+[node name="Label7" type="Label" parent="CardParent" unique_id=7803871]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 964.0
+offset_right = 373.0
+offset_bottom = 1031.0
+theme_override_font_sizes/font_size = 48
+text = "Cost: "
+
+[node name="Label8" type="Label" parent="CardParent" unique_id=1334591855]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 967.0
+offset_right = 680.0
+offset_bottom = 1034.0
+theme_override_font_sizes/font_size = 48
+text = "Cost: "
+
+[node name="DisplayCard1" parent="CardParent" unique_id=842906495 instance=ExtResource("1_i4sbs")]
 layout_mode = 1
 offset_left = -290.888
 offset_top = -510.0
@@ -26,7 +97,10 @@ offset_bottom = -280.0
 scale = Vector2(0.2, 0.2)
 display_resource = ExtResource("2_ix68r")
 
-[node name="name" parent="CardParent/DisplayCard/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(842906495, 181012089) index="1" unique_id=1247688997]
+[node name="cost" parent="CardParent/DisplayCard1/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(842906495, 181012089) index="0" unique_id=1856674927]
+theme_override_font_sizes/font_size = 121
+
+[node name="name" parent="CardParent/DisplayCard1/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(842906495, 181012089) index="1" unique_id=1247688997]
 theme_override_font_sizes/font_size = 109
 
 [node name="DisplayCard2" parent="CardParent" unique_id=1033237174 instance=ExtResource("1_i4sbs")]
@@ -37,6 +111,9 @@ offset_right = 143.992
 offset_bottom = -281.0
 scale = Vector2(0.2, 0.2)
 display_resource = ExtResource("2_ix68r")
+
+[node name="cost" parent="CardParent/DisplayCard2/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1033237174, 181012089) index="0" unique_id=1856674927]
+theme_override_font_sizes/font_size = 121
 
 [node name="name" parent="CardParent/DisplayCard2/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1033237174, 181012089) index="1" unique_id=1247688997]
 theme_override_font_sizes/font_size = 109
@@ -50,6 +127,9 @@ offset_bottom = -280.0
 scale = Vector2(0.2, 0.2)
 display_resource = ExtResource("2_ix68r")
 
+[node name="cost" parent="CardParent/DisplayCard3/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1669020125, 181012089) index="0" unique_id=1856674927]
+theme_override_font_sizes/font_size = 121
+
 [node name="name" parent="CardParent/DisplayCard3/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1669020125, 181012089) index="1" unique_id=1247688997]
 theme_override_font_sizes/font_size = 109
 
@@ -61,6 +141,9 @@ offset_right = -123.00806
 offset_bottom = 68.0
 scale = Vector2(0.2, 0.2)
 display_resource = ExtResource("2_ix68r")
+
+[node name="cost" parent="CardParent/DisplayCard4/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(260855600, 181012089) index="0" unique_id=1856674927]
+theme_override_font_sizes/font_size = 121
 
 [node name="name" parent="CardParent/DisplayCard4/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(260855600, 181012089) index="1" unique_id=1247688997]
 theme_override_font_sizes/font_size = 109
@@ -74,6 +157,9 @@ offset_bottom = 68.0
 scale = Vector2(0.2, 0.2)
 display_resource = ExtResource("2_ix68r")
 
+[node name="cost" parent="CardParent/DisplayCard5/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(145164365, 181012089) index="0" unique_id=1856674927]
+theme_override_font_sizes/font_size = 121
+
 [node name="name" parent="CardParent/DisplayCard5/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(145164365, 181012089) index="1" unique_id=1247688997]
 theme_override_font_sizes/font_size = 109
 
@@ -85,6 +171,9 @@ offset_right = 427.87994
 offset_bottom = 69.0
 scale = Vector2(0.2, 0.2)
 display_resource = ExtResource("2_ix68r")
+
+[node name="cost" parent="CardParent/DisplayCard6/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(299925226, 181012089) index="0" unique_id=1856674927]
+theme_override_font_sizes/font_size = 121
 
 [node name="name" parent="CardParent/DisplayCard6/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(299925226, 181012089) index="1" unique_id=1247688997]
 theme_override_font_sizes/font_size = 109
@@ -98,6 +187,9 @@ offset_bottom = 397.0
 scale = Vector2(0.2, 0.2)
 display_resource = ExtResource("2_ix68r")
 
+[node name="cost" parent="CardParent/DisplayCard7/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1419916825, 181012089) index="0" unique_id=1856674927]
+theme_override_font_sizes/font_size = 121
+
 [node name="name" parent="CardParent/DisplayCard7/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1419916825, 181012089) index="1" unique_id=1247688997]
 theme_override_font_sizes/font_size = 109
 
@@ -108,82 +200,12 @@ offset_top = 164.0
 offset_right = 305.992
 offset_bottom = 394.0
 scale = Vector2(0.2, 0.2)
-display_resource = ExtResource("2_ix68r")
+
+[node name="cost" parent="CardParent/DisplayCard8/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1181263662, 181012089) index="0" unique_id=1856674927]
+theme_override_font_sizes/font_size = 121
 
 [node name="name" parent="CardParent/DisplayCard8/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1181263662, 181012089) index="1" unique_id=1247688997]
 theme_override_font_sizes/font_size = 109
-
-[node name="Label1" type="Label" parent="CardParent" unique_id=1997049281]
-layout_mode = 0
-offset_left = 60.0
-offset_top = 274.0
-offset_right = 242.0
-offset_bottom = 341.0
-theme_override_font_sizes/font_size = 48
-text = "Cost: 30"
-
-[node name="Label2" type="Label" parent="CardParent" unique_id=964792905]
-layout_mode = 0
-offset_left = 332.0
-offset_top = 273.0
-offset_right = 514.0
-offset_bottom = 340.0
-theme_override_font_sizes/font_size = 48
-text = "Cost: 30"
-
-[node name="Label3" type="Label" parent="CardParent" unique_id=590196386]
-layout_mode = 0
-offset_left = 609.0
-offset_top = 271.0
-offset_right = 791.0
-offset_bottom = 338.0
-theme_override_font_sizes/font_size = 48
-text = "Cost: 30"
-
-[node name="Label4" type="Label" parent="CardParent" unique_id=2190509]
-layout_mode = 0
-offset_left = 620.0
-offset_top = 622.0
-offset_right = 802.0
-offset_bottom = 689.0
-theme_override_font_sizes/font_size = 48
-text = "Cost: 30"
-
-[node name="Label5" type="Label" parent="CardParent" unique_id=1607416656]
-layout_mode = 0
-offset_left = 333.0
-offset_top = 621.0
-offset_right = 515.0
-offset_bottom = 688.0
-theme_override_font_sizes/font_size = 48
-text = "Cost: 30"
-
-[node name="Label6" type="Label" parent="CardParent" unique_id=1764354403]
-layout_mode = 0
-offset_left = 66.0
-offset_top = 623.0
-offset_right = 248.0
-offset_bottom = 690.0
-theme_override_font_sizes/font_size = 48
-text = "Cost: 30"
-
-[node name="Label7" type="Label" parent="CardParent" unique_id=7803871]
-layout_mode = 0
-offset_left = 191.0
-offset_top = 964.0
-offset_right = 373.0
-offset_bottom = 1031.0
-theme_override_font_sizes/font_size = 48
-text = "Cost: 30"
-
-[node name="Label8" type="Label" parent="CardParent" unique_id=1334591855]
-layout_mode = 0
-offset_left = 498.0
-offset_top = 967.0
-offset_right = 680.0
-offset_bottom = 1034.0
-theme_override_font_sizes/font_size = 48
-text = "Cost: 30"
 
 [node name="BuffParent" type="Control" parent="." unique_id=2018917426]
 layout_mode = 3
@@ -197,20 +219,18 @@ mouse_filter = 2
 [node name="DisplayCard" parent="BuffParent" unique_id=1054983147 instance=ExtResource("1_i4sbs")]
 layout_mode = 1
 offset_left = 854.0
-offset_top = -160.0
+offset_top = -228.0
 offset_right = 854.00006
-offset_bottom = -160.0
+offset_bottom = -228.0
 scale = Vector2(0.5, 0.5)
-display_resource = ExtResource("4_ee8fj")
 
 [node name="DisplayCard2" parent="BuffParent" unique_id=65525300 instance=ExtResource("1_i4sbs")]
 layout_mode = 1
 offset_left = 1290.0
-offset_top = 143.0
+offset_top = 61.0
 offset_right = 1290.0
-offset_bottom = 143.0
+offset_bottom = 61.0
 scale = Vector2(0.5, 0.5)
-display_resource = ExtResource("4_ee8fj")
 
 [node name="Label" type="Label" parent="BuffParent" unique_id=1590308759]
 layout_mode = 0
@@ -252,7 +272,7 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 66
 text = "退出"
 
-[editable path="CardParent/DisplayCard"]
+[editable path="CardParent/DisplayCard1"]
 [editable path="CardParent/DisplayCard2"]
 [editable path="CardParent/DisplayCard3"]
 [editable path="CardParent/DisplayCard4"]

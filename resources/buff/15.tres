@@ -1,11 +1,13 @@
-[gd_resource type="Resource" script_class="BuffResource" format=3 uid="uid://dqqd5v1n5ndcp"]
+[gd_resource type="Resource" script_class="BuffResource" format=3]
 
-[ext_resource type="Texture2D" uid="uid://x0ac1f1v0df4" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
-[ext_resource type="Script" uid="uid://cw0bacqj823xl" path="res://resources/buff_resource.gd" id="1_owrbs"]
+[ext_resource type="Texture2D" path="res://assets/textures/dissolve_tex/1.png" id="1_icon"]
+[ext_resource type="Script" path="res://resources/buff_resource.gd" id="1_owrbs"]
 
 [resource]
 script = ExtResource("1_owrbs")
 id = 15
-name = "生命的起点"
-description = "持有点加3"
+is_static = false
+name = "哈基咪的瞥视·三"
+description = "角色无法被敌人挂上流血效果"
 buff_icon = ExtResource("1_icon")
+effect = 0

@@ -7,7 +7,7 @@
 script = ExtResource("1_owrbs")
 id = 19
 is_static = false
-name = "哈基咪的瞥视·三"
-description = "免疫流血效果"
+name = "生命的起点"
+description = "获得时，持有点加3"
 buff_icon = ExtResource("1_icon")
 effect = 0

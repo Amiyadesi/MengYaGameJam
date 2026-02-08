@@ -4,7 +4,6 @@ class_name EnemyBattle
 
 @export var resource:EnemyBattleResource
 
-@export var texture:Sprite2D
 
 signal action
 signal actionFinish
@@ -41,7 +40,7 @@ func _physics_process(_delta: float) -> void:
 func init_enemy() -> void:
 	id = resource.id
 	enemyName = resource.enemyName
-	texture.texture = resource.enemyTexture
+	sprite.texture = resource.enemyTexture
 	max_health = resource.max_health
 	health = resource.health
 	damage = resource.damage

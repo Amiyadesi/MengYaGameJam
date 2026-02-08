@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://de1crv03hjw6m"]
 
 [ext_resource type="Script" uid="uid://bofwxl5e3ecq1" path="res://scenes/UI/card/cards/display_card.gd" id="1_w8dvt"]
-[ext_resource type="Resource" path="res://resources/buff/5.tres" id="2_2xanq"]
 [ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_heyws"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="3_2xanq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_heyws"]
 
 [sub_resource type="Gradient" id="Gradient_2xanq"]
 interpolation_mode = 2
@@ -19,9 +20,6 @@ fill_from = Vector2(0.5, 0.5)
 shader = ExtResource("2_heyws")
 shader_parameter/mask_tex = SubResource("GradientTexture2D_dme1v")
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_w8dvt"]
-load_path = "res://.godot/imported/ca.png-e09d89e67d060c4afaf61f73d7c6221b.ctex"
-
 [node name="DisplayCard" type="Control" unique_id=842906495]
 custom_minimum_size = Vector2(180.96, 270)
 layout_mode = 3
@@ -29,7 +27,6 @@ anchor_right = 0.377
 anchor_bottom = 1.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("1_w8dvt")
-display_resource = ExtResource("2_2xanq")
 
 [node name="cardFace" type="Panel" parent="." unique_id=2093786420]
 layout_mode = 1
@@ -39,6 +36,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_heyws")
 
 [node name="ColorRect" type="ColorRect" parent="cardFace" unique_id=1491087241]
 z_index = 100
@@ -68,7 +66,6 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
-texture = SubResource("CompressedTexture2D_w8dvt")
 expand_mode = 1
 stretch_mode = 5
 
@@ -138,8 +135,9 @@ custom_minimum_size = Vector2(120, 75)
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
 theme_override_font_sizes/normal_font_size = 80
 text = "炒鸡强力的牌"
 horizontal_alignment = 1

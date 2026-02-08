@@ -20,7 +20,7 @@ func get_card_and_change_cost(_user:PlayerBattle,new_cost:int):
 
 func get_all_cards_hold(_user:PlayerBattle) -> Array[Card]:
 	var manager = _user.get_tree().get_first_node_in_group("CardGameManager") as CardGameManager
-	var cards = manager.get_all_cards as Array[Card]
+	var cards = manager.get_all_cards() as Array[Card]
 	return cards
 
 
