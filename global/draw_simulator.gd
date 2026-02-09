@@ -13,14 +13,14 @@ func random_box(array:Array[int]) -> int:
 		for i in range(array[count]):
 			box.append(count)
 	
-	box.shuffle()
 	
-	return box[0]
+	return box.pick_random()
 
 
 
 func _ready() -> void:
-	got_random_cards_with_message(20)
+	pass
+#	got_random_cards_with_message(20)
 
 func _physics_process(_delta: float) -> void:
 	#print(card_quality[random_box(probability_card)])

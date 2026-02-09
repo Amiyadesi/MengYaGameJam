@@ -5,6 +5,7 @@ class_name EnemyBattle
 @export var resource:EnemyBattleResource
 
 
+
 signal action(turn:int)
 @warning_ignore("unused_signal")
 signal actionFinish#由行动脚本调用激发

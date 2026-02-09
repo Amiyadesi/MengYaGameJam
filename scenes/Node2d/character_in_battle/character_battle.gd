@@ -4,6 +4,9 @@ class_name CharacterBattle
 
 const FloatText := preload("res://scenes/UI/organ/floating_text.tscn")
 
+signal lose_blood(amount:int)
+
+
 signal TurnFinish
 
 
@@ -27,6 +30,8 @@ signal TurnFinish
 @onready var blood_tex: Sprite2D = $BloodTex
 @onready var target_tex: Sprite2D = $TargetTex
 @onready var defend: StateContainer = $StateContainer/Defend
+
+
 @onready var dot_triangle_container: StateContainer = $StateContainer/DotTriangle
 @onready var dot_quadrilateral_container: StateContainer = $StateContainer/DotQuadrilateral
 @onready var power: StateContainer = $StateContainer/Power
@@ -38,7 +43,8 @@ var shield: int = 0:
 	set(v):
 		v = max(0,v)
 		shield = v
-		defend.set_lable(v)
+		if defend:
+			defend.set_lable(v)
 
 
 func _ready() -> void:
@@ -219,6 +225,7 @@ var fragile:bool = false:
 			vulnerable_particles_2d.emitting = false
 var extra_triangle_frequency:int = 0
 
+
 var be_hit:bool = false:#瞄准,被瞄准
 	set(v):
 		be_hit = v
@@ -321,19 +328,28 @@ func under_attack(value:int):
 	
 	if new_value > shield:
 		new_value -= shield
-#可以加免伤逻辑计算new_value
+
 		var float_text := FloatText.instantiate()
 		float_text.global_position = self.global_position - Vector2(0,30)
 		add_child(float_text)
 		float_text.start(str(new_value))
-		health -= new_value
+		
+		
+		reduce_health(new_value)
 
 
 
 
 func reduce_health(value:int):
 	var new_value = value
-#####################
+#可以加免伤逻辑计算new_value
+
+	if new_value > health:
+		new_value = health
+	
+	if self is EnemyBattle:
+		lose_blood.emit(new_value)
+		print(6)
 	health -= new_value
 
 
