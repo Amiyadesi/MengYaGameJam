@@ -581,13 +581,17 @@ custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="GlobalPoint" type="Label" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer" unique_id=2047766158]
+[node name="GlobalPointLable" type="Label" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer" unique_id=2047766158]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 50
 text = "全局点数:"
 vertical_alignment = 1
+script = ExtResource("4_24eft")
+default_color = Color(1, 1, 1, 1)
+decreasing_color = Color(1, 0, 0, 1)
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Battle/VBoxContainer/PanelContainer" unique_id=12418794]
 layout_mode = 2
@@ -616,11 +620,17 @@ size_flags_vertical = 4
 mouse_filter = 2
 
 [node name="RoundLabel" type="Label" parent="Battle/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1505401681]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "当前回合:"
+script = ExtResource("4_24eft")
+duration = 0.1
+default_color = Color(1, 1, 1, 1)
+increasing_color = Color(0.6784314, 0, 0.18431373, 1)
 
 [node name="ScoreLabel" type="Label" parent="Battle/VBoxContainer/PanelContainer/VBoxContainer" unique_id=741084829]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "当前分数:"
@@ -844,6 +854,7 @@ position = Vector2(1286, 597)
 points = PackedVector2Array(-17, -4, 549, -8)
 
 [node name="ExpensesLabel" type="Label" parent="Battle" unique_id=1230432746]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = -2.0
 offset_top = 122.0
@@ -852,6 +863,11 @@ offset_bottom = 209.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 63
 text = "剩余费用:"
+script = ExtResource("4_24eft")
+duration = 0.1
+default_color = Color(0, 0, 0, 1)
+increasing_color = Color(0.6784314, 1, 1, 1)
+decreasing_color = Color(1, 0, 0, 1)
 
 [node name="BuffLayer" type="CanvasLayer" parent="." unique_id=1186045232]
 visible = false

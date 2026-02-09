@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyBattleResource" format=3 uid="uid://c8ff1w4b7xf83"]
 
-[ext_resource type="Script" uid="uid://dy6k8gih2mokv" path="res://resources/enemy_action/3.gd" id="1_s2p52"]
+[ext_resource type="Script" uid="uid://bnmien0gag7ms" path="res://resources/enemy_action/2.gd" id="1_s2p52"]
 [ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/enemy_battle_resourse.gd" id="2_nefng"]
 
 [sub_resource type="Gradient" id="Gradient_kq3rf"]

@@ -6,7 +6,7 @@ extends EnemyAction
 func trigger(_user:EnemyBattle,_target:CharacterBattle,number:int):
 	_user.weak = -99
 
-	match number:
+	match number%_user.loop_length + 1:
 		1:
 			_user.add_dot_quadrilateral(_target,2)
 			_user.refresh_intent("weak")

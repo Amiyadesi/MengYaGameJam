@@ -5,7 +5,7 @@ class_name EnemyAction
 
 
 func trigger(_user:EnemyBattle,_target:CharacterBattle,number:int):
-	match number:
+	match number%_user.loop_length + 1:
 		1:
 			pass
 		2:

@@ -2,7 +2,7 @@ extends EnemyAction
 
 
 func trigger(_user:EnemyBattle,_target:CharacterBattle,number:int):
-	match number:
+	match number%_user.loop_length + 1:
 		1:
 			_user.refresh_intent("attack")
 			_user.Strength += 3

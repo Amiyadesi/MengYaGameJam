@@ -29,6 +29,13 @@ func _ready() -> void:
 			index += 1
 			
 
+func enter() -> void:
+	var tween = create_tween()
+	tween.set_parallel()
+	tween.tween_property(card_parent,"modulate:a",1,.5).from(0)
+	tween.tween_property(buff_parent,"modulate:a",1,.5).from(0)
+	tween.tween_property(coin_label,"modulate:a",1,.5).from(0)
+	tween.tween_property(return_button,"modulate:a",1,.5).from(0)
 
 
 func on_card_click(resource: GameResource,card: DisplayCard) -> void:

@@ -1,7 +1,7 @@
 extends Node
 
 signal not_drag
-signal expenses_change(cur_expenses:int)
+
 
 var card_pile:Array[int] 
 var buff_array:Array[BuffResource]
@@ -14,8 +14,9 @@ var buff_array:Array[BuffResource]
 			return
 		health = v
 
-@export var point:int = 10
-@export var card_pile:Array[int] 
+@export var point:int = 10:
+	set(v):
+		point = v
 
 
 
@@ -33,7 +34,7 @@ var shield: int = 0:
 		if expenses == v:
 			return
 		expenses = v
-		expenses_change.emit(v)
+		
 
 
 

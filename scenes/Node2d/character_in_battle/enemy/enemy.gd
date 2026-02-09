@@ -12,7 +12,7 @@ static var IntentTex :Dictionary[String,Texture2D] = {
 	"weak": preload("res://assets/textures/state_show/weak.png"),
 	"defend": preload("res://assets/textures/state_show/defend.png"),
 	"bleeding": preload("res://assets/textures/state_show/bleeding.png"),
-	
+	"aimming": preload("res://assets/textures/state_show/target.png"),
 }
 
 
@@ -88,5 +88,5 @@ func init_enemy() -> void:
 
 
 func action_manager(turn:int) -> void:
-	var number = turn % loop_length + 1
+	var number = turn
 	action_script.trigger(self,_player,number)

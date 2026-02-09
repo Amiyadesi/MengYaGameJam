@@ -2,7 +2,8 @@ extends CharacterBattle
 
 class_name PlayerBattle
 
-
+signal expenses_change(cur_expenses:int)
+signal point_change(cur_point:int)
 
 @export var max_expenses: int = 3#费用
 @onready var expenses: int = 0:
@@ -11,6 +12,7 @@ class_name PlayerBattle
 		if expenses == v:
 			return
 		expenses = v
+		expenses_change.emit(v)
 
 
 func _ready() -> void:
@@ -31,6 +33,9 @@ func _physics_process(_delta: float) -> void:
 	if health == 0:
 		queue_free()##################################################
 
+func on_health_be_set(v:int) -> void:
+	super.on_health_be_set(v)
+	point_change.emit(v)
 
 func init_player() -> void:
 	max_health = PlayerData.point

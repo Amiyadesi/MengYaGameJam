@@ -4,11 +4,11 @@ extends EnemyAction
 
 
 func trigger(_user:EnemyBattle,_target:CharacterBattle,number:int):
-	match number:
+	match number%_user.loop_length + 1:
 		1:
 			_target.get_buff("weak",2)
-			_user.add_dot_triangle(_target,1)
 			_user.extra_triangle_frequency += 2
+			_user.add_dot_triangle(_target,1)
 			_user.refresh_intent("heal")
 		2:
 			heal(_user,1)

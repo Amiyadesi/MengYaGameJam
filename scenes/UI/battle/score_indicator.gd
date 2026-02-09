@@ -12,21 +12,22 @@ extends Label
 var real_score: int = 0:set = _set_real_points
 var _fake_score: int = 0:set = _set_fake_points
 var _tween: Tween
+var before_num_text:String = "当前分数:"
 
 #func _init() -> void:
 	#DamageManager.player_revive.connect(on_player_revive.bind())
 
 func _ready() -> void:
+	before_num_text = text
 	set_text_to_zero()
 
-func add_100():
-	_set_real_points(100)
+func add_score(score:int):
+	real_score += score
 
-func decrease_100():
-	_set_real_points(-100)
+
 
 func _set_real_points(points: int) -> void:
-	real_score += points
+	real_score = points
 	if real_score < 0:
 		real_score = 0
 	_show_animation()
@@ -41,7 +42,7 @@ func _show_animation() -> void:
 
 func _set_fake_points(points: int) -> void:
 	_fake_score = points
-	text = "当前分数:" + str(_fake_score)
+	text = before_num_text + str(_fake_score)
 
 #func on_player_revive() -> void:
 	#_set_real_points(-points_per_life)
@@ -51,10 +52,4 @@ func score_change(points: int) -> void:
 	real_score = points
 
 func set_text_to_zero() -> void:
-	text = "当前分数:"
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("1"):
-		add_100()
-	elif event.is_action_pressed("2"):
-		decrease_100()
+	text = before_num_text

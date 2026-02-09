@@ -4,14 +4,22 @@ extends EnemyAction
 
 
 func trigger(_user:EnemyBattle,_target:CharacterBattle,number:int):
-	match number:
+	if number % 2 == 0:
+		_user.dot_quadrilateral -= 2
+		_user.dot_triangle -= 2
+	
+	match number%_user.loop_length + 1:
 		1:
 			_user.add_dot_triangle(_target,2)
 			_user.refresh_intent("heal")
 			
 		2:
 			heal(_user,2)
-			_user.refresh_intent("triangle_dot")
+			
+			if _target.be_hit == true:
+				_user.refresh_intent("triangle_dot")
+			else:
+				_user.refresh_intent("aimming")
 		
 		3:
 			if _target.be_hit == true:

@@ -5,7 +5,7 @@ class_name CardGameManager
 
 signal p_stageFinish
 signal e_stageFinish
-
+signal cardgameFinish
 
 var Player:PlayerBattle
 var EnemyGroup:Array[EnemyBattle]
@@ -13,27 +13,57 @@ var EnemyGroup:Array[EnemyBattle]
 
 @export var player_spawn_point:Control
 @export var enemy_spawn_line:Line2D
+@export_range(0,1,0.01) var shop_appear_posibility:float
 
-var turn_count:int = 0
+var turn_count:int = 0:
+	set(v):
+		turn_count = v
+		round_label.score_change(turn_count)
 
-@onready var expenses_label: Label = $ExpensesLabel
 
+var score:int = 0:
+	set(v):
+		score = v
+		score_label.add_score(score)
+
+@onready var global_point_lable: ScoreIndicator = %GlobalPointLable
+@onready var round_label: ScoreIndicator = %RoundLabel
+@onready var score_label: ScoreIndicator = %ScoreLabel
+@onready var expenses_label: ScoreIndicator = %ExpensesLabel
 
 func _ready() -> void:
 	add_to_group("CardGameManager")
 
 	init_Player("0")
 	init_enemy_group(["0","0"])
-	
-	
+
+	score = 0
 	turn_count = 0
-	
+
 	p_stageFinish.connect(_on_p_stage_finish)
 	e_stageFinish.connect(_on_e_stage_finish)
-	PlayerData.expenses_change.connect(func(num:int):
-		expenses_label.text = "剩余费用:%d" % [num]
+
+	cardgameFinish.connect(on_card_game_finish)
+	
+	Player.expenses_change.connect(func(num: int):
+		expenses_label.score_change(num)
+		)
+	Player.point_change.connect(func(num: int):
+		global_point_lable.score_change(num)
 		)
 
+
+
+func handle_score(amount:int):
+	if turn_count >= 5:
+		@warning_ignore("narrowing_conversion")
+		score += (16-turn_count) * 0.1 * amount
+	else:
+		score += amount
+
+func on_card_game_finish():#连接cardgamefinish信号
+	PlayerData.point += score
+	
 
 
 
@@ -42,16 +72,15 @@ func init_Player(player_name:String) -> void:
 	if player_name == "0":
 		_player = preload("res://scenes/Node2d/character_in_battle/player/player.tscn").instantiate() as PlayerBattle
 		#_player.resource = preload("res://resources/enemy_battle_resourse/0.tres")
-		
+		_player.init_player()
 
 	if _player == null:
 		return
 		
 	add_child(_player)
-	_player.init_player()
 	_player.position = player_spawn_point.position
 	Player = _player
-
+ 
 
 func init_enemy_group(enemy_name_group:Array[String]) -> void:
 	EnemyGroup.clear()
@@ -61,9 +90,10 @@ func init_enemy_group(enemy_name_group:Array[String]) -> void:
 		if enemy_name == "0":
 			new_enemy = preload("res://scenes/Node2d/character_in_battle/enemy/enemy.tscn").instantiate() as EnemyBattle
 			new_enemy.resource = preload("res://resources/enemy_battle_resourse/0.tres")
-			add_child(new_enemy)
 			new_enemy.init_enemy()
+			add_child(new_enemy)
 			EnemyGroup.append(new_enemy)
+			new_enemy.lose_blood.connect(handle_score)
 
 		if new_enemy != null:
 			enemy_count += 1
@@ -124,7 +154,8 @@ enum gameStage{
 	start,
 	during,
 	over,
-	enemy
+	enemy,
+	gamefinish
 }
 
 
@@ -153,8 +184,10 @@ func stage_machine():
 					print("敌人的回合")
 					turn_off_all_cards()
 					
-					
 					enemies_action()
+				
+				gameStage.gamefinish:
+					cardgameFinish.emit()
 
 
 			current_stage = next_stage
@@ -178,8 +211,12 @@ func stage_machine():
 			if BuffData.BuffArray["woxihuanni"]:
 				for enemy in EnemyGroup:
 					enemy.extra_quadrilater_percentage += 0.1
-	
-			stage_change(gameStage.start)
+			
+			
+			if EnemyGroup.is_empty():
+				stage_change(gameStage.gamefinish)
+			else:
+				stage_change(gameStage.start)
 			
 			pass
 
@@ -193,7 +230,8 @@ func stage_machine():
 			pass
 
 		gameStage.during:
-			
+			if EnemyGroup.is_empty():
+				stage_change(gameStage.gamefinish)
 			pass
 		
 		gameStage.over:
@@ -202,7 +240,8 @@ func stage_machine():
 			pass
 		
 		gameStage.enemy:
-			pass
+			if EnemyGroup.is_empty():
+				stage_change(gameStage.gamefinish)
 
 
 

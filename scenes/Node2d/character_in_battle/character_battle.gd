@@ -16,12 +16,9 @@ signal TurnFinish
 
 
 @export var max_health:int = 100
-@onready var health: int = max_health:
-	set(v):
-		v = clampi(v,0,max_health)
-		if health == v:
-			return
-		health = v
+@onready var health: int = max_health: set = on_health_be_set
+		
+		
 
 @onready var rage_color: ColorRect = $RageColor
 @onready var poision_particles_2d: GPUParticles2D = $PoisionParticles2D
@@ -111,7 +108,7 @@ func under_line_attack(value:int):
 
 var dot_triangle:int = 0:
 	set(v):
-		dot_triangle = v
+		dot_triangle = min(0,v)
 		dot_quadrilateral_container.set_lable(v)
 var extra_dot_triangle:int = 0
 var poison_tempering:int = 0:
@@ -175,7 +172,7 @@ func get_dot_triangle(value:int):
 
 var dot_quadrilateral:int = 0:
 	set(v):
-		dot_quadrilateral = v
+		dot_quadrilateral = min(0,v)
 		dot_quadrilateral_container.set_lable(v)
 var extra_dot_quadrilateral:int = 0
 
@@ -382,6 +379,11 @@ func get_buff(buff_name:String,count:int):
 				return
 			be_hit = true
 
+func on_health_be_set(v:int) -> void:
+	v = clampi(v,0,max_health)
+	if health == v:
+		return
+	health = v
 
 func on_TurnFinish():#结算一轮
 
