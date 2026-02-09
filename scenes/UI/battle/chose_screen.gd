@@ -20,13 +20,14 @@ func _ready() -> void:
 
 func set_resource() -> void:
 	if state == "选buff":
+		var result_array = ResourceManager.get_rand_resource_array_by_type("buff",3)
 		for i in display_array.size():
-			display_array[i].display_resource = ResourceManager.get_rand_resource_by_type("buff")
+			display_array[i].display_resource = result_array[i]
 	elif state == "选牌":
+		var result_array = ResourceManager.get_rand_resource_array_by_type("card",3)
 		for i in display_array.size():
-			display_array[i].display_resource = ResourceManager.get_rand_resource_by_type("card")
+			display_array[i].display_resource = result_array[i]
 
-		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

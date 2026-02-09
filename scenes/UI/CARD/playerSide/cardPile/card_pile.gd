@@ -8,7 +8,7 @@ var pile:Array[CardResource]
 
 func _ready() -> void:
 	pile.clear()
-	pile.append_array(PlayerData.card_pile)
+	pile.append_array(PlayerData.card_pile.duplicate_deep())
 
 
 func _physics_process(_delta: float) -> void:

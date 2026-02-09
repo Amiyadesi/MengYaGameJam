@@ -45,9 +45,9 @@ text = "Cost: "
 
 [node name="Label4" type="Label" parent="CardParent" unique_id=2190509]
 layout_mode = 0
-offset_left = 620.0
+offset_left = 63.0
 offset_top = 622.0
-offset_right = 802.0
+offset_right = 245.0
 offset_bottom = 689.0
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
@@ -63,10 +63,10 @@ text = "Cost: "
 
 [node name="Label6" type="Label" parent="CardParent" unique_id=1764354403]
 layout_mode = 0
-offset_left = 66.0
-offset_top = 623.0
-offset_right = 248.0
-offset_bottom = 690.0
+offset_left = 620.0
+offset_top = 622.0
+offset_right = 802.0
+offset_bottom = 689.0
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
 

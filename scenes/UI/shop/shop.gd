@@ -17,14 +17,16 @@ func _ready() -> void:
 			lable_array.append(i)
 		else:
 			i.click.connect(on_card_click.bind(i))
-			i.display_resource = ResourceManager.get_rand_resource_by_type("card")
+			i.display_resource = ResourceManager.get_rand_card_resource_with_quality()
 			lable_array[index].text += str(calculate(i.display_resource))
 			index += 1
-
+	var buff_array = ResourceManager.get_rand_resource_array_by_type("buff",2)
+	index = 0
 	for i in buff_parent.get_children():
 		if i is DisplayCard:
 			i.click.connect(on_card_click.bind(i))
-			i.display_resource = ResourceManager.get_rand_resource_by_type("buff")
+			i.display_resource = buff_array[index]
+			index += 1
 			
 
 

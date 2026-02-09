@@ -27,7 +27,6 @@ GuiTransitions="*uid://lbwvyqfdnu7x"
 PlayerData="*uid://k7bocaik2b8e"
 GameEvent="*uid://cc60mh7q0coap"
 BuffData="*uid://d2uoxjjdkuro8"
-DrawSimulator="*uid://btmccmvxavj84"
 
 [display]
 

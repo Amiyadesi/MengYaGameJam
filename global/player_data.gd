@@ -13,12 +13,10 @@ signal not_drag
 		health = v
 
 
-
 var shield: int = 0:
 	set(v):
 		v = max(0,v)
 		shield = v
-
 
 
 
@@ -37,9 +35,5 @@ var shield: int = 0:
 var is_drag:bool
 
 func _ready() -> void:
-<<<<<<< HEAD
-=======
-	var test_card_resource = load("res://resources/card_resourse/0.tres")
->>>>>>> 087e0de3d22ca179a9d916a03dc4f7b0af1e4f52
 	for i in range(10):
-		card_pile.append(ResourceManager.get_rand_resource_by_type("card"))
+		card_pile.append(ResourceManager.get_rand_card_resource())
