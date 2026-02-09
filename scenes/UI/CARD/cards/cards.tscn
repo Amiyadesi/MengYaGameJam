@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://611q2ndof75l"]
 
-[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/CARD/cards/cards.gd" id="1_k6wyi"]
+[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/card/cards/cards.gd" id="1_k6wyi"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_xchjj"]
 [ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_52jiq"]
 [ext_resource type="Texture2D" uid="uid://koppygudh2cl" path="res://assets/textures/card_bottom_picture/0.png" id="3_52jiq"]
@@ -154,7 +154,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 18
 text = "炒鸡强力的牌"
 horizontal_alignment = 1
 autowrap_mode = 3

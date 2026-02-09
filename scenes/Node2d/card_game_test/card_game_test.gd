@@ -1,6 +1,6 @@
 extends Node2D
 
-class_name CardGameManager
+#class_name CardGameManager
 
 
 signal p_stageFinish

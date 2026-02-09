@@ -4,6 +4,16 @@ class_name EnemyBattle
 
 @export var resource:EnemyBattleResource
 
+static var IntentTex :Dictionary[String,Texture2D] = {
+	"heal": preload("res://assets/textures/state_show/heal.png"),
+	"triangle_dot": preload("res://assets/textures/state_show/triangle_dot.png"),
+	"rectangle_dot": preload("res://assets/textures/state_show/rectangle_dot.png"),
+	"attack": preload("res://assets/textures/state_show/powaer.png"),
+	"weak": preload("res://assets/textures/state_show/weak.png"),
+	"defend": preload("res://assets/textures/state_show/defend.png"),
+	"bleeding": preload("res://assets/textures/state_show/bleeding.png"),
+	
+}
 
 signal action(turn:int)
 @warning_ignore("unused_signal")
@@ -19,9 +29,21 @@ var cardgamemanager:CardGameManager
 var action_script:EnemyAction
 var loop_length:int
 
+@onready var intent_tex_container: HBoxContainer = $IntentTexContainer
+@onready var intent_tex_temple: TextureRect = $IntentTexContainer/IntentTexTemple
+
+func refresh_intent(...keys:Array) -> void:
+	for i in intent_tex_container.get_child_count()-1:
+		intent_tex_container.get_child(i+1).queue_free()
+	for i in keys:
+		var intent_tex = intent_tex_temple.duplicate()
+		intent_tex.texture = IntentTex.get(i,null)
+		intent_tex_container.add_child(intent_tex)
+
 func _ready() -> void:
 	TurnFinish.connect(on_TurnFinish)
 	add_to_group("CharacterBattle")
+	intent_tex_temple.hide()
 
 	
 	
@@ -34,6 +56,7 @@ func _ready() -> void:
 	tween.set_loops()
 	tween.tween_property(self,"position:y",position.y-20,.5)
 	tween.tween_property(self,"position:y",position.y+20,.5)
+
 
 
 func _physics_process(_delta: float) -> void:

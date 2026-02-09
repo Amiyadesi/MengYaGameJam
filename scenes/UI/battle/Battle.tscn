@@ -10,10 +10,10 @@
 [ext_resource type="Script" uid="uid://bl1jpior4hjh8" path="res://scenes/UI/battle/bg_1.gd" id="4_smeqk"]
 [ext_resource type="Script" uid="uid://g2vw5hdf288l" path="res://scenes/UI/battle/card_repos.gd" id="6_nfyn2"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="6_xv4r0"]
-[ext_resource type="PackedScene" uid="uid://cj7oikkqtntyt" path="res://scenes/UI/CARD/playerSide/cardPile/card_pile.tscn" id="7_2whjk"]
+[ext_resource type="PackedScene" uid="uid://cj7oikkqtntyt" path="res://scenes/UI/card/playerSide/cardPile/card_pile.tscn" id="7_2whjk"]
 [ext_resource type="Script" uid="uid://bn3mhlgh8sta1" path="res://scenes/UI/battle/buff_panel.gd" id="7_qhfc1"]
-[ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/CARD/cardDesk/card_desk.tscn" id="12_2t1a0"]
-[ext_resource type="PackedScene" uid="uid://de1crv03hjw6m" path="res://scenes/UI/CARD/cards/display_card.tscn" id="13_2t1a0"]
+[ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/card/cardDesk/card_desk.tscn" id="12_2t1a0"]
+[ext_resource type="PackedScene" uid="uid://de1crv03hjw6m" path="res://scenes/UI/card/cards/display_card.tscn" id="13_2t1a0"]
 [ext_resource type="Script" uid="uid://c5e83vvcyvcfh" path="res://scenes/UI/battle/chose_screen.gd" id="13_p2lit"]
 [ext_resource type="PackedScene" uid="uid://opcjr0m30bkl" path="res://scenes/UI/shop/shop.tscn" id="16_cwoni"]
 
@@ -843,14 +843,25 @@ offset_bottom = 595.0
 position = Vector2(1286, 597)
 points = PackedVector2Array(-17, -4, 549, -8)
 
+[node name="ExpensesLabel" type="Label" parent="Battle" unique_id=1230432746]
+layout_mode = 0
+offset_left = -2.0
+offset_top = 122.0
+offset_right = 124.0
+offset_bottom = 209.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 63
+text = "剩余费用:"
+
 [node name="BuffLayer" type="CanvasLayer" parent="." unique_id=1186045232]
 visible = false
 
-[node name="BuffPanel" type="PanelContainer" parent="BuffLayer" unique_id=1095517258]
+[node name="BuffPanel" type="PanelContainer" parent="BuffLayer" unique_id=1095517258 node_paths=PackedStringArray("chose_screen")]
 offset_top = -180.0
 offset_right = 1920.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_qhfc1")
 script = ExtResource("7_qhfc1")
+chose_screen = NodePath("../../ChoseScreen")
 
 [node name="MarginContainer" type="MarginContainer" parent="BuffLayer/BuffPanel" unique_id=1667796386]
 layout_mode = 2
@@ -876,7 +887,7 @@ theme_override_font_sizes/bold_font_size = 30
 theme_override_font_sizes/bold_italics_font_size = 30
 theme_override_font_sizes/italics_font_size = 30
 theme_override_font_sizes/mono_font_size = 30
-text = "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+bbcode_enabled = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="BuffLayer/BuffPanel/MarginContainer/HBoxContainer" unique_id=1146705855]
 layout_mode = 2
@@ -894,6 +905,7 @@ h_expend = 0.0
 v_expend = 0.0
 
 [node name="ChoseScreen" type="CanvasLayer" parent="." unique_id=1823495299]
+visible = false
 script = ExtResource("13_p2lit")
 
 [node name="Control" type="Control" parent="ChoseScreen" unique_id=538197836]

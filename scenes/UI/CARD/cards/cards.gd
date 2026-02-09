@@ -4,7 +4,6 @@ class_name Card
 var preDeck:CardDesk
 
 
-signal insufficient_fees#费用不够的信号
 
 
 @onready var light: ColorRect = $cardFace/ColorRect
@@ -146,7 +145,7 @@ func _on_button_button_up() -> void:
 		else:
 			print("费用不够")
 			PlayerData.not_drag.emit()
-			insufficient_fees.emit()
+			shake()
 			change_state(cardState.following)
 			
 		return
@@ -270,7 +269,6 @@ func draw_card(resource: CardResource = null) -> void:
 	
 
 	attribute_type = resource.attribute_type
-	#type = resource.type
 	quality = resource.quality
 	change_visual_by_quality()
 	change_visual_by_attribute_type()
@@ -300,3 +298,23 @@ func check_unaiming(target:CharacterBattle):
 		oppo = null
 	if cardCurrentState == cardState.aiming:
 		change_state(cardState.dragging)
+
+func shake( strength: float = 30, duration: float = 0.4) -> void:
+
+	var orig_pos := position
+	var shake_count := 10
+	var tween := create_tween()
+	
+	for i in shake_count:
+		var shake_offset := Vector2(randf_range(-10, 10), randf_range(-10, 10))
+		var target := orig_pos + strength * shake_offset
+		if i % 2 == 0: 
+			target = orig_pos
+		tween.tween_property(self, "position", target, duration / float(shake_count))
+		strength *= 0.75
+	
+	tween.finished.connect(
+	func(): 
+		if self:
+			self.position = orig_pos)
+			

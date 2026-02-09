@@ -38,7 +38,8 @@ var shield: int = 0:
 	set(v):
 		v = max(0,v)
 		shield = v
-		defend.set_lable(v)
+		if defend:
+			defend.set_lable(v)
 
 
 func _ready() -> void:
@@ -281,7 +282,7 @@ func settlement_dot_quadrilateral():
 		
 	var percentage = 0.1 + extra_quadrilater_percentage
 	
-	if BuffData.BuffArray["jiegou"]:
+	if self is EnemyBattle && BuffData.BuffArray["jiegou"]:
 		extra_quadrilater_percentage += 0.05
 
 	if be_hit:
@@ -375,7 +376,7 @@ func on_TurnFinish():#结算一轮
 	if Strength >= 1:
 		Strength -= 1
 	
-	if weak > 0 :
+	if weak > 0:
 		weak -= 1
 	
 	bleeding = false

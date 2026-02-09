@@ -1,6 +1,6 @@
 extends Control
 
-#class_name CardGameManager
+class_name CardGameManager
 
 
 signal p_stageFinish
@@ -9,34 +9,46 @@ signal e_stageFinish
 
 var Player:PlayerBattle
 var EnemyGroup:Array[EnemyBattle]
-var is_in_battle:bool
+
 
 @export var player_spawn_point:Control
 @export var enemy_spawn_line:Line2D
 
+var turn_count:int = 0
+
+@onready var expenses_label: Label = $ExpensesLabel
+
 
 func _ready() -> void:
 	add_to_group("CardGameManager")
-	init_Player("normal_player")
 
-	init_enemy_group(["normal_enemy","normal_enemy"])
+	init_Player("0")
+	init_enemy_group(["0","0"])
+	
+	
+	turn_count = 0
 	
 	p_stageFinish.connect(_on_p_stage_finish)
 	e_stageFinish.connect(_on_e_stage_finish)
-	await GameEvent.chosen_event
-	is_in_battle = true
+	PlayerData.expenses_change.connect(func(num:int):
+		expenses_label.text = "剩余费用:%d" % [num]
+		)
+
 
 
 
 func init_Player(player_name:String) -> void:
-	var _player:CharacterBattle
-	if player_name == "normal_player":
-		_player = preload("res://scenes/Node2d/character_in_battle/player/player.tscn").instantiate()
+	var _player:PlayerBattle
+	if player_name == "0":
+		_player = preload("res://scenes/Node2d/character_in_battle/player/player.tscn").instantiate() as PlayerBattle
+		#_player.resource = preload("res://resources/enemy_battle_resourse/0.tres")
+		
 
 	if _player == null:
 		return
 		
 	add_child(_player)
+	_player.init_player()
 	_player.position = player_spawn_point.position
 	Player = _player
 
@@ -46,11 +58,11 @@ func init_enemy_group(enemy_name_group:Array[String]) -> void:
 	var enemy_count = 0
 	for enemy_name in enemy_name_group:
 		var new_enemy:EnemyBattle = null
-		if enemy_name == "normal_enemy":
+		if enemy_name == "0":
 			new_enemy = preload("res://scenes/Node2d/character_in_battle/enemy/enemy.tscn").instantiate() as EnemyBattle
 			new_enemy.resource = preload("res://resources/enemy_battle_resourse/0.tres")
-			new_enemy.init_enemy()
 			add_child(new_enemy)
+			new_enemy.init_enemy()
 			EnemyGroup.append(new_enemy)
 
 		if new_enemy != null:
@@ -101,8 +113,7 @@ func calculate_enemy_positions_on_line(enemy_count:int,spawn_line:Line2D) -> Arr
 
 
 func _physics_process(_delta: float) -> void:
-	if is_in_battle:
-		stage_machine()
+	stage_machine()
 
 
 
@@ -127,11 +138,11 @@ func stage_machine():
 			
 			match next_stage:
 				gameStage.handle_BUFF:
-					pass
+					turn_count += 1
 				
 				gameStage.start:
 					pass
-				
+
 				gameStage.during:
 					pass
 				
@@ -140,21 +151,43 @@ func stage_machine():
 				
 				gameStage.enemy:
 					print("敌人的回合")
+					turn_off_all_cards()
+					
+					
 					enemies_action()
 
-		
+
 			current_stage = next_stage
 		
 		gameStage.handle_BUFF:
-
+			
+			if turn_count == 1:
+				if BuffData.BuffArray["ershiwugexiaoshi"]:
+					Player.Strength += 1
+				if BuffData.BuffArray["shenmedounengzuodao"]:
+					Player.expenses += 1
+				
+				if BuffData.BuffArray["moshujiqiao"]:
+					for enemy in EnemyGroup:
+						enemy.get_dot_triangle(1)
+				
+				if BuffData.BuffArray["rangwokankan"]:
+					for enemy in EnemyGroup:
+						enemy.get_dot_quadrilateral(1)
+			
+			if BuffData.BuffArray["woxihuanni"]:
+				for enemy in EnemyGroup:
+					enemy.extra_quadrilater_percentage += 0.1
+	
 			stage_change(gameStage.start)
 			
 			pass
-		
+
 		gameStage.start:
 			print("我的回合开始，回费,抽卡")
 			Player.expenses = Player.max_expenses
 			get_cards_from_pile(1)
+			turn_on_all_cards()
 			############
 			stage_change(gameStage.during)
 			pass
@@ -183,7 +216,7 @@ func stage_change(_next_stage:gameStage)->void:
 @export var card_desk:CardDesk
 
 
-func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡牌的坐标
+func add_new_card(resource_id:int,to_desk,appearPos)->Node: #drawPile为生成卡牌的坐标
 	var cardToAdd
 
 	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
@@ -192,7 +225,10 @@ func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡�
 	cardToAdd.z_index = 10
 	 
 	to_desk.add_card(cardToAdd)
-	cardToAdd.cardResource = cardresourse
+	
+	var resource_path:String = "res://resources/card_resourse/" + str(resource_id) + ".tres"
+	var cardresource = load(resource_path)
+	cardToAdd.cardResource = cardresource
 	
 
 	return cardToAdd
@@ -215,13 +251,13 @@ func get_card_from_pile_and_change_cost(new_cost:int):
 		var pile = draw_pile.pile
 		var count = pile.size()
 		var a = randi_range(0,count-1)
-		var card_resource = pile[a]
-		add_new_card_and_change_cost(card_resource,card_desk,draw_pile,new_cost)
+		var resource_id:int = pile[a]
+		add_new_card_and_change_cost(resource_id,card_desk,draw_pile,new_cost)
 
 		draw_pile.pile.remove_at(a)
 
 
-func add_new_card_and_change_cost(cardresourse,to_desk,appearPos,new_cost:int)->Node: #drawPile为生成卡牌的坐标
+func add_new_card_and_change_cost(resource_id,to_desk,appearPos,new_cost:int)->Node: #drawPile为生成卡牌的坐标
 	var cardToAdd
 
 	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
@@ -230,7 +266,13 @@ func add_new_card_and_change_cost(cardresourse,to_desk,appearPos,new_cost:int)->
 	cardToAdd.z_index = 10
 	 
 	to_desk.add_card(cardToAdd)
-	cardToAdd.cardResource = cardresourse
+	
+	var resource_path:String = "res://resources/card_resourse/" + str(resource_id) + ".tres"
+	var cardresource = load(resource_path)
+	cardToAdd.cardResource = cardresource
+	
+	
+	
 	cardToAdd.cardCost = new_cost
 
 	return cardToAdd
@@ -238,8 +280,25 @@ func add_new_card_and_change_cost(cardresourse,to_desk,appearPos,new_cost:int)->
 
 
 func get_all_cards() -> Array[Card]:
-	var cards = get_tree().get_nodes_in_group("card")
+	var nodes = get_tree().get_nodes_in_group("card")
+	var cards:Array[Card] = []
+	for node in nodes:
+		cards.append(node as Card)
+
+
 	return cards
+
+
+func turn_off_all_cards():
+	var cards = get_all_cards()
+	for card in cards:
+		card.button.disabled = true
+
+
+func turn_on_all_cards():
+	var cards = get_all_cards()
+	for card in cards:
+		card.button.disabled = false
 
 
 func enemies_action():
@@ -257,7 +316,7 @@ func _recursive_enemy_action(enemy_array: Array, index: int):
 
 
 	if is_instance_valid(current_enemy) and current_enemy.has_signal("action") and current_enemy.has_signal("actionFinish"):
-		current_enemy.action.emit()
+		current_enemy.action.emit(turn_count)
 		await current_enemy.actionFinish
 	# 行动完成后，索引+1，递归处理下一个敌人
 	_recursive_enemy_action(enemy_array, index + 1)
@@ -270,7 +329,7 @@ func _on_p_stage_finish() -> void:
 
 func _on_e_stage_finish() -> void:
 	if current_stage == gameStage.enemy:
-		
+		print("enemy回合结束")
 		if is_instance_valid(Player):
 			Player.TurnFinish.emit()
 		for enemy in EnemyGroup:
@@ -278,7 +337,7 @@ func _on_e_stage_finish() -> void:
 				enemy.TurnFinish.emit()
 			else:
 				EnemyGroup.erase(enemy)
-		stage_change(gameStage.start)
+		stage_change(gameStage.handle_BUFF)
 
 
 

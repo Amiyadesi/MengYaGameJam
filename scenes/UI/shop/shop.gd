@@ -34,9 +34,14 @@ func _ready() -> void:
 func on_card_click(resource: GameResource,card: DisplayCard) -> void:
 	if verify_can_buy(resource):
 		card.ban_input()
-		
+		if resource is CardResource:
+			PlayerData.card_pile.append(resource.id)
+		elif resource is BuffResource:
+			PlayerData.buff_array.append(resource)
+			BuffData.BuffArray.set(BuffData.BuffMap.get(resource.id),true)
+			
 	else:
-		pass
+		card.shake()
 	pass
 
 func get_resource(resource: GameResource) -> void:
@@ -48,7 +53,7 @@ func verify_can_buy(resource:GameResource) -> bool:
 		return true
 	else:
 		return calculate(resource)
-	return true
+		
 
 func calculate(resource: CardResource) -> int:
 	return pow(3,resource.quality+1)

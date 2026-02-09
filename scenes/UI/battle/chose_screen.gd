@@ -1,4 +1,7 @@
 extends CanvasLayer
+class_name ChoseScreen
+
+signal chosen_event(resource: GameResource)
 
 @export_enum("弃牌","选牌","选buff") var state:String = "选buff"
 
@@ -29,14 +32,16 @@ func set_resource() -> void:
 			display_array[i].display_resource = result_array[i]
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
 
 func on_card_click(resource:GameResource) -> void:
 	display_card.click.disconnect(on_card_click)
 	display_card_2.click.disconnect(on_card_click)
 	display_card_3.click.disconnect(on_card_click)
-	animation_player.play_backwards("enter_3")
-	await animation_player.animation_finished
-	GameEvent.chosen_event.emit(resource,state)
+	if state == "选buff":
+		animation_player.play_backwards("enter_3")
+		await animation_player.animation_finished
+		PlayerData.buff_array.append(resource)
+		BuffData.BuffArray.set(BuffData.BuffMap.get(resource.id),true)
+		print(BuffData.BuffArray.get(BuffData.BuffMap.get(resource.id)))
+		chosen_event.emit(resource)

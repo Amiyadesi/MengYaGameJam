@@ -46,14 +46,14 @@ func _process(delta: float) -> void:
 	grid_x = min(grid_x, max_grid_index)
 	grid_y = min(grid_y, max_grid_index)
 	
-	# 计算格子的世界位置（在线的交界处，所以减去 block_size/2）
+	# 计算格子的世界位置（在线的交界处）
 	var grid_world_pos = Vector2(
 		grid_x * block_size,
 		grid_y * block_size,
 	)
 	
 	# 更新 chosen_texture 的位置
-	chosen_texture.global_position = line_manager.global_position + grid_world_pos - Vector2(block_size,block_size)/2
+	chosen_texture.global_position = line_manager.global_position + grid_world_pos - Vector2(block_size,block_size)/2  
 	
 	# 检测点击进行放置
 	if Input.is_action_just_pressed("ui_accept"):

@@ -37,7 +37,7 @@ func load_resource() -> void:
 		var card_resource = load(CardResourcePath+str(index)+".tres")
 		card_resources_array.append(card_resource)
 		index += 1
-	index = 0
+	index = 1
 	while ResourceLoader.exists(BuffResourcePath+str(index)+".tres"):
 		var buff_resource = load(BuffResourcePath+str(index)+".tres")
 		buff_resources_array.append(buff_resource)
@@ -64,12 +64,22 @@ func get_rand_resource_array_by_type(type: String,num: int,repeat: bool = false)
 			if repeat:
 				result_array.append(resource)
 				index += 1
-			elif result_array.has(resource) == false:
+			elif result_array.has(resource) == false && PlayerData.buff_array.has(resource) == false:
 				result_array.append(resource)
 				index += 1
 	return result_array.duplicate_deep()
 
+func get_card_resource_by_id(id:int) -> CardResource:
+	for i in card_resources_array:
+		if i.id == id:
+			return i.duplicate_deep()
+	return null
 
+func get_buff_resource_by_id(id:int) -> BuffResource:
+	for i in buff_resources_array:
+		if i.id == id:
+			return i
+	return null
 
 func get_rand_card_resource_with_quality() -> CardResource:
 	var quality = get_random_box_num(probability_card)

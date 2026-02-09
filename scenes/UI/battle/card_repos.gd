@@ -25,7 +25,8 @@ func _process(_delta: float) -> void:
 func refresh() -> void:
 	for i in card_container.get_children():
 		i.queue_free()
-	for i:CardResource in card_pile.pile:
+	for i in card_pile.pile:
 		var card :Card = CardScene.instantiate()
 		card_container.add_child(card)
 		card.change_state(Card.cardState.covering)
+		card.cardResource = ResourceManager.get_card_resource_by_id(i)
