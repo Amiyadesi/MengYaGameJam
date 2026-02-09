@@ -2,13 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/CARD/cards/cards.gd" id="1_k6wyi"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_xchjj"]
-<<<<<<< HEAD
 [ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_52jiq"]
 [ext_resource type="Texture2D" uid="uid://koppygudh2cl" path="res://assets/textures/card_bottom_picture/0.png" id="3_52jiq"]
-=======
-[ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/CARD/cards/mask_light.gdshader" id="2_52jiq"]
-[ext_resource type="Texture2D" uid="uid://cfrkmsg5xbdqd" path="res://assets/textures/card/card_1.png" id="3_52jiq"]
->>>>>>> 374419559d232d50b033169b2170f5918d31a2e6
 
 [sub_resource type="Gradient" id="Gradient_dgddq"]
 interpolation_mode = 2
