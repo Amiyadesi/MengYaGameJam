@@ -10,11 +10,11 @@ func trigger(_user:PlayerBattle,_target:CharacterBattle):
 		count += 1
 	
 	if count == 2:
-		_target.weak += 1
-		_target.bleeding = true
+		_target.get_buff("weak",1)
+		_target.get_buff("bleeding",1)
 	
 	elif count == 1:
-		_target.bleeding = true
+		_target.get_buff("bleeding",1)
 	
 	else :
 		return

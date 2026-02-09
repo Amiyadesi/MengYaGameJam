@@ -2,6 +2,11 @@ extends Node
 
 
 var BuffArray:Dictionary[String,bool] = {
+	"ershiwugexiaoshi" = false,
+	"shenmedounengzuodao" = false,
+	"yiqiaobutong" = false,
+	"nihenyongo" = false,
+	"rangnifeiqilai" = false,
 	"yilingzhihuo" = false,
 	"heyiwei" = false,
 	"songlijiusong" = false,
@@ -26,7 +31,9 @@ var BuffArray:Dictionary[String,bool] = {
 	"huobisanjia" = false,
 	"moshujiqiao" = false,
 	"rangwokankan" = false,
-	"woxihuanni" = false
+	"woxihuanni" = false,
+	"chumenzaiwai" = false,
+	"nibeibule" = false
 	}
 
 func init_buff():

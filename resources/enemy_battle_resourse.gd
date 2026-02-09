@@ -8,3 +8,7 @@ class_name EnemyBattleResource
 @export var max_health:int
 @export var health:int
 @export var damage:int
+
+@export var action_script:GDScript
+
+@export var loop_length:int = 1 
