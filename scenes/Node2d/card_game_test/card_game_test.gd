@@ -210,7 +210,7 @@ func stage_change(_next_stage:gameStage)->void:
 @export var card_desk:CardDesk
 
 
-func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡牌的坐标
+func add_new_card(resource_id:int,to_desk,appearPos)->Node: #drawPile为生成卡牌的坐标
 	var cardToAdd
 
 	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
@@ -219,7 +219,10 @@ func add_new_card(cardresourse,to_desk,appearPos)->Node: #drawPile为生成卡�
 	cardToAdd.z_index = 10
 	 
 	to_desk.add_card(cardToAdd)
-	cardToAdd.cardResource = cardresourse
+	
+	var resource_path:String = "res://resources/card_resourse/" + str(resource_id) + ".tres"
+	var cardresource = load(resource_path)
+	cardToAdd.cardResource = cardresource
 	
 
 	return cardToAdd
@@ -242,13 +245,13 @@ func get_card_from_pile_and_change_cost(new_cost:int):
 		var pile = draw_pile.pile
 		var count = pile.size()
 		var a = randi_range(0,count-1)
-		var card_resource = pile[a]
-		add_new_card_and_change_cost(card_resource,card_desk,draw_pile,new_cost)
+		var resource_id:int = pile[a]
+		add_new_card_and_change_cost(resource_id,card_desk,draw_pile,new_cost)
 
 		draw_pile.pile.remove_at(a)
 
 
-func add_new_card_and_change_cost(cardresourse,to_desk,appearPos,new_cost:int)->Node: #drawPile为生成卡牌的坐标
+func add_new_card_and_change_cost(resource_id,to_desk,appearPos,new_cost:int)->Node: #drawPile为生成卡牌的坐标
 	var cardToAdd
 
 	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
@@ -257,7 +260,13 @@ func add_new_card_and_change_cost(cardresourse,to_desk,appearPos,new_cost:int)->
 	cardToAdd.z_index = 10
 	 
 	to_desk.add_card(cardToAdd)
-	cardToAdd.cardResource = cardresourse
+	
+	var resource_path:String = "res://resources/card_resourse/" + str(resource_id) + ".tres"
+	var cardresource = load(resource_path)
+	cardToAdd.cardResource = cardresource
+	
+	
+	
 	cardToAdd.cardCost = new_cost
 
 	return cardToAdd
