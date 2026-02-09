@@ -1,6 +1,6 @@
 extends Node2D
 
-class_name CardGameManage
+class_name CardGameManager
 
 
 signal p_stageFinish
@@ -14,22 +14,30 @@ var EnemyGroup:Array[EnemyBattle]
 @export var player_spawn_point:Marker2D
 @export var enemy_spawn_line:Line2D
 
+var turn_count:int = 0
+
 
 func _ready() -> void:
 	add_to_group("CardGameManager")
-	init_Player("normal_player")
 
-	init_enemy_group(["normal_enemy","normal_enemy"])
+	init_Player("0")
+	init_enemy_group(["0","0"])
+	
+	
+	turn_count = 0
 	
 	p_stageFinish.connect(_on_p_stage_finish)
 	e_stageFinish.connect(_on_e_stage_finish)
 
 
 
+
 func init_Player(player_name:String) -> void:
-	var _player:CharacterBattle
-	if player_name == "normal_player":
-		_player = preload("res://scenes/Node2d/character_in_battle/player/player.tscn").instantiate()
+	var _player:PlayerBattle
+	if player_name == "0":
+		_player = preload("res://scenes/Node2d/character_in_battle/player/player.tscn").instantiate() as PlayerBattle
+		#_player.resource = preload("res://resources/enemy_battle_resourse/0.tres")
+		_player.init_player()
 
 	if _player == null:
 		return
@@ -44,7 +52,7 @@ func init_enemy_group(enemy_name_group:Array[String]) -> void:
 	var enemy_count = 0
 	for enemy_name in enemy_name_group:
 		var new_enemy:EnemyBattle = null
-		if enemy_name == "normal_enemy":
+		if enemy_name == "0":
 			new_enemy = preload("res://scenes/Node2d/character_in_battle/enemy/enemy.tscn").instantiate() as EnemyBattle
 			new_enemy.resource = preload("res://resources/enemy_battle_resourse/0.tres")
 			new_enemy.init_enemy()
@@ -124,11 +132,11 @@ func stage_machine():
 			
 			match next_stage:
 				gameStage.handle_BUFF:
-					pass
+					turn_count += 1
 				
 				gameStage.start:
 					pass
-				
+
 				gameStage.during:
 					pass
 				
@@ -137,13 +145,34 @@ func stage_machine():
 				
 				gameStage.enemy:
 					print("敌人的回合")
+					turn_off_all_cards()
+					
+					
 					enemies_action()
 
-		
+
 			current_stage = next_stage
 		
 		gameStage.handle_BUFF:
-
+			
+			if turn_count == 1:
+				if BuffData.BuffArray["ershiwugexiaoshi"]:
+					Player.Strength += 1
+				if BuffData.BuffArray["shenmedounengzuodao"]:
+					Player.expenses += 1
+				
+				if BuffData.BuffArray["moshujiqiao"]:
+					for enemy in EnemyGroup:
+						enemy.get_dot_triangle(1)
+				
+				if BuffData.BuffArray["rangwokankan"]:
+					for enemy in EnemyGroup:
+						enemy.get_dot_quadrilateral(1)
+			
+			if BuffData.BuffArray["woxihuanni"]:
+				for enemy in EnemyGroup:
+					enemy.extra_quadrilater_percentage += 0.1
+	
 			stage_change(gameStage.start)
 			
 			pass
@@ -152,6 +181,7 @@ func stage_machine():
 			print("我的回合开始，回费,抽卡")
 			Player.expenses = Player.max_expenses
 			get_cards_from_pile(1)
+			turn_on_all_cards()
 			############
 			stage_change(gameStage.during)
 			pass
@@ -235,8 +265,25 @@ func add_new_card_and_change_cost(cardresourse,to_desk,appearPos,new_cost:int)->
 
 
 func get_all_cards() -> Array[Card]:
-	var cards = get_tree().get_nodes_in_group("card")
+	var nodes = get_tree().get_nodes_in_group("card")
+	var cards:Array[Card] = []
+	for node in nodes:
+		cards.append(node as Card)
+
+
 	return cards
+
+
+func turn_off_all_cards():
+	var cards = get_all_cards()
+	for card in cards:
+		card.button.disabled = true
+
+
+func turn_on_all_cards():
+	var cards = get_all_cards()
+	for card in cards:
+		card.button.disabled = false
 
 
 func enemies_action():
@@ -254,7 +301,7 @@ func _recursive_enemy_action(enemy_array: Array, index: int):
 
 
 	if is_instance_valid(current_enemy) and current_enemy.has_signal("action") and current_enemy.has_signal("actionFinish"):
-		current_enemy.action.emit()
+		current_enemy.action.emit(turn_count)
 		await current_enemy.actionFinish
 	# 行动完成后，索引+1，递归处理下一个敌人
 	_recursive_enemy_action(enemy_array, index + 1)
@@ -267,7 +314,7 @@ func _on_p_stage_finish() -> void:
 
 func _on_e_stage_finish() -> void:
 	if current_stage == gameStage.enemy:
-		
+		print("enemy回合结束")
 		if is_instance_valid(Player):
 			Player.TurnFinish.emit()
 		for enemy in EnemyGroup:
@@ -275,7 +322,7 @@ func _on_e_stage_finish() -> void:
 				enemy.TurnFinish.emit()
 			else:
 				EnemyGroup.erase(enemy)
-		stage_change(gameStage.start)
+		stage_change(gameStage.handle_BUFF)
 
 
 func _on_button_button_up() -> void:#测试用

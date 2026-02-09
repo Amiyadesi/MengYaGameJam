@@ -58,6 +58,7 @@ var rage:bool = false:#怒火
 			rage_color.show()
 		else:
 			rage_color.hide()
+
 var weak:int = 0:
 	set(v):
 		weak = v
@@ -66,12 +67,13 @@ var weak:int = 0:
 		else:
 			weak_tex.hide()
 
+
 func line_attack(target:CharacterBattle,value:int):
 	var new_value = value
 	if weak:
 		new_value -= 1
 
-	
+
 	if Strength > 0:
 		new_value = new_value + Strength
 	
@@ -79,7 +81,16 @@ func line_attack(target:CharacterBattle,value:int):
 		new_value *= 2
 		rage = false
 	
+	if target is EnemyBattle:
+		if BuffData.BuffArray["yiqiaobutong"]:
+			new_value += 1
+		if BuffData.BuffArray["nihenyongo"]:
+			new_value += 2
+		if BuffData.BuffArray["rangnifeiqilai"]:
+			new_value *= 3
 	
+		if BuffData.BuffArray["yidianjiutong"]:
+			new_value *=2
 
 	target.under_attack(new_value)
 
@@ -109,6 +120,11 @@ var cut:bool = false #使三角和四边都加点数，不清零,割伤
 
 
 func add_dot_triangle(target:CharacterBattle,value:int):
+	if target is PlayerBattle:
+		if BuffData.BuffArray["hajimidepieshi_one"]:
+			return
+
+
 	var new_value = value
 	if extra_dot_triangle > 0:
 		new_value += extra_dot_triangle
@@ -159,6 +175,11 @@ var extra_dot_quadrilateral:int = 0
 
 
 func add_dot_quadrilateral(target:CharacterBattle,value:int):
+	if target is PlayerBattle:
+		if BuffData.BuffArray["hajimidepieshi_two"]:
+			return
+			
+			
 	var new_value = value
 	if extra_dot_quadrilateral > 0:
 		new_value += extra_dot_quadrilateral
@@ -211,10 +232,17 @@ var keep_dot_quadrilateral:int = 0
 
 
 func settlement_dot_triangle():
+	if BuffData["yilingzhihuo"]:
+		extra_triangle_frequency += 1
+	
 	if dot_triangle <= 0:
 		return
 
 	var base_damage:= 1
+	
+	if BuffData["songlijiusong"]:
+		base_damage += 1
+
 	if extra_triangle_base_damage > 0:
 		base_damage += extra_triangle_base_damage
 
@@ -253,6 +281,9 @@ func settlement_dot_quadrilateral():
 		
 	var percentage = 0.1 + extra_quadrilater_percentage
 	
+	if BuffData.BuffArray["jiegou"]:
+		extra_quadrilater_percentage += 0.05
+
 	if be_hit:
 		percentage += 0.1
 
@@ -317,14 +348,32 @@ func get_buff(buff_name:String,count:int):
 		"rage":
 			rage = true
 
+
+		"bleeding":
+			if self is PlayerBattle and BuffData.BuffArray["hajimidepieshi_three"]:
+				return
+			bleeding = true
+
+
+		"weak":
+			if self is PlayerBattle and BuffData.BuffArray["hajimidepieshi_four"]:
+				return
+			weak += count
+
+
 		"be_hit":
+			if self is PlayerBattle and BuffData.BuffArray["hajimidepieshi_five"]:
+				return
 			be_hit = true
 
+
 func on_TurnFinish():#结算一轮
-	
+
 	settlement_dot_triangle()
 	settlement_dot_quadrilateral()
-	Strength = 0
+
+	if Strength >= 1:
+		Strength -= 1
 	
 	if weak > 0 :
 		weak -= 1

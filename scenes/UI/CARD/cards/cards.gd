@@ -40,10 +40,10 @@ var is_mouse_enter:bool
 
 var oppo:CharacterBattle
 var _player:PlayerBattle
+@onready var button: Button = $Button
 
 
 func _ready() -> void:
-	
 	oppo = get_tree().get_first_node_in_group("opponent")
 	mouse_entered.connect(func(): is_mouse_enter = true)
 	mouse_exited.connect(func(): is_mouse_enter = false)
@@ -135,6 +135,7 @@ func _on_button_button_up() -> void:
 		if cardCost <= _player.expenses:
 			_player.expenses -= cardCost
 			print("player剩余费用:",_player.expenses)
+			PlayerData.not_drag.emit()
 			change_state(cardState.using)
 
 
