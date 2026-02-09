@@ -3,6 +3,10 @@ extends Control
 class_name Card
 var preDeck:CardDesk
 
+
+signal insufficient_fees#费用不够的信号
+
+
 @onready var light: ColorRect = $cardFace/ColorRect
 @onready var card_bottom: TextureRect = $cardFace/cardBottom
 @onready var cost: Label = $cardFace/cost
@@ -112,8 +116,8 @@ func state_machine(delta: float):
 		cardState.using:
 			modulate.a -= 0.04#测试用
 			if modulate.a <= 0:
-				if PlayerData.card_pile.has(cardResource):
-					PlayerData.card_pile.erase(cardResource)
+				if PlayerData.card_pile.has(cardid):
+					PlayerData.card_pile.erase(cardid)
 				queue_free()
 			
 			pass
@@ -142,6 +146,7 @@ func _on_button_button_up() -> void:
 		else:
 			print("费用不够")
 			PlayerData.not_drag.emit()
+			insufficient_fees.emit()
 			change_state(cardState.following)
 			
 		return

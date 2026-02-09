@@ -2,7 +2,7 @@ extends Control
 
 class_name CardPile
 
-var pile:Array[CardResource]
+var pile:Array[int]
 @onready var card_back: TextureRect = $cardBack
 
 

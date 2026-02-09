@@ -1,6 +1,6 @@
 extends Control
 
-class_name CardGameManage
+#class_name CardGameManager
 
 
 signal p_stageFinish

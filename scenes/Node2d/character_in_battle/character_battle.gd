@@ -232,7 +232,7 @@ var keep_dot_quadrilateral:int = 0
 
 
 func settlement_dot_triangle():
-	if BuffData["yilingzhihuo"]:
+	if BuffData.BuffArray["yilingzhihuo"]:
 		extra_triangle_frequency += 1
 	
 	if dot_triangle <= 0:
@@ -240,7 +240,7 @@ func settlement_dot_triangle():
 
 	var base_damage:= 1
 	
-	if BuffData["songlijiusong"]:
+	if BuffData.BuffArray["songlijiusong"]:
 		base_damage += 1
 
 	if extra_triangle_base_damage > 0:
