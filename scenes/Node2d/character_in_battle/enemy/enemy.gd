@@ -15,6 +15,7 @@ static var IntentTex :Dictionary[String,Texture2D] = {
 	
 }
 
+
 signal action(turn:int)
 @warning_ignore("unused_signal")
 signal actionFinish#由行动脚本调用激发

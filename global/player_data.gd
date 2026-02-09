@@ -14,12 +14,16 @@ var buff_array:Array[BuffResource]
 			return
 		health = v
 
+@export var point:int = 10
+@export var card_pile:Array[int] 
+
+
+
 
 var shield: int = 0:
 	set(v):
 		v = max(0,v)
 		shield = v
-
 
 
 @export var max_expenses: int = 3#费用

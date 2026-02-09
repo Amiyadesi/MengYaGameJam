@@ -33,8 +33,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func init_player() -> void:
-	max_health = PlayerData.max_health
-	health = PlayerData.health
+	max_health = PlayerData.point
+	health = PlayerData.point
 	
 	max_expenses = PlayerData.max_expenses
 	expenses = PlayerData.expenses

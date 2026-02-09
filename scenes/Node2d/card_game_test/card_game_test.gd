@@ -6,6 +6,7 @@ extends Node2D
 signal p_stageFinish
 signal e_stageFinish
 
+signal cardgameFinish
 
 var Player:PlayerBattle
 var EnemyGroup:Array[EnemyBattle]
@@ -17,18 +18,33 @@ var EnemyGroup:Array[EnemyBattle]
 var turn_count:int = 0
 
 
+var score:int = 0
+
 func _ready() -> void:
 	add_to_group("CardGameManager")
 
 	init_Player("0")
 	init_enemy_group(["0","0"])
-	
-	
+
+	score = 0
 	turn_count = 0
-	
+
 	p_stageFinish.connect(_on_p_stage_finish)
 	e_stageFinish.connect(_on_e_stage_finish)
 
+	cardgameFinish.connect(change_score_to_point)
+
+
+
+func handle_score(amount:int):
+	if turn_count >= 5:
+		@warning_ignore("narrowing_conversion")
+		score += (16-turn_count) * 0.1 * amount
+	else:
+		score += amount
+
+func change_score_to_point():#连接cardgamefinish信号
+	PlayerData.point += score
 
 
 
@@ -45,7 +61,7 @@ func init_Player(player_name:String) -> void:
 	add_child(_player)
 	_player.position = player_spawn_point.position
 	Player = _player
-
+ 
 
 func init_enemy_group(enemy_name_group:Array[String]) -> void:
 	EnemyGroup.clear()
@@ -58,6 +74,7 @@ func init_enemy_group(enemy_name_group:Array[String]) -> void:
 			new_enemy.init_enemy()
 			add_child(new_enemy)
 			EnemyGroup.append(new_enemy)
+			new_enemy.lose_blood.connect(handle_score)
 
 		if new_enemy != null:
 			enemy_count += 1
@@ -108,6 +125,7 @@ func calculate_enemy_positions_on_line(enemy_count:int,spawn_line:Line2D) -> Arr
 
 func _physics_process(_delta: float) -> void:
 	stage_machine()
+	print(PlayerData.point)
 
 
 
@@ -118,7 +136,8 @@ enum gameStage{
 	start,
 	during,
 	over,
-	enemy
+	enemy,
+	gamefinish
 }
 
 
@@ -147,8 +166,10 @@ func stage_machine():
 					print("敌人的回合")
 					turn_off_all_cards()
 					
-					
 					enemies_action()
+				
+				gameStage.gamefinish:
+					cardgameFinish.emit()
 
 
 			current_stage = next_stage
@@ -172,8 +193,12 @@ func stage_machine():
 			if BuffData.BuffArray["woxihuanni"]:
 				for enemy in EnemyGroup:
 					enemy.extra_quadrilater_percentage += 0.1
-	
-			stage_change(gameStage.start)
+			
+			
+			if EnemyGroup.is_empty():
+				stage_change(gameStage.gamefinish)
+			else:
+				stage_change(gameStage.start)
 			
 			pass
 
@@ -187,7 +212,8 @@ func stage_machine():
 			pass
 
 		gameStage.during:
-			
+			if EnemyGroup.is_empty():
+				stage_change(gameStage.gamefinish)
 			pass
 		
 		gameStage.over:
@@ -196,7 +222,8 @@ func stage_machine():
 			pass
 		
 		gameStage.enemy:
-			pass
+			if EnemyGroup.is_empty():
+				stage_change(gameStage.gamefinish)
 
 
 
