@@ -4,11 +4,12 @@ class_name PlayerBattle
 
 signal expenses_change(cur_expenses:int)
 signal point_change(cur_point:int)
+signal player_dead
 
 @export var max_expenses: int = 3#费用
 @onready var expenses: int = 0:
 	set(v):
-		v = clampi(v,0,max_expenses)
+		v = max(0,v)
 		if expenses == v:
 			return
 		expenses = v
@@ -31,7 +32,10 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	if health == 0:
-		queue_free()##################################################
+		var tween = create_tween()
+		tween.tween_property(self,"modulate:a",0,.5)
+		tween.tween_callback(player_dead.emit)
+		set_physics_process(false)
 
 func on_health_be_set(v:int) -> void:
 	super.on_health_be_set(v)
@@ -45,9 +49,16 @@ func init_player() -> void:
 	expenses = PlayerData.expenses
 	
 	shield = PlayerData.shield
-	
+	if BuffData.BuffArray["ershiwugexiaoshi"]:
+		expenses += 1
+	if BuffData.BuffArray["jishiyu"]:
+		expenses += 2
+	if BuffData.BuffArray["shengmingdeqidian"]:
+		expenses += 3
+	if BuffData.BuffArray["shenmedounengzuodao"]:
+		Strength += 1
 	if BuffData.BuffArray["chumenzaiwai"]:
 		shield += 5
-
 	if BuffData.BuffArray["nibeibule"]:
 		shield += 10
+	

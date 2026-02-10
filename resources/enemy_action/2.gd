@@ -8,7 +8,7 @@ func trigger(_user:EnemyBattle,_target:CharacterBattle,number:int):
 		_user.dot_quadrilateral -= 2
 		_user.dot_triangle -= 2
 	
-	match number%_user.loop_length + 1:
+	match number%(_user.loop_length + 1):
 		1:
 			_user.add_dot_triangle(_target,2)
 			_user.refresh_intent("heal")
@@ -25,7 +25,8 @@ func trigger(_user:EnemyBattle,_target:CharacterBattle,number:int):
 			if _target.be_hit == true:
 				_user.add_dot_triangle(_target,2)
 			else:
-				_target.add_buff("be_hit",1)
+				_target.get_buff("be_hit",1)
+			_user.refresh_intent("triangle_dot")
 			
 
 

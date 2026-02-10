@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyBattleResource" format=3 uid="uid://cwkb4c21htpuo"]
+
+[ext_resource type="Script" uid="uid://b1cejxm438dp2" path="res://resources/enemy_action/6.gd" id="1_action"]
+[ext_resource type="Texture2D" uid="uid://dku3u4h3alcqi" path="res://assets/textures/不知道咋分/slm.png" id="2_2yjbd"]
+[ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/enemy_battle_resourse.gd" id="2_enemy"]
+
+[resource]
+script = ExtResource("2_enemy")
+id = 6
+enemyName = "欺负你的恶霸"
+enemyTexture = ExtResource("2_2yjbd")
+defend = 15
+max_health = 80
+health = 80
+damage = 20
+skill_description = "每回合力量加1"
+initial_intent = Array[String](["attack"])
+action_script = ExtResource("1_action")

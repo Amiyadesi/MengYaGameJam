@@ -23,6 +23,7 @@ signal actionFinish#由行动脚本调用激发
 var id:int
 #enemytexture直接给节点
 var enemyName:String
+var initial_intent:Array[String]
 
 var _player:CharacterBattle
 var cardgamemanager:CardGameManager
@@ -37,9 +38,18 @@ func refresh_intent(...keys:Array) -> void:
 	for i in intent_tex_container.get_child_count()-1:
 		intent_tex_container.get_child(i+1).queue_free()
 	for i in keys:
-		var intent_tex = intent_tex_temple.duplicate()
-		intent_tex.texture = IntentTex.get(i,null)
-		intent_tex_container.add_child(intent_tex)
+		
+		if i is String:
+			var intent_tex = intent_tex_temple.duplicate()
+			intent_tex.texture = IntentTex.get(i,null)
+			intent_tex_container.add_child(intent_tex)
+			intent_tex.show()
+		else:
+			for j in i:
+				var intent_tex = intent_tex_temple.duplicate()
+				intent_tex.texture = IntentTex.get(j,null)
+				intent_tex_container.add_child(intent_tex)
+				intent_tex.show()
 
 func _ready() -> void:
 	TurnFinish.connect(on_TurnFinish)
@@ -63,7 +73,10 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	if health == 0:
 		cardgamemanager.EnemyGroup.erase(self)
-		queue_free()
+		var tween = create_tween()
+		tween.tween_property(self,"modulate:a",0,.5)
+		tween.tween_callback(hide)
+		set_physics_process(false)
 
 
 func init_enemy() -> void:
@@ -72,18 +85,27 @@ func init_enemy() -> void:
 	sprite.texture = resource.enemyTexture
 	max_health = resource.max_health
 	health = resource.health
+	shield = resource.defend
+	damage = resource.damage
 	if BuffData.BuffArray["xianmu"]:
 		max_health *= 2
 		health *=2
 	if BuffData.BuffArray["jidu"]:
 		max_health *= 2
 		health *= 2
-	damage = resource.damage
-	
+	if BuffData.BuffArray["moshujiqiao"]:
+		get_dot_triangle(1)
+	if BuffData.BuffArray["rangwokankan"]:
+		get_dot_quadrilateral(1)
+	if BuffData.BuffArray["woxihuanni"]:
+		extra_quadrilater_percentage += 0.1
 	if resource.action_script != null:
 		action_script = resource.action_script.new()
 	
 	loop_length = resource.loop_length
+	initial_intent = resource.initial_intent
+	if initial_intent != []:
+		refresh_intent(initial_intent)
 
 
 

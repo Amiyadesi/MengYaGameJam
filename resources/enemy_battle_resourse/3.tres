@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyBattleResource" format=3 uid="uid://cistfc5vfk7gx"]
+
+[ext_resource type="Script" uid="uid://dy6k8gih2mokv" path="res://resources/enemy_action/3.gd" id="1_action"]
+[ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/enemy_battle_resourse.gd" id="2_enemy"]
+[ext_resource type="Texture2D" uid="uid://b2nwwt83i6k1r" path="res://assets/textures/不知道咋分/zj.png" id="2_x30f7"]
+
+[resource]
+script = ExtResource("2_enemy")
+id = 3
+enemyName = "异格的你推"
+enemyTexture = ExtResource("2_x30f7")
+defend = 15
+max_health = 120
+health = 120
+damage = 20
+skill_description = "免疫虚弱"
+initial_intent = Array[String](["rectangle_dot"])
+action_script = ExtResource("1_action")
+loop_length = 3

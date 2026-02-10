@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyBattleResource" format=3 uid="uid://dyh55kmpogg2k"]
+
+[ext_resource type="Script" uid="uid://c10xbj5dm2qjq" path="res://resources/enemy_action/5.gd" id="1_action"]
+[ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/enemy_battle_resourse.gd" id="2_enemy"]
+[ext_resource type="Texture2D" uid="uid://biqg706lfto2n" path="res://assets/textures/不知道咋分/rider.png" id="2_sr331"]
+
+[resource]
+script = ExtResource("2_enemy")
+id = 5
+enemyName = "陈年老病"
+enemyTexture = ExtResource("2_sr331")
+defend = 40
+max_health = 30
+health = 30
+damage = 15
+skill_description = "使角色获得流血"
+initial_intent = Array[String](["weak"])
+action_script = ExtResource("1_action")
+loop_length = 2

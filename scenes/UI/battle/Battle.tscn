@@ -26,7 +26,7 @@ shader_parameter/direction = Vector2(1, -1)
 
 [sub_resource type="Gradient" id="Gradient_0xyfg"]
 offsets = PackedFloat32Array(0, 0.2628205)
-colors = PackedColorArray(3.9671066, 3.9671066, 3.9671066, 1, 0, 0, 0, 0)
+colors = PackedColorArray(3.967455, 0, 3.967455, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_myoqd"]
 gradient = SubResource("Gradient_0xyfg")
@@ -500,7 +500,7 @@ texture = ExtResource("2_myoqd")
 expand_mode = 1
 script = ExtResource("4_smeqk")
 
-[node name="Battle" type="Control" parent="." unique_id=558270698 node_paths=PackedStringArray("player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
+[node name="Battle" type="Control" parent="." unique_id=558270698 node_paths=PackedStringArray("bgm_stream_player", "chosen_screen", "player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -510,6 +510,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_i5p17")
+bgm_stream_player = NodePath("../BgmStreamPlayer")
+chosen_screen = NodePath("../ChoseScreen")
 player_spawn_point = NodePath("PlayerPoint")
 enemy_spawn_line = NodePath("Line2D")
 draw_pile = NodePath("MarginContainer/cardPile")
@@ -850,8 +852,9 @@ offset_right = 326.0
 offset_bottom = 595.0
 
 [node name="Line2D" type="Line2D" parent="Battle" unique_id=551411097]
-position = Vector2(1286, 597)
-points = PackedVector2Array(-17, -4, 549, -8)
+position = Vector2(1286, 613)
+points = PackedVector2Array(-277, -16, 549, -8)
+default_color = Color(1, 1, 1, 0)
 
 [node name="ExpensesLabel" type="Label" parent="Battle" unique_id=1230432746]
 unique_name_in_owner = true
@@ -976,7 +979,8 @@ position = Vector2(746, -77)
 color = Color(0.22352941, 1, 1, 1)
 polygon = PackedVector2Array(-2, -3, 437, -3, 218, 74)
 
-[node name="Button" type="Button" parent="ChoseScreen/Polygon2D" unique_id=139491535]
+[node name="PreviewButton" type="Button" parent="ChoseScreen/Polygon2D" unique_id=139491535]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1011,3 +1015,8 @@ visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=365659112]
 libraries/ = SubResource("AnimationLibrary_1sqo7")
+
+[node name="BgmStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=386124624]
+
+[node name="PreviewMonster" type="CanvasLayer" parent="." unique_id=634228937]
+visible = false

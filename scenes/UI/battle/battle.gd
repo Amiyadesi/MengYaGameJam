@@ -2,6 +2,8 @@ extends Control
 
 class_name CardGameManager
 
+const BGM_NORMAL := preload("res://assets/music/battle.wav")
+const BGM_SPECIAL := preload("res://assets/music/tatakai.wav")
 
 signal p_stageFinish
 signal e_stageFinish
@@ -10,10 +12,11 @@ signal cardgameFinish
 var Player:PlayerBattle
 var EnemyGroup:Array[EnemyBattle]
 
-
+@export var bgm_stream_player:AudioStreamPlayer
+@export var chosen_screen:ChoseScreen
 @export var player_spawn_point:Control
 @export var enemy_spawn_line:Line2D
-@export_range(0,1,0.01) var shop_appear_posibility:float
+
 
 var turn_count:int = 0:
 	set(v):
@@ -26,87 +29,113 @@ var score:int = 0:
 		score = v
 		score_label.add_score(score)
 
+var score_multiplier:int = 1
+
 @onready var global_point_lable: ScoreIndicator = %GlobalPointLable
 @onready var round_label: ScoreIndicator = %RoundLabel
 @onready var score_label: ScoreIndicator = %ScoreLabel
 @onready var expenses_label: ScoreIndicator = %ExpensesLabel
+@onready var end_round: Button = $EndRound
 
 func _ready() -> void:
 	add_to_group("CardGameManager")
 
 	init_Player("0")
-	init_enemy_group(["0","0"])
+	init_random_enemy_group()
 
 	score = 0
 	turn_count = 0
+	end_round.pressed.connect(p_stageFinish.emit)
 
 	p_stageFinish.connect(_on_p_stage_finish)
 	e_stageFinish.connect(_on_e_stage_finish)
-
+	chosen_screen.chosen_event.connect(after_chosen.unbind(1))
 	cardgameFinish.connect(on_card_game_finish)
+
+func init_random_enemy_group() -> void:
+	EnemyGroup.clear()
+	var enemy_count = randi_range(1, 3)
+	var enemy_resource = ResourceManager.get_rand_enemy_resource()
+	for i in range(enemy_count):
+		var new_enemy = preload("res://scenes/Node2d/character_in_battle/enemy/enemy.tscn").instantiate() as EnemyBattle
+		new_enemy.resource = enemy_resource
+		add_child(new_enemy)
+		EnemyGroup.append(new_enemy)
+		new_enemy.lose_blood.connect(handle_score)
+
+	var positions = calculate_enemy_positions_on_line(enemy_count, enemy_spawn_line)
+	for i in range(enemy_count):
+		EnemyGroup[i].global_position = positions[i]
 	
-	Player.expenses_change.connect(func(num: int):
-		expenses_label.score_change(num)
-		)
-	Player.point_change.connect(func(num: int):
-		global_point_lable.score_change(num)
-		)
+	
 
 
 
-func handle_score(amount:int):
+func apply_score(amount:int) -> void:
 	if turn_count >= 5:
 		@warning_ignore("narrowing_conversion")
-		score += (16-turn_count) * 0.1 * amount
+		score += (16 - turn_count) * 0.1 * amount
 	else:
 		score += amount
 
+func handle_score(amount:int):
+	apply_score(amount)
+
+func add_score_multiplier(mult:int) -> void:
+	if mult <= 0:
+		return
+	score_multiplier *= mult
+
 func on_card_game_finish():#连接cardgamefinish信号
+	score *= score_multiplier
+	if BuffData.BuffArray["zhendeikongzhi"]:
+		score *= 2
 	PlayerData.point += score
 	
+		
+	
 
-
+func after_chosen() -> void:
+	Player.init_player()
+	for enemy in EnemyGroup:
+		enemy.init_enemy()
+	score_multiplier = 1
+	if bgm_stream_player:
+		bgm_stream_player.stream = BGM_SPECIAL if BuffData.BuffArray["sishengqikuo"] else BGM_NORMAL
+		if not bgm_stream_player.playing:
+			bgm_stream_player.play()
+	if BuffData.BuffArray["yousheyoude_one"]:
+		PlayerData.point += 10
+		Player.max_expenses -= 1
+	if BuffData.BuffArray["yousheyoude_two"]:
+		PlayerData.point -= 10
+		Player.max_expenses += 1
+	
+	turn_count += 1
 
 func init_Player(player_name:String) -> void:
 	var _player:PlayerBattle
 	if player_name == "0":
 		_player = preload("res://scenes/Node2d/character_in_battle/player/player.tscn").instantiate() as PlayerBattle
 		#_player.resource = preload("res://resources/enemy_battle_resourse/0.tres")
-		_player.init_player()
+		
 
 	if _player == null:
 		return
 		
 	add_child(_player)
-	_player.position = player_spawn_point.position
 	Player = _player
+	Player.expenses_change.connect(func(num: int):
+		expenses_label.score_change(num)
+		)
+	Player.point_change.connect(func(num: int):
+		global_point_lable.score_change(num)
+		)
+	Player.player_dead.connect(get_tree().reload_current_scene)
+	_player.position = player_spawn_point.position
  
 
-func init_enemy_group(enemy_name_group:Array[String]) -> void:
-	EnemyGroup.clear()
-	var enemy_count = 0
-	for enemy_name in enemy_name_group:
-		var new_enemy:EnemyBattle = null
-		if enemy_name == "0":
-			new_enemy = preload("res://scenes/Node2d/character_in_battle/enemy/enemy.tscn").instantiate() as EnemyBattle
-			new_enemy.resource = preload("res://resources/enemy_battle_resourse/0.tres")
-			new_enemy.init_enemy()
-			add_child(new_enemy)
-			EnemyGroup.append(new_enemy)
-			new_enemy.lose_blood.connect(handle_score)
 
-		if new_enemy != null:
-			enemy_count += 1
-
-
-	if enemy_count <= 0:
-		return
-	
-	var positions = calculate_enemy_positions_on_line(enemy_count,enemy_spawn_line)
-	
-	for i in range(enemy_count):
-
-		EnemyGroup[i].global_position = positions[i]
 
 
 func calculate_enemy_positions_on_line(enemy_count:int,spawn_line:Line2D) -> Array[Vector2]:
@@ -150,7 +179,6 @@ func _physics_process(_delta: float) -> void:
 
 enum gameStage{
 	change,
-	handle_BUFF,
 	start,
 	during,
 	over,
@@ -160,7 +188,7 @@ enum gameStage{
 
 
 var current_stage:gameStage = gameStage.change
-var next_stage:gameStage = gameStage.handle_BUFF
+var next_stage:gameStage = gameStage.start
 
 
 func stage_machine():
@@ -168,8 +196,6 @@ func stage_machine():
 		gameStage.change:
 			
 			match next_stage:
-				gameStage.handle_BUFF:
-					turn_count += 1
 				
 				gameStage.start:
 					pass
@@ -191,39 +217,12 @@ func stage_machine():
 
 
 			current_stage = next_stage
-		
-		gameStage.handle_BUFF:
-			
-			if turn_count == 1:
-				if BuffData.BuffArray["ershiwugexiaoshi"]:
-					Player.Strength += 1
-				if BuffData.BuffArray["shenmedounengzuodao"]:
-					Player.expenses += 1
-				
-				if BuffData.BuffArray["moshujiqiao"]:
-					for enemy in EnemyGroup:
-						enemy.get_dot_triangle(1)
-				
-				if BuffData.BuffArray["rangwokankan"]:
-					for enemy in EnemyGroup:
-						enemy.get_dot_quadrilateral(1)
-			
-			if BuffData.BuffArray["woxihuanni"]:
-				for enemy in EnemyGroup:
-					enemy.extra_quadrilater_percentage += 0.1
-			
-			
-			if EnemyGroup.is_empty():
-				stage_change(gameStage.gamefinish)
-			else:
-				stage_change(gameStage.start)
-			
-			pass
+
 
 		gameStage.start:
 			print("我的回合开始，回费,抽卡")
 			Player.expenses = Player.max_expenses
-			get_cards_from_pile(1)
+			get_cards_from_pile(2)
 			turn_on_all_cards()
 			############
 			stage_change(gameStage.during)
@@ -276,7 +275,7 @@ func add_new_card(resource_id:int,to_desk,appearPos)->Node: #drawPile为生成�
 
 func get_cards_from_pile(quantity:int):
 	for i in range(quantity):
-		if draw_pile.pile.size() > 0 and card_desk.card_count() < 10:
+		if draw_pile.pile.size() > 0:
 			var pile = draw_pile.pile
 			var count = pile.size()
 			var a = randi_range(0,count-1)
@@ -286,7 +285,7 @@ func get_cards_from_pile(quantity:int):
 
 
 func get_card_from_pile_and_change_cost(new_cost:int):
-	if draw_pile.pile.size() > 0 and card_desk.card_count() < 10:
+	if draw_pile.pile.size() > 0:
 		var pile = draw_pile.pile
 		var count = pile.size()
 		var a = randi_range(0,count-1)
@@ -320,11 +319,9 @@ func add_new_card_and_change_cost(resource_id,to_desk,appearPos,new_cost:int)->N
 
 func get_all_cards() -> Array[Card]:
 	var nodes = get_tree().get_nodes_in_group("card")
-	var cards:Array[Card] = []
-	for node in nodes:
-		cards.append(node as Card)
-
-
+	var cards:Array[Card]
+	for i in nodes:
+		cards.append(i)
 	return cards
 
 
@@ -376,14 +373,17 @@ func _on_e_stage_finish() -> void:
 				enemy.TurnFinish.emit()
 			else:
 				EnemyGroup.erase(enemy)
-		stage_change(gameStage.handle_BUFF)
+		if BuffData.BuffArray["woxihuanni"]:
+			for enemy in EnemyGroup:
+				enemy.extra_quadrilater_percentage += 0.1
+		if EnemyGroup.is_empty():
+			stage_change(gameStage.gamefinish)
+		else:
+			stage_change(gameStage.start)
+	turn_count += 1
 
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("3"):
 		get_cards_from_pile(1)
-	elif event.is_action_pressed("4"):
-		p_stageFinish.emit()
-	elif event.is_action_pressed("2"):
-		e_stageFinish.emit()

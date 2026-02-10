@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyBattleResource" format=3 uid="uid://dqqw7jyx2mi70"]
+
+[ext_resource type="Script" uid="uid://dgvpxabmp1yyi" path="res://resources/enemy_action/1.gd" id="1_action"]
+[ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/enemy_battle_resourse.gd" id="2_enemy"]
+
+[sub_resource type="Gradient" id="Gradient_default"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_default"]
+gradient = SubResource("Gradient_default")
+
+[resource]
+script = ExtResource("2_enemy")
+id = 1
+enemyName = "要压岁钱的晚辈"
+enemyTexture = SubResource("GradientTexture2D_default")
+max_health = 20
+health = 20
+damage = 8
+skill_description = "无"
+initial_intent = Array[String](["attack"])
+action_script = ExtResource("1_action")

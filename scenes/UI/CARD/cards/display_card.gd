@@ -3,6 +3,8 @@ extends Control
 
 signal click(resource:GameResource)
 
+
+
 @export var display_resource: GameResource: set = load_resource
 
 @onready var light: ColorRect = $cardFace/ColorRect

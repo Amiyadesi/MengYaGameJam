@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://d0ej2uhb8x50q" path="res://scenes/UI/shop/shop.gd" id="1_ynnbe"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="2_2hvpq"]
 [ext_resource type="Resource" uid="uid://mv12k1cal23l" path="res://resources/card_resourse/0.tres" id="2_ix68r"]
+[ext_resource type="Script" uid="uid://bj7nhfn27fcfi" path="res://scenes/UI/battle/score_indicator.gd" id="4_ee8fj"]
 
 [node name="Shop" type="CanvasLayer" unique_id=1024696671]
 script = ExtResource("1_ynnbe")
@@ -22,6 +23,7 @@ offset_left = 60.0
 offset_top = 274.0
 offset_right = 242.0
 offset_bottom = 341.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
 
@@ -31,6 +33,7 @@ offset_left = 332.0
 offset_top = 273.0
 offset_right = 514.0
 offset_bottom = 340.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
 
@@ -40,6 +43,7 @@ offset_left = 609.0
 offset_top = 271.0
 offset_right = 791.0
 offset_bottom = 338.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
 
@@ -49,6 +53,7 @@ offset_left = 63.0
 offset_top = 622.0
 offset_right = 245.0
 offset_bottom = 689.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
 
@@ -58,6 +63,7 @@ offset_left = 333.0
 offset_top = 621.0
 offset_right = 515.0
 offset_bottom = 688.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
 
@@ -67,6 +73,7 @@ offset_left = 620.0
 offset_top = 622.0
 offset_right = 802.0
 offset_bottom = 689.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
 
@@ -76,6 +83,7 @@ offset_left = 191.0
 offset_top = 964.0
 offset_right = 373.0
 offset_bottom = 1031.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
 
@@ -85,6 +93,7 @@ offset_left = 498.0
 offset_top = 967.0
 offset_right = 680.0
 offset_bottom = 1034.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Cost: "
 
@@ -238,8 +247,9 @@ offset_left = 1092.0
 offset_top = 676.0
 offset_right = 1350.0
 offset_bottom = 769.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 68
-text = "Cost: 30"
+text = "Cost: "
 
 [node name="Label2" type="Label" parent="BuffParent" unique_id=482610094]
 layout_mode = 0
@@ -247,8 +257,9 @@ offset_left = 1522.0
 offset_top = 968.0
 offset_right = 1780.0
 offset_bottom = 1061.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 68
-text = "Cost: 30"
+text = "Cost: "
 
 [node name="CoinLabel" type="Label" parent="." unique_id=1731079642]
 anchors_preset = 1
@@ -258,7 +269,10 @@ offset_left = -88.0
 offset_bottom = 61.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 52
-text = "货币:999"
+text = "货币:"
+script = ExtResource("4_ee8fj")
+default_color = Color(0.4627451, 0.49803922, 0.49411765, 1)
+decreasing_color = Color(1, 0, 0, 1)
 
 [node name="ReturnButton" parent="." unique_id=1318297190 instance=ExtResource("2_2hvpq")]
 anchors_preset = 7

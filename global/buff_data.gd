@@ -39,7 +39,7 @@ var BuffArray:Dictionary[String,bool] = {
 	}
 
 func _ready() -> void:
-	var index:int = 0
+	var index:int = 1
 	for key in BuffArray:
 		BuffArray[key] = false
 		BuffMap.set(index,key)
