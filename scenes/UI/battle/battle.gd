@@ -8,6 +8,7 @@ const BGM_SPECIAL := preload("res://assets/music/tatakai.wav")
 signal p_stageFinish
 signal e_stageFinish
 signal cardgameFinish
+signal enemy_resource_chosen(resource:EnemyBattleResource)
 
 var Player:PlayerBattle
 var EnemyGroup:Array[EnemyBattle]
@@ -56,6 +57,7 @@ func init_random_enemy_group() -> void:
 	EnemyGroup.clear()
 	var enemy_count = randi_range(1, 3)
 	var enemy_resource = ResourceManager.get_rand_enemy_resource()
+	enemy_resource_chosen.emit(enemy_resource)
 	for i in range(enemy_count):
 		var new_enemy = preload("res://scenes/Node2d/character_in_battle/enemy/enemy.tscn").instantiate() as EnemyBattle
 		new_enemy.resource = enemy_resource
@@ -255,19 +257,18 @@ func stage_change(_next_stage:gameStage)->void:
 
 
 func add_new_card(resource_id:int,to_desk,appearPos)->Node: #drawPile为生成卡牌的坐标
-	var cardToAdd
+	var cardToAdd:Card
 
-	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
+	cardToAdd=preload("res://scenes/UI/card/cards/cards.tscn").instantiate() as Card
 	
 	cardToAdd.global_position = appearPos.global_position
 	cardToAdd.z_index = 10
 	 
 	to_desk.add_card(cardToAdd)
 	
-	var resource_path:String = "res://resources/card_resourse/" + str(resource_id) + ".tres"
-	var cardresource = load(resource_path)
-	cardToAdd.cardResource = cardresource
-	
+	var resource = ResourceManager.get_card_resource_by_id(resource_id)
+	cardToAdd.cardResource = resource
+	cardToAdd.add_to_group("card")
 
 	return cardToAdd
 
@@ -298,7 +299,7 @@ func get_card_from_pile_and_change_cost(new_cost:int):
 func add_new_card_and_change_cost(resource_id,to_desk,appearPos,new_cost:int)->Node: #drawPile为生成卡牌的坐标
 	var cardToAdd
 
-	cardToAdd=preload("res://scenes/UI/CARD/cards/cards.tscn").instantiate() as Card
+	cardToAdd=preload("res://scenes/UI/card/cards/cards.tscn").instantiate() as Card
 	
 	cardToAdd.global_position = appearPos.global_position
 	cardToAdd.z_index = 10

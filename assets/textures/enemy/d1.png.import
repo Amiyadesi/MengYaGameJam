@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwjulb5ybys27"
-path="res://.godot/imported/majiu.png-1f11c891331f16b2cca1755f5bf5f881.ctex"
+uid="uid://cmjtpoe80n2h6"
+path="res://.godot/imported/d1.png-346f43b0bff2c711f7d1edfe4366d07b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/不知道咋分/majiu.png"
-dest_files=["res://.godot/imported/majiu.png-1f11c891331f16b2cca1755f5bf5f881.ctex"]
+source_file="res://assets/textures/enemy/d1.png"
+dest_files=["res://.godot/imported/d1.png-346f43b0bff2c711f7d1edfe4366d07b.ctex"]
 
 [params]
 

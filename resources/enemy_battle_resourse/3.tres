@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dy6k8gih2mokv" path="res://resources/enemy_action/3.gd" id="1_action"]
 [ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/enemy_battle_resourse.gd" id="2_enemy"]
-[ext_resource type="Texture2D" uid="uid://b2nwwt83i6k1r" path="res://assets/textures/不知道咋分/zj.png" id="2_x30f7"]
+[ext_resource type="Texture2D" uid="uid://dwjulb5ybys27" path="res://assets/textures/enemy/majiu.png" id="2_x30f7"]
 
 [resource]
 script = ExtResource("2_enemy")

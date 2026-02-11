@@ -7,7 +7,6 @@ const EnemyResourcePath := "res://resources/enemy_battle_resourse/"
 var card_resources_array:Array[CardResource]
 var buff_resources_array:Array[BuffResource]
 var enemy_resources_array:Array[EnemyBattleResource]
-var card_effect_registry:Dictionary[int, Dictionary] = {}
 var probability_card:Array[int] = [40,30,25,5]
 
 func _ready() -> void:
@@ -40,7 +39,6 @@ func load_resource() -> void:
 		var card_resource = load(CardResourcePath+str(index)+".tres")
 		card_resources_array.append(card_resource)
 		index += 1
-	build_card_effect_registry()
 	index = 1
 	while ResourceLoader.exists(BuffResourcePath+str(index)+".tres"):
 		var buff_resource = load(BuffResourcePath+str(index)+".tres")
@@ -55,16 +53,7 @@ func load_resource() -> void:
 func get_rand_card_resource() -> CardResource:
 	return card_resources_array.pick_random().duplicate_deep()
 
-func build_card_effect_registry() -> void:
-	card_effect_registry.clear()
-	for card_resource in card_resources_array:
-		var script_path := ""
-		if card_resource.effect_script != null:
-			script_path = card_resource.effect_script.resource_path
-		card_effect_registry[card_resource.id] = {
-			"description": card_resource.description,
-			"script_path": script_path
-		}
+
 
 func get_rand_enemy_resource() -> EnemyBattleResource:
 	return enemy_resources_array.pick_random().duplicate_deep()

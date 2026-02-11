@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dku3u4h3alcqi"
-path="res://.godot/imported/slm.png-d24ab77dedb3d7ce8d86d1d2a4d5800b.ctex"
+path="res://.godot/imported/slm.png-c14bc3a5dc8ab2fdb2110a6a5041f8a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/不知道咋分/slm.png"
-dest_files=["res://.godot/imported/slm.png-d24ab77dedb3d7ce8d86d1d2a4d5800b.ctex"]
+source_file="res://assets/textures/enemy/slm.png"
+dest_files=["res://.godot/imported/slm.png-c14bc3a5dc8ab2fdb2110a6a5041f8a3.ctex"]
 
 [params]
 

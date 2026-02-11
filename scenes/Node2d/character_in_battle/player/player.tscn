@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cgnf63ardmmkv"]
 
 [ext_resource type="Script" uid="uid://bbubpjfv2k1bq" path="res://scenes/Node2d/character_in_battle/player/player.gd" id="1_ttpr5"]
-[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="2_38h0v"]
+[ext_resource type="Shader" uid="uid://ceedkt21s5c8s" path="res://scenes/Node2d/character_in_battle/player/black_to_alpha.gdshader" id="2_ghvc8"]
 [ext_resource type="Script" uid="uid://we6tt8ggytti" path="res://scenes/Node2d/character_in_battle/aiming_area.gd" id="2_ttpr5"]
+[ext_resource type="Texture2D" uid="uid://b2nwwt83i6k1r" path="res://assets/textures/enemy/zj.png" id="3_jdj1a"]
 [ext_resource type="Script" uid="uid://csgq5v36adt5i" path="res://scenes/Node2d/character_in_battle/state_container.gd" id="4_7epxn"]
 [ext_resource type="Shader" uid="uid://dk42a1hb0s32j" path="res://resources/shader/ragecolor.gdshader" id="4_tgpi1"]
 [ext_resource type="Texture2D" uid="uid://dkr5yvp1j8sdn" path="res://assets/textures/state_show/defend.png" id="4_tpa06"]
@@ -15,8 +16,12 @@
 [ext_resource type="Texture2D" uid="uid://cb0c7qy3v0ffs" path="res://assets/textures/state_show/target.png" id="13_qdgdu"]
 [ext_resource type="Texture2D" uid="uid://bah3472hatjyb" path="res://assets/textures/state_show/bleeding.png" id="14_dton0"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ecr78"]
+shader = ExtResource("2_ghvc8")
+shader_parameter/alpha_color = Color(0, 0, 0, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gssdi"]
-size = Vector2(65, 145)
+size = Vector2(105, 415)
 
 [sub_resource type="Animation" id="Animation_ttpr5"]
 length = 0.001
@@ -58,7 +63,7 @@ _data = {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xjpox"]
 shader = ExtResource("4_tgpi1")
-shader_parameter/sample_tex = ExtResource("2_38h0v")
+shader_parameter/sample_tex = ExtResource("3_jdj1a")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ghvc8"]
 particle_flag_disable_z = true
@@ -74,9 +79,10 @@ aimingArea = NodePath("AimingArea")
 sprite = NodePath("texture")
 
 [node name="texture" type="Sprite2D" parent="." unique_id=1902729799]
+material = SubResource("ShaderMaterial_ecr78")
 position = Vector2(0, -203)
-scale = Vector2(1, 3.1875)
-texture = ExtResource("2_38h0v")
+scale = Vector2(-0.8, 0.8)
+texture = ExtResource("3_jdj1a")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1173218989]
 
@@ -86,7 +92,7 @@ animate_lable = NodePath("../Label")
 metadata/_custom_type_script = "uid://we6tt8ggytti"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AimingArea" unique_id=1206625210]
-position = Vector2(-0.5, -72.5)
+position = Vector2(-1.5, -207.5)
 shape = SubResource("RectangleShape2D_gssdi")
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=268319919]
@@ -214,9 +220,9 @@ vertical_alignment = 1
 [node name="RageColor" type="ColorRect" parent="." unique_id=1555742546]
 visible = false
 material = SubResource("ShaderMaterial_xjpox")
-offset_left = -62.0
+offset_left = -158.0
 offset_top = -408.0
-offset_right = 63.0
+offset_right = 145.0
 offset_bottom = -1.0
 mouse_filter = 2
 color = Color(1, 0, 0, 0.31764707)

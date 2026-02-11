@@ -18,13 +18,15 @@ func _ready() -> void:
 	preview_button.pressed.connect(func():
 		animation_player.play_backwards("enter_3")
 		await animation_player.animation_finished
-		preview_monster.show()
+		preview_monster.open()
 		)
 	await chose_screen.chosen_event
 	animation_player.play("in_battle")
 	battle.cardgameFinish.connect(on_card_game_finish)
 	
 
+func on_chosen_enemy_resource(resource:EnemyBattleResource) -> void:
+	preview_monster.show_enemy(resource)
 
 func on_card_game_finish() -> void:
 	await get_tree().create_timer(.5).timeout

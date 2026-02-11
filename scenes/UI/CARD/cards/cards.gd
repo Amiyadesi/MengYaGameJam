@@ -47,11 +47,12 @@ var _player:PlayerBattle
 
 
 func _ready() -> void:
+	
 	oppo = get_tree().get_first_node_in_group("opponent")
 	mouse_entered.connect(func(): is_mouse_enter = true)
 	mouse_exited.connect(func(): is_mouse_enter = false)
 	
-	add_to_group("card")
+	
 	_player = get_tree().get_first_node_in_group("PlayerBattle")
 
 
@@ -113,6 +114,8 @@ func state_machine(delta: float):
 			pass
 		
 		cardState.using:
+			if cardResource.is_consume:
+				PlayerData.card_pile.erase(cardResource.id)
 			modulate.a -= 0.04#测试用
 			if modulate.a <= 0:
 				if PlayerData.card_pile.has(cardid):
@@ -168,7 +171,7 @@ func _on_button_button_up() -> void:
 
 @export var cardCost:int:
 	set(v):
-		if v == 0: return
+		if v < 0: return
 		cardCost = v
 		cost.text = str(cardCost)
 

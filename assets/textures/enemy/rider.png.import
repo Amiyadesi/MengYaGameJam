@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://biqg706lfto2n"
-path="res://.godot/imported/rider.png-eadae4764ab718a0cc63755b4582664e.ctex"
+path="res://.godot/imported/rider.png-2f2d6af2d8e03a9ebfb4acfcfa103217.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/不知道咋分/rider.png"
-dest_files=["res://.godot/imported/rider.png-eadae4764ab718a0cc63755b4582664e.ctex"]
+source_file="res://assets/textures/enemy/rider.png"
+dest_files=["res://.godot/imported/rider.png-2f2d6af2d8e03a9ebfb4acfcfa103217.ctex"]
 
 [params]
 

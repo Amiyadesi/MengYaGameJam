@@ -2,17 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bnmien0gag7ms" path="res://resources/enemy_action/2.gd" id="1_action"]
 [ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/enemy_battle_resourse.gd" id="2_enemy"]
-
-[sub_resource type="Gradient" id="Gradient_default"]
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_default"]
-gradient = SubResource("Gradient_default")
+[ext_resource type="Texture2D" uid="uid://cmjtpoe80n2h6" path="res://assets/textures/enemy/d1.png" id="2_nhil3"]
 
 [resource]
 script = ExtResource("2_enemy")
 id = 2
 enemyName = "仙人跳的女友"
-enemyTexture = SubResource("GradientTexture2D_default")
+enemyTexture = ExtResource("2_nhil3")
 defend = 10
 max_health = 40
 health = 40

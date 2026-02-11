@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bkfjrs870l3de"]
 
 [ext_resource type="Script" uid="uid://g6jh463morvs" path="res://scenes/Node2d/character_in_battle/enemy/enemy.gd" id="1_tfp4k"]
-[ext_resource type="Texture2D" uid="uid://dwjulb5ybys27" path="res://assets/textures/不知道咋分/majiu.png" id="2_xkugn"]
+[ext_resource type="Texture2D" uid="uid://c01msrws6olh3" path="res://assets/textures/enemy/girl.png" id="2_xkugn"]
 [ext_resource type="Script" uid="uid://we6tt8ggytti" path="res://scenes/Node2d/character_in_battle/aiming_area.gd" id="3_foidv"]
 [ext_resource type="Shader" uid="uid://dk42a1hb0s32j" path="res://resources/shader/ragecolor.gdshader" id="4_h7xsr"]
 [ext_resource type="Script" uid="uid://csgq5v36adt5i" path="res://scenes/Node2d/character_in_battle/state_container.gd" id="5_0rjsl"]
@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://blldace0gj2oe" path="res://assets/textures/state_show/heal.png" id="15_xkugn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h7xsr"]
-size = Vector2(128, 408)
+size = Vector2(156, 408)
 
 [sub_resource type="Animation" id="Animation_h7xsr"]
 length = 0.001
@@ -59,7 +59,6 @@ _data = {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_218br"]
 shader = ExtResource("4_h7xsr")
-shader_parameter/sample_tex = ExtResource("2_xkugn")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_in4ta"]
 particle_flag_disable_z = true
@@ -89,7 +88,7 @@ script = ExtResource("3_foidv")
 animate_lable = NodePath("../Label")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AimingArea" unique_id=1329101323]
-position = Vector2(0, -204)
+position = Vector2(3, -204)
 shape = SubResource("RectangleShape2D_h7xsr")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1159140010]

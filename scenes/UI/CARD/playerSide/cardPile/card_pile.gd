@@ -17,4 +17,4 @@ func _physics_process(_delta: float) -> void:
 
 func check_pile():
 	if pile.is_empty():
-		card_back.hide()
+		pile.append_array(PlayerData.card_pile.duplicate_deep())

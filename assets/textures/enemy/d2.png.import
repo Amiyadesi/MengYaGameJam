@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2nwwt83i6k1r"
-path="res://.godot/imported/zj.png-8c2aae488860d83ba6b33ea2456ea916.ctex"
+uid="uid://bhxsj6hddttqj"
+path="res://.godot/imported/d2.png-50e782296d7ded416b3ba0d6699da8ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/不知道咋分/zj.png"
-dest_files=["res://.godot/imported/zj.png-8c2aae488860d83ba6b33ea2456ea916.ctex"]
+source_file="res://assets/textures/enemy/d2.png"
+dest_files=["res://.godot/imported/d2.png-50e782296d7ded416b3ba0d6699da8ad.ctex"]
 
 [params]
 

@@ -17,7 +17,7 @@ signal player_dead
 
 
 func _ready() -> void:
-	TurnFinish.connect(on_TurnFinish)
+	super._ready()
 	add_to_group("CharacterBattle")
 
 	

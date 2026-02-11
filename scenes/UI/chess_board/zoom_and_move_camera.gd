@@ -1,7 +1,7 @@
 extends Camera2D
 
 # 相机参数
-var min_zoom: float = 4.0
+var min_zoom: float = 2.0
 var max_zoom: float = 8.0
 var zoom_speed: float = 0.1
 var edge_scroll_speed: float = 100.0  # 边缘滚动的基础速度

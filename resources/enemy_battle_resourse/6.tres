@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyBattleResource" format=3 uid="uid://cwkb4c21htpuo"]
 
 [ext_resource type="Script" uid="uid://b1cejxm438dp2" path="res://resources/enemy_action/6.gd" id="1_action"]
-[ext_resource type="Texture2D" uid="uid://dku3u4h3alcqi" path="res://assets/textures/不知道咋分/slm.png" id="2_2yjbd"]
+[ext_resource type="Texture2D" uid="uid://biqg706lfto2n" path="res://assets/textures/enemy/rider.png" id="2_2yjbd"]
 [ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/enemy_battle_resourse.gd" id="2_enemy"]
 
 [resource]

@@ -36,8 +36,8 @@ grow_vertical = 2
 texture = ExtResource("2_8c187")
 
 [node name="LineManager" type="Node2D" parent="." unique_id=1855599565]
-position = Vector2(861, 40)
 script = ExtResource("3_wgxbk")
+line_num = 25
 
 [node name="AnimatedLine" type="Line2D" parent="LineManager" unique_id=145483459]
 texture_repeat = 2

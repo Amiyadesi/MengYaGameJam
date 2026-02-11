@@ -52,7 +52,7 @@ func refresh_intent(...keys:Array) -> void:
 				intent_tex.show()
 
 func _ready() -> void:
-	TurnFinish.connect(on_TurnFinish)
+	super._ready()
 	add_to_group("CharacterBattle")
 	intent_tex_temple.hide()
 

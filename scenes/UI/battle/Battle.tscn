@@ -15,7 +15,20 @@
 [ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/card/cardDesk/card_desk.tscn" id="12_2t1a0"]
 [ext_resource type="PackedScene" uid="uid://de1crv03hjw6m" path="res://scenes/UI/card/cards/display_card.tscn" id="13_2t1a0"]
 [ext_resource type="Script" uid="uid://c5e83vvcyvcfh" path="res://scenes/UI/battle/chose_screen.gd" id="13_p2lit"]
+[ext_resource type="Texture2D" uid="uid://d3f6uo5g2rhxk" path="res://assets/textures/enemy/eyes_show_enemy.png" id="16_1sqo7"]
 [ext_resource type="PackedScene" uid="uid://opcjr0m30bkl" path="res://scenes/UI/shop/shop.tscn" id="16_cwoni"]
+[ext_resource type="Script" uid="uid://bjlc7ha4wkgws" path="res://scenes/UI/battle/preview_monster.gd" id="18_ukaig"]
+[ext_resource type="Texture2D" uid="uid://c01msrws6olh3" path="res://assets/textures/enemy/girl.png" id="19_71b01"]
+
+[sub_resource type="Gradient" id="Gradient_r8l2q"]
+interpolation_color_space = 1
+colors = PackedColorArray(0.65840244, 0.6249133, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ofcv2"]
+gradient = SubResource("Gradient_r8l2q")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j1unr"]
+bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_smeqk"]
 shader = ExtResource("1_0xyfg")
@@ -269,7 +282,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(-2, -2),
 "update": 0,
-"values": [Vector2(746, -86), Vector2(746, 2)]
+"values": [Vector2(746, -158), Vector2(746, 2)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -370,7 +383,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.3),
 "transitions": PackedFloat32Array(-2, -2),
 "update": 0,
-"values": [Vector2(746, -77), Vector2(746, 2)]
+"values": [Vector2(746, -136), Vector2(746, 2)]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
@@ -466,6 +479,120 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_hs3jp")
+
+[node name="PreviewMonster" type="CanvasLayer" parent="." unique_id=634228937 node_paths=PackedStringArray("battle")]
+visible = false
+script = ExtResource("18_ukaig")
+battle = NodePath("../Battle")
+
+[node name="ColorRect" type="TextureRect" parent="PreviewMonster" unique_id=636809451]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ofcv2")
+
+[node name="PanelContainer" type="PanelContainer" parent="PreviewMonster" unique_id=1799541004]
+offset_left = 174.0
+offset_top = 73.0
+offset_right = 494.0
+offset_bottom = 473.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j1unr")
+
+[node name="MonsterTexture" type="TextureRect" parent="PreviewMonster/PanelContainer" unique_id=2094930248]
+unique_name_in_owner = true
+layout_mode = 2
+texture = ExtResource("19_71b01")
+expand_mode = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="PreviewMonster" unique_id=1014539487]
+offset_left = 170.0
+offset_top = 516.0
+offset_right = 885.0
+offset_bottom = 916.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j1unr")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PreviewMonster/PanelContainer2" unique_id=1483130249]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PreviewMonster/PanelContainer2/ScrollContainer" unique_id=760446932]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="NameLabel" type="RichTextLabel" parent="PreviewMonster/PanelContainer2/ScrollContainer/VBoxContainer" unique_id=1286282379]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Name:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="HealthLabel" type="RichTextLabel" parent="PreviewMonster/PanelContainer2/ScrollContainer/VBoxContainer" unique_id=477716498]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Health:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="AtkLabel" type="RichTextLabel" parent="PreviewMonster/PanelContainer2/ScrollContainer/VBoxContainer" unique_id=1277159535]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Attack:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="DefendLabel" type="RichTextLabel" parent="PreviewMonster/PanelContainer2/ScrollContainer/VBoxContainer" unique_id=1400206760]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Defend:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="SkillLabel" type="RichTextLabel" parent="PreviewMonster/PanelContainer2/ScrollContainer/VBoxContainer" unique_id=534689202]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Skill:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="ReturnButton" parent="PreviewMonster" unique_id=1291083797 instance=ExtResource("4_6c35x")]
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -69.0
+offset_top = -125.0
+offset_right = 69.0
+offset_bottom = -27.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 65
+text = "返回"
 
 [node name="BG" type="Control" parent="." unique_id=2113820903]
 layout_mode = 1
@@ -924,7 +1051,6 @@ h_expend = 0.0
 v_expend = 0.0
 
 [node name="ChoseScreen" type="CanvasLayer" parent="." unique_id=1823495299]
-visible = false
 script = ExtResource("13_p2lit")
 
 [node name="Control" type="Control" parent="ChoseScreen" unique_id=538197836]
@@ -947,6 +1073,7 @@ offset_left = 96.0
 offset_top = 162.0
 offset_right = 612.353
 offset_bottom = 918.0
+scale = Vector2(0.9, 0.9)
 size_flags_horizontal = 3
 
 [node name="DisplayCard2" parent="ChoseScreen/Control" unique_id=1428532143 instance=ExtResource("13_2t1a0")]
@@ -959,10 +1086,12 @@ offset_left = 710.0
 offset_top = 162.0
 offset_right = 1226.353
 offset_bottom = 918.0
+scale = Vector2(0.9, 0.9)
 size_flags_horizontal = 3
 
 [node name="DisplayCard3" parent="ChoseScreen/Control" unique_id=1569667224 instance=ExtResource("13_2t1a0")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 anchors_preset = 0
 anchor_right = 0.0
@@ -971,23 +1100,28 @@ offset_left = 1324.0
 offset_top = 162.0
 offset_right = 1840.3531
 offset_bottom = 918.0
+scale = Vector2(0.9, 0.9)
 size_flags_horizontal = 3
 
-[node name="Polygon2D" type="Polygon2D" parent="ChoseScreen" unique_id=653602259]
+[node name="Polygon2D" type="TextureRect" parent="ChoseScreen" unique_id=1229199779]
 clip_children = 2
-position = Vector2(746, -77)
-color = Color(0.22352941, 1, 1, 1)
-polygon = PackedVector2Array(-2, -3, 437, -3, 218, 74)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -214.0
+offset_top = -77.0
+offset_right = 138.5
+offset_bottom = 73.0
+grow_horizontal = 2
+texture = ExtResource("16_1sqo7")
+expand_mode = 1
 
 [node name="PreviewButton" type="Button" parent="ChoseScreen/Polygon2D" unique_id=139491535]
 unique_name_in_owner = true
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 437.0
-offset_bottom = 74.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -1017,6 +1151,3 @@ visible = false
 libraries/ = SubResource("AnimationLibrary_1sqo7")
 
 [node name="BgmStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=386124624]
-
-[node name="PreviewMonster" type="CanvasLayer" parent="." unique_id=634228937]
-visible = false

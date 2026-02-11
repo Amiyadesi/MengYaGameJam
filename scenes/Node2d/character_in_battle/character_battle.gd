@@ -46,7 +46,7 @@ var shield: int = 0:
 
 func _ready() -> void:
 	TurnFinish.connect(on_TurnFinish)
-	
+	(rage_color.material as ShaderMaterial).set_shader_parameter("sample_tex",sprite.texture)
 
 
 var Strength:int = 0:
