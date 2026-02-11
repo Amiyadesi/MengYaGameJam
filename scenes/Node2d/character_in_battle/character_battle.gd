@@ -311,15 +311,17 @@ func settlement_dot_quadrilateral():
 		percentage += 0.1
 
 
-	var base_damage = health * percentage
+	var base_damage = max_health * percentage
 
 	var frequency = dot_quadrilateral
 	var non_lethal = dot_quadrilateral_non_lethal
 
 	for i in range(frequency):
 		var damage = base_damage
+
 		if non_lethal and damage >= health:
 			damage = max(health - 1, 0)
+
 		if damage <= 0:
 			break
 		under_attack(damage)
