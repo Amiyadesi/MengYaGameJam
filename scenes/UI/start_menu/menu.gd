@@ -9,6 +9,8 @@ const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.ts
 @onready var thanks: Button = %Thanks
 @onready var audio_stream_player: AudioStreamPlayer = $"../AudioStreamPlayer"
 
+var setting_screen:CanvasLayer
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	start.pressed.connect(func():
@@ -20,13 +22,21 @@ func _ready() -> void:
 		tween.tween_property(audio_stream_player,"volume_linear",0,.5)
 		)
 	setting.pressed.connect(func():
-		var setting_screen = SettingScreen.instantiate()
+		setting_screen = SettingScreen.instantiate()
 		setting_screen.get_child(-1).is_in_menu = true
 		add_child(setting_screen)
 		)
 	quit.pressed.connect(get_tree().quit)
 	thanks.pressed.connect(GuiTransitions.go_to.bind("Thanks"))
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("esc"):
+		if setting_screen == null:
+			setting_screen = SettingScreen.instantiate()
+			setting_screen.get_child(-1).is_in_menu = true
+			add_child(setting_screen)
+		else:
+			setting_screen.get_child(-1).exit()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

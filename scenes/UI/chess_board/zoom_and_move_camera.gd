@@ -3,10 +3,11 @@ extends Camera2D
 # 相机参数
 var min_zoom: float = 2.0
 var max_zoom: float = 8.0
-var zoom_speed: float = 0.1     * 5
-var edge_scroll_speed: float = 100.0           *5  # 边缘滚动的基础速度
+var zoom_speed: float = 0.1
+var edge_scroll_speed: float = 100.0  # 边缘滚动的基础速度
 var edge_distance: float = 50.0  # 触发边缘滚动的距离（像素）
 
+var scroll_multiplier: float = 1.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	# 获取屏幕大小并设置相机到中心
@@ -26,6 +27,10 @@ func _process(delta: float) -> void:
 		zoom_camera(-zoom_speed)
 	
 	# 处理边缘自动滚动
+	if Input.is_action_pressed("right_click"):
+		scroll_multiplier = 2
+	else:
+		scroll_multiplier = 1
 	handle_edge_scrolling(delta)
 
 
@@ -72,7 +77,7 @@ func handle_edge_scrolling(delta: float) -> void:
 		move_direction = move_direction.normalized()
 		
 		# 计算新位置
-		var movement = move_direction * edge_scroll_speed * delta
+		var movement = move_direction * edge_scroll_speed * delta * scroll_multiplier
 		var new_pos = global_position + movement
 		
 		# 限制相机移动范围

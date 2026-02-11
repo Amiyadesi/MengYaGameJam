@@ -1,9 +1,15 @@
 extends Control
 
+const TransitionScene := preload("res://scenes/UI/organ/Transition/TransitionScene.tscn")
+const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.tscn")
+
 
 
 @onready var line_manager: LineManager = $LineManager
 @onready var chosen_texture: TextureRect = $ChosenTexture
+@onready var card_button: Button = $CanvasLayer/CardButton
+@onready var player_polygon: Polygon2D = $PlayerPolygon
+@onready var enemy_polygon: Polygon2D = $EnemyPolygon
 
 
 const could_place_range:int = 2
@@ -19,6 +25,7 @@ const difficult_size:= 50
 var use_size:int
 
 var chess_board: Array[Array] = []
+var setting_screen:CanvasLayer
 
 # 放置信号
 signal placement_confirmed(grid_pos: Vector2i)#返回x为列数，y为行数
@@ -28,21 +35,29 @@ const difficult_count:int= 10
 var use_step_count:int
 
 
-signal enemyAction#连接用于控制enemy下棋行动#################################
+signal enemyAction(count:int)#连接用于控制enemy下棋行动#################################
 signal win
 signal lose 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	card_button.pressed.connect(start_card_game)
 	enemyAction.connect(enemy_action)
 	init_broad()
 	init_chess()
 	placement_confirmed.connect(handle_play_pieces)
+	SaveManager.load_game()
 
+func start_card_game() -> void:
+	SaveManager.save_game()
+	GuiTransitions.go_to("Empty")
+	var transition: Transition = TransitionScene.instantiate()
+	transition.next_scene_path = "res://scenes/UI/battle/Battle.tscn"
+	add_child(transition)
 
 func init_broad():
 	chess_board.clear()
-
+	is_difficult = SaveManager.current_setting.get("IsDifficult",false)
 	if is_difficult:
 		use_size = difficult_size
 		use_step_count = difficult_count
@@ -67,6 +82,7 @@ func init_chess():
 	block_size = line_manager.block_size
 	chosen_texture.size = Vector2(block_size,block_size)
 	chosen_texture.visible = false
+	update_area_polygons()
 	var tween = create_tween()
 	tween.set_loops()
 	tween.tween_property(chosen_texture,"modulate:a",.3,.3)
@@ -94,6 +110,7 @@ func handle_play_pieces(grid_pos: Vector2i):
 					PlayerData.point -= 1
 					chess_board[row][column] = 1
 					print("完成下子")
+					update_area_polygons()
 
 			else:
 				print("点不足")
@@ -105,6 +122,7 @@ func handle_play_pieces(grid_pos: Vector2i):
 					PlayerData.point -= 2
 					chess_board[row][column] = 1
 					print("完成下子")
+					update_area_polygons()
 
 			else:
 				print("点不足")
@@ -113,12 +131,9 @@ func handle_play_pieces(grid_pos: Vector2i):
 func show_making_a_move():
 	if not placement_mode:
 		return
-<<<<<<< HEAD
 	
-=======
 
 	# 获取鼠标在 line_manager 局部坐标系中的位置
->>>>>>> 78262dee9710933f18546c13143d51a218176076
 	var mouse_pos = line_manager.get_local_mouse_position() - - Vector2(block_size,block_size)/2
 	
 	if mouse_pos.x < 0 or mouse_pos.y < 0 or mouse_pos.x > board_lone or mouse_pos.y > board_lone:
@@ -139,19 +154,15 @@ func show_making_a_move():
 		grid_x * block_size,
 		grid_y * block_size,
 	)
-<<<<<<< HEAD
 	
 	chosen_texture.global_position = line_manager.global_position + grid_world_pos - Vector2(block_size,block_size)/2  
 	
-	if Input.is_action_just_pressed("ui_accept"):
-=======
 
 	# 更新 chosen_texture 的位置
 	chosen_texture.global_position = line_manager.global_position + grid_world_pos - Vector2(block_size,block_size)/2  
 	
 	# 检测点击进行放置
 	if Input.is_action_just_released("ui_accept") or Input.is_action_just_released("left_click"):
->>>>>>> 78262dee9710933f18546c13143d51a218176076
 		placement_confirmed.emit(Vector2i(grid_x, grid_y))
 		print(Vector2i(grid_x, grid_y))
 		print(grid_world_pos)
@@ -198,12 +209,18 @@ func _input(event: InputEvent) -> void:
 		print("敌人面积：",handle_area(false))
 	
 	if event.is_action_released("2"):
-		enemyAction.emit()
+		enemyAction.emit(use_step_count)
 	
 	if event.is_action_released("3"):
 		print(chess_board)
 
-
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("esc"):
+		if setting_screen == null:
+			setting_screen = SettingScreen.instantiate()
+			add_child(setting_screen)
+		else:
+			setting_screen.get_child(-1).exit()
 #region 算棋子占有面积
 func handle_area(is_player:bool):
 	var pos_array
@@ -299,24 +316,26 @@ func polygon_area(poly: Array[Vector2]) -> float:
 #endregion
 
 
-func enemy_action():
-	var count = use_step_count
-	while count > 0:
-		var places:Array[Vector2] = []
-		if count >= 2:
-			places = get_places_enemy_could_use(true)
-		else:
-			places = get_places_enemy_could_use(false)
-		
-		var place = places.pick_random()
-		
-		if chess_board[place.x][place.y] == 0:
-			count -= 1
-		elif chess_board[place.x][place.y] == 1:
-			count -= 2
-		chess_board[place.x][place.y] = -1
 
-		check_win_or_lose()
+func enemy_action(count: int):
+	if count <= 0: return
+	var places:Array[Vector2] = []
+	if count >= 2:
+		places = get_places_enemy_could_use(true)
+	else:
+		places = get_places_enemy_could_use(false)
+	
+	var place = places.pick_random()
+	
+	if chess_board[place.x][place.y] == 0:
+		count -= 1
+	elif chess_board[place.x][place.y] == 1:
+		count -= 2
+	chess_board[place.x][place.y] = -1
+	update_area_polygons()
+	check_win_or_lose()
+	await get_tree().create_timer(.5).timeout
+	enemy_action(count)
 
 
 func get_places_enemy_could_use(could_coverage:bool) -> Array[Vector2]:
@@ -382,4 +401,70 @@ func check_win_or_lose():
 	if area_enemy > max_area/2:
 		print("enemy_win")
 		lose.emit()
+
+
+func update_area_polygons() -> void:
+	var player_points = get_player_pieces_pos_array()
+	var enemy_points = get_enemy_pieces_pos_array()
+	var player_hull = convex_hull(player_points)
+	var enemy_hull = convex_hull(enemy_points)
+
+	player_polygon.color = SaveManager.current_setting.get("PlayerColor", Color.YELLOW)
+	enemy_polygon.color = SaveManager.current_setting.get("EnemyColor", Color.BLACK)
+
+	apply_polygon_from_hull(player_polygon, player_hull)
+	apply_polygon_from_hull(enemy_polygon, enemy_hull)
+
+
+func get_save_payload() -> Dictionary:
+	var board_copy: Array = []
+	for row in chess_board:
+		board_copy.append(row.duplicate())
+	return {
+		"is_difficult": is_difficult,
+		"use_size": use_size,
+		"use_step_count": use_step_count,
+		"chess_board": board_copy
+	}
+
+
+func apply_save_payload(data: Dictionary) -> void:
+	if data.is_empty():
+		return
+	if not data.has("chess_board"):
+		return
+
+	is_difficult = data.get("is_difficult", is_difficult)
+	use_size = data.get("use_size", use_size)
+	use_step_count = data.get("use_step_count", use_step_count)
+
+	chess_board.clear()
+	for row in data.get("chess_board", []):
+		chess_board.append(row.duplicate())
+
+	line_manager.line_num = use_size
+	line_manager.init_draw_board()
+	init_chess()
+	update_area_polygons()
+
+
+func apply_polygon_from_hull(polygon: Polygon2D, hull: Array[Vector2]) -> void:
+	if hull.size() < 3:
+		polygon.polygon = PackedVector2Array()
+		polygon.visible = false
+		return
+
+	var points: PackedVector2Array = []
+	for grid_pos in hull:
+		points.append(grid_to_local_point(grid_pos))
+
+	polygon.polygon = points
+	polygon.visible = true
+
+
+func grid_to_local_point(grid_pos: Vector2) -> Vector2:
+	return line_manager.position + Vector2(
+		grid_pos.y * block_size,
+		grid_pos.x * block_size
+	)
 	

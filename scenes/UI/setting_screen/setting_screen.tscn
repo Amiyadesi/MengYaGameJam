@@ -340,7 +340,7 @@ material = SubResource("ShaderMaterial_xxjb6")
 layout_mode = 0
 offset_left = 450.0
 offset_top = 177.0
-offset_right = 700.0001
+offset_right = 700.00037
 offset_bottom = 421.00024
 texture = ExtResource("5_oiv86")
 
@@ -350,9 +350,8 @@ material = SubResource("ShaderMaterial_e4fl2")
 layout_mode = 0
 offset_left = 519.0
 offset_top = 431.0
-offset_right = 711.0
+offset_right = 711.0001
 offset_bottom = 623.00073
-scale = Vector2(0.1, 0.1)
 texture = ExtResource("6_v0f0o")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Setting" unique_id=1082381509]
@@ -363,9 +362,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -28.0
-offset_top = 179.0
+offset_top = -24.0
 offset_right = -28.0
-offset_bottom = 179.0
+offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -477,13 +476,28 @@ text = "AmiyadesiAmiyadesiAmiyadesi"
 edit_alpha = false
 edit_intensity = false
 
+[node name="HBoxContainer7" type="HBoxContainer" parent="Setting/VBoxContainer" unique_id=920391024]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_constants/separation = 119
+alignment = 1
+
+[node name="DifficultButton" parent="Setting/VBoxContainer/HBoxContainer7" unique_id=1318297190 instance=ExtResource("5_6vt30")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(208, 77)
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "简单模式"
+h_expend = 4.0
+
 [node name="HBoxContainer6" type="HBoxContainer" parent="Setting/VBoxContainer" unique_id=377778526]
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_constants/separation = 119
 alignment = 1
 
-[node name="ReturnButton" parent="Setting/VBoxContainer/HBoxContainer6" unique_id=1318297190 instance=ExtResource("5_6vt30")]
+[node name="ReturnButton" parent="Setting/VBoxContainer/HBoxContainer6" unique_id=2011394598 instance=ExtResource("5_6vt30")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(208, 77)
 layout_mode = 2

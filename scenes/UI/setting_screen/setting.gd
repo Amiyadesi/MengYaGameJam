@@ -11,6 +11,8 @@ const TransitionScene := preload("res://scenes/UI/organ/Transition/TransitionSce
 @onready var center_point: Control = $CenterPoint
 @onready var back_menu: Button = %BackMenu
 @onready var return_button: Button = %ReturnButton
+@onready var difficult_button: Button = %DifficultButton
+
 
 var is_in_menu:bool
 
@@ -47,6 +49,16 @@ func _ready() -> void:
 		var transition :Transition= TransitionScene.instantiate()
 		transition.next_scene_path = "res://scenes/UI/start_menu/Menu.tscn"
 		add_child(transition)
+		)
+	difficult_button.pressed.connect(func():
+		if SaveManager.current_setting.get("IsDifficult",false):
+			difficult_button.text = "困难模式"
+			SaveManager.current_setting.set("IsDifficult",true)
+			SaveManager.save_settings()
+		else:
+			difficult_button.text = "简单模式"
+			SaveManager.current_setting.set("IsDifficult",false)
+			SaveManager.save_settings()
 		)
 
 

@@ -1,6 +1,7 @@
 extends Control
 
 const BGM_SHOP := preload("res://assets/music/shop.wav")
+const TransitionScene := preload("res://scenes/UI/organ/Transition/TransitionScene.tscn")
 const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.tscn")
 
 @export_range(0,1,0.01) var shop_appear_posibility:float = .2
@@ -47,8 +48,11 @@ func on_card_game_finish() -> void:
 		shop.enter()
 		bgm_stream_player.play()
 		shop.visibility_changed.connect(get_tree().reload_current_scene)
-	else:
-		get_tree().reload_current_scene()
+		await shop.tree_exited
+	
+	var transition: Transition = TransitionScene.instantiate()
+	transition.next_scene_path = "res://scenes/UI/chess_board/chess_board.tscn"
+	add_child(transition)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("esc"):

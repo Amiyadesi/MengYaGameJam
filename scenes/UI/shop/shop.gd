@@ -95,6 +95,6 @@ func exit() -> void:
 	tween.tween_property(buff_parent,"modulate:a",0,.5)
 	tween.tween_property(coin_label,"modulate:a",0,.5)
 	tween.tween_property(return_button,"modulate:a",0,.5)
-	tween.chain().tween_callback(hide)
+	tween.chain().tween_callback(queue_free)
 	
 	

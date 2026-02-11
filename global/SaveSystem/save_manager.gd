@@ -12,6 +12,7 @@ var current_setting: Dictionary = {
 	"Music": 0.5,
 	"SFX": 0.5,
 	"ShakeStrength": 0.5,
+	"IsDifficult": false,
 	"PlayerColor": Color.YELLOW,
 	"EnemyColor": Color.BLACK,
 }

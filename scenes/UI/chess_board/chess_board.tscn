@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://43ikw4p3lvla" path="res://scenes/UI/chess_board/chess_board.gd" id="1_avybe"]
 [ext_resource type="Shader" uid="uid://0540pddotvwe" path="res://resources/shader/gradient.gdshader" id="1_dcu48"]
 [ext_resource type="Texture2D" uid="uid://cix4cso6xpmm4" path="res://assets/textures/chessboard/chessboard.png" id="2_8c187"]
+[ext_resource type="Script" uid="uid://hf6ni6cdkxr7" path="res://scenes/UI/chess_board/chess_board_saveable.gd" id="2_zz2sp"]
 [ext_resource type="Script" uid="uid://8jh414no580d" path="res://scenes/UI/chess_board/line_manager.gd" id="3_wgxbk"]
 [ext_resource type="Texture2D" uid="uid://bigmnyk8cltpt" path="res://assets/textures/chessboard/line2.png" id="5_avybe"]
 [ext_resource type="Script" uid="uid://bsf08opvep7l6" path="res://scenes/UI/chess_board/animate_line.gd" id="5_gn4i5"]
 [ext_resource type="Script" uid="uid://cmiy5jcmwp1r4" path="res://scenes/UI/chess_board/zoom_and_move_camera.gd" id="6_176vq"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="8_gn4i5"]
+[ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="9_176vq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hh3ov"]
 shader = ExtResource("1_dcu48")
@@ -24,6 +26,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_avybe")
+
+[node name="ChessBoardSaveable" type="Node" parent="." unique_id=1646264761]
+script = ExtResource("2_zz2sp")
+node_uuid = "chessboard"
+is_static = true
+auto_load = true
+apply_delay_frames = 1
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2095177491]
 material = SubResource("ShaderMaterial_hh3ov")
@@ -49,11 +58,36 @@ texture_mode = 1
 script = ExtResource("5_gn4i5")
 
 [node name="ZoomAndMoveCamera" type="Camera2D" parent="." unique_id=1250979500]
+limit_right = 1000
+limit_bottom = 1000
 script = ExtResource("6_176vq")
 
 [node name="ChosenTexture" type="TextureRect" parent="." unique_id=967585427]
+z_index = 100
 layout_mode = 0
 offset_right = 20.0
 offset_bottom = 20.0
 texture = ExtResource("8_gn4i5")
 expand_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=805748727]
+
+[node name="CardButton" parent="CanvasLayer" unique_id=1318297190 instance=ExtResource("9_176vq")]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -215.0
+offset_top = -84.0
+offset_right = -3.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 51
+text = "开始牌局"
+
+[node name="PlayerPolygon" type="Polygon2D" parent="." unique_id=1017305687]
+z_index = 1
+
+[node name="EnemyPolygon" type="Polygon2D" parent="." unique_id=520899781]
