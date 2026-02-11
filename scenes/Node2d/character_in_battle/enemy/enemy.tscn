@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bkfjrs870l3de"]
 
 [ext_resource type="Script" uid="uid://g6jh463morvs" path="res://scenes/Node2d/character_in_battle/enemy/enemy.gd" id="1_tfp4k"]
-[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_tjqce"]
+[ext_resource type="Texture2D" uid="uid://dwjulb5ybys27" path="res://assets/textures/不知道咋分/majiu.png" id="2_xkugn"]
 [ext_resource type="Script" uid="uid://we6tt8ggytti" path="res://scenes/Node2d/character_in_battle/aiming_area.gd" id="3_foidv"]
 [ext_resource type="Shader" uid="uid://dk42a1hb0s32j" path="res://resources/shader/ragecolor.gdshader" id="4_h7xsr"]
 [ext_resource type="Script" uid="uid://csgq5v36adt5i" path="res://scenes/Node2d/character_in_battle/state_container.gd" id="5_0rjsl"]
@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://wx2j87r3gb0i" path="res://assets/textures/state_show/weak.png" id="12_3fj46"]
 [ext_resource type="Texture2D" uid="uid://cb0c7qy3v0ffs" path="res://assets/textures/state_show/target.png" id="13_0rjsl"]
 [ext_resource type="Texture2D" uid="uid://bah3472hatjyb" path="res://assets/textures/state_show/bleeding.png" id="14_i12if"]
+[ext_resource type="Texture2D" uid="uid://blldace0gj2oe" path="res://assets/textures/state_show/heal.png" id="15_xkugn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h7xsr"]
 size = Vector2(128, 408)
@@ -58,15 +59,19 @@ _data = {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_218br"]
 shader = ExtResource("4_h7xsr")
-shader_parameter/sample_tex = ExtResource("1_tjqce")
+shader_parameter/sample_tex = ExtResource("2_xkugn")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_in4ta"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 98, 0)
+scale_min = 2.0
+scale_max = 2.0
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8qbsq"]
 particle_flag_disable_z = true
 gravity = Vector3(0, 98, 0)
+scale_min = 2.0
+scale_max = 2.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=486208590 node_paths=PackedStringArray("aimingArea", "sprite") groups=["CharacterBattle"]]
 script = ExtResource("1_tfp4k")
@@ -75,8 +80,8 @@ sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1425210778]
 position = Vector2(0, -204)
-scale = Vector2(1, 3.1875)
-texture = ExtResource("1_tjqce")
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_xkugn")
 
 [node name="AimingArea" type="Area2D" parent="." unique_id=880441486 node_paths=PackedStringArray("animate_lable")]
 collision_mask = 0
@@ -212,23 +217,27 @@ vertical_alignment = 1
 [node name="RageColor" type="ColorRect" parent="." unique_id=381856575]
 visible = false
 material = SubResource("ShaderMaterial_218br")
-offset_left = -62.0
-offset_top = -408.0
-offset_right = 63.0
-offset_bottom = -1.0
+offset_left = -160.0
+offset_top = -404.0
+offset_right = 160.0
+offset_bottom = -4.0
 mouse_filter = 2
 color = Color(1, 0, 0, 0.31764707)
 
 [node name="PoisionParticles2D" type="GPUParticles2D" parent="." unique_id=937501592]
-position = Vector2(-1, -127)
+position = Vector2(-36, -127)
 emitting = false
+amount = 3
 texture = ExtResource("5_i2imy")
+explosiveness = 0.8
 process_material = SubResource("ParticleProcessMaterial_in4ta")
 
 [node name="VulnerableParticles2D" type="GPUParticles2D" parent="." unique_id=1892115156]
-position = Vector2(-1, -127)
+position = Vector2(39, -127)
 emitting = false
+amount = 3
 texture = ExtResource("6_34vqe")
+explosiveness = 0.8
 process_material = SubResource("ParticleProcessMaterial_8qbsq")
 
 [node name="WeakTex" type="Sprite2D" parent="." unique_id=1647625287]
@@ -248,3 +257,18 @@ visible = false
 position = Vector2(0, -413)
 scale = Vector2(0.21, 0.21)
 texture = ExtResource("14_i12if")
+
+[node name="IntentTexContainer" type="HBoxContainer" parent="." unique_id=120463526]
+offset_left = -307.0
+offset_top = -543.0
+offset_right = 317.0
+offset_bottom = -443.0
+alignment = 1
+
+[node name="IntentTexTemple" type="TextureRect" parent="IntentTexContainer" unique_id=391244945]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+texture = ExtResource("15_xkugn")
+expand_mode = 1
+stretch_mode = 6

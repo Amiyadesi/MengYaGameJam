@@ -9,6 +9,3 @@ class_name BuffResource
 @export_multiline("描述") var description:String
 
 @export var buff_icon:Texture2D
-
-
-@export var effect:=0############################################

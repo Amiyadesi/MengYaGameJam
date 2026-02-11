@@ -30,7 +30,7 @@ shader_parameter/mask_tex = SubResource("GradientTexture2D_dgddq")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4ri07"]
 
-[node name="cards3" type="Control" unique_id=671108989]
+[node name="cards" type="Control" unique_id=671108989]
 custom_minimum_size = Vector2(160, 240)
 layout_mode = 3
 anchors_preset = 0
@@ -156,7 +156,9 @@ offset_right = 69.33334
 offset_bottom = -16.666656
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 18
 text = "炒鸡强力的牌"
 horizontal_alignment = 1
 

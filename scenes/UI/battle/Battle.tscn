@@ -26,7 +26,7 @@ shader_parameter/direction = Vector2(1, -1)
 
 [sub_resource type="Gradient" id="Gradient_0xyfg"]
 offsets = PackedFloat32Array(0, 0.2628205)
-colors = PackedColorArray(3.9671066, 3.9671066, 3.9671066, 1, 0, 0, 0, 0)
+colors = PackedColorArray(3.967455, 0, 3.967455, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_myoqd"]
 gradient = SubResource("Gradient_0xyfg")
@@ -500,7 +500,7 @@ texture = ExtResource("2_myoqd")
 expand_mode = 1
 script = ExtResource("4_smeqk")
 
-[node name="Battle" type="Control" parent="." unique_id=558270698 node_paths=PackedStringArray("player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
+[node name="Battle" type="Control" parent="." unique_id=558270698 node_paths=PackedStringArray("bgm_stream_player", "chosen_screen", "player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -510,6 +510,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_i5p17")
+bgm_stream_player = NodePath("../BgmStreamPlayer")
+chosen_screen = NodePath("../ChoseScreen")
 player_spawn_point = NodePath("PlayerPoint")
 enemy_spawn_line = NodePath("Line2D")
 draw_pile = NodePath("MarginContainer/cardPile")
@@ -581,13 +583,17 @@ custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="GlobalPoint" type="Label" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer" unique_id=2047766158]
+[node name="GlobalPointLable" type="Label" parent="Battle/VBoxContainer/PanelContainer/HBoxContainer" unique_id=2047766158]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 50
 text = "全局点数:"
 vertical_alignment = 1
+script = ExtResource("4_24eft")
+default_color = Color(1, 1, 1, 1)
+decreasing_color = Color(1, 0, 0, 1)
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Battle/VBoxContainer/PanelContainer" unique_id=12418794]
 layout_mode = 2
@@ -616,11 +622,17 @@ size_flags_vertical = 4
 mouse_filter = 2
 
 [node name="RoundLabel" type="Label" parent="Battle/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1505401681]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 50
 text = "当前回合:"
+script = ExtResource("4_24eft")
+duration = 0.1
+default_color = Color(1, 1, 1, 1)
+increasing_color = Color(0.6784314, 0, 0.18431373, 1)
 
 [node name="ScoreLabel" type="Label" parent="Battle/VBoxContainer/PanelContainer/VBoxContainer" unique_id=741084829]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "当前分数:"
@@ -840,17 +852,35 @@ offset_right = 326.0
 offset_bottom = 595.0
 
 [node name="Line2D" type="Line2D" parent="Battle" unique_id=551411097]
-position = Vector2(1286, 597)
-points = PackedVector2Array(-17, -4, 549, -8)
+position = Vector2(1286, 613)
+points = PackedVector2Array(-277, -16, 549, -8)
+default_color = Color(1, 1, 1, 0)
+
+[node name="ExpensesLabel" type="Label" parent="Battle" unique_id=1230432746]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -2.0
+offset_top = 122.0
+offset_right = 124.0
+offset_bottom = 209.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 63
+text = "剩余费用:"
+script = ExtResource("4_24eft")
+duration = 0.1
+default_color = Color(0, 0, 0, 1)
+increasing_color = Color(0.6784314, 1, 1, 1)
+decreasing_color = Color(1, 0, 0, 1)
 
 [node name="BuffLayer" type="CanvasLayer" parent="." unique_id=1186045232]
 visible = false
 
-[node name="BuffPanel" type="PanelContainer" parent="BuffLayer" unique_id=1095517258]
+[node name="BuffPanel" type="PanelContainer" parent="BuffLayer" unique_id=1095517258 node_paths=PackedStringArray("chose_screen")]
 offset_top = -180.0
 offset_right = 1920.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_qhfc1")
 script = ExtResource("7_qhfc1")
+chose_screen = NodePath("../../ChoseScreen")
 
 [node name="MarginContainer" type="MarginContainer" parent="BuffLayer/BuffPanel" unique_id=1667796386]
 layout_mode = 2
@@ -876,7 +906,7 @@ theme_override_font_sizes/bold_font_size = 30
 theme_override_font_sizes/bold_italics_font_size = 30
 theme_override_font_sizes/italics_font_size = 30
 theme_override_font_sizes/mono_font_size = 30
-text = "99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999"
+bbcode_enabled = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="BuffLayer/BuffPanel/MarginContainer/HBoxContainer" unique_id=1146705855]
 layout_mode = 2
@@ -894,6 +924,7 @@ h_expend = 0.0
 v_expend = 0.0
 
 [node name="ChoseScreen" type="CanvasLayer" parent="." unique_id=1823495299]
+visible = false
 script = ExtResource("13_p2lit")
 
 [node name="Control" type="Control" parent="ChoseScreen" unique_id=538197836]
@@ -938,7 +969,7 @@ anchor_right = 0.0
 anchor_bottom = 0.0
 offset_left = 1324.0
 offset_top = 162.0
-offset_right = 1840.353
+offset_right = 1840.3531
 offset_bottom = 918.0
 size_flags_horizontal = 3
 
@@ -948,7 +979,8 @@ position = Vector2(746, -77)
 color = Color(0.22352941, 1, 1, 1)
 polygon = PackedVector2Array(-2, -3, 437, -3, 218, 74)
 
-[node name="Button" type="Button" parent="ChoseScreen/Polygon2D" unique_id=139491535]
+[node name="PreviewButton" type="Button" parent="ChoseScreen/Polygon2D" unique_id=139491535]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -983,3 +1015,8 @@ visible = false
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=365659112]
 libraries/ = SubResource("AnimationLibrary_1sqo7")
+
+[node name="BgmStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=386124624]
+
+[node name="PreviewMonster" type="CanvasLayer" parent="." unique_id=634228937]
+visible = false

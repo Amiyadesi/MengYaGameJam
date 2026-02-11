@@ -1,7 +1,14 @@
 extends Node
 
-
+var BuffMap:Dictionary[int,String] = {
+	
+}
 var BuffArray:Dictionary[String,bool] = {
+	"ershiwugexiaoshi" = false,
+	"shenmedounengzuodao" = false,
+	"yiqiaobutong" = false,
+	"nihenyongo" = false,
+	"rangnifeiqilai" = false,
 	"yilingzhihuo" = false,
 	"heyiwei" = false,
 	"songlijiusong" = false,
@@ -9,26 +16,31 @@ var BuffArray:Dictionary[String,bool] = {
 	"jishiyu" = false,
 	"zhendeikongzhi" = false,
 	"sishengqikuo" = false,
-	"yidianjiutong" = false,
-	"shengmingdeqidian" = false,
-	"gongxi" = false,
 	"hajimidepieshi_one" = false,
 	"hajimidepieshi_two" = false,
 	"hajimidepieshi_three" = false,
 	"hajimidepieshi_four" = false,
 	"hajimidepieshi_five" = false,
-	"ziyuzile" = false,
+	"yidianjiutong" = false,
+	"shengmingdeqidian" = false,
+	"gongxi" = false,
 	"yousheyoude_one" = false,
 	"yousheyoude_two" = false,
+	"ziyuzile" = false,
 	"xianmu" = false,
 	"jidu" = false,
 	"pianyimeihaohuo" = false,
 	"huobisanjia" = false,
 	"moshujiqiao" = false,
 	"rangwokankan" = false,
-	"woxihuanni" = false
+	"woxihuanni" = false,
+	"chumenzaiwai" = false,
+	"nibeibule" = false
 	}
 
-func init_buff():
+func _ready() -> void:
+	var index:int = 1
 	for key in BuffArray:
 		BuffArray[key] = false
+		BuffMap.set(index,key)
+		index += 1

@@ -2,13 +2,13 @@ extends Control
 
 class_name CardPile
 
-var pile:Array[CardResource]
+var pile:Array[int]
 @onready var card_back: TextureRect = $cardBack
 
 
 func _ready() -> void:
 	pile.clear()
-	pile.append_array(PlayerData.card_pile)
+	pile.append_array(PlayerData.card_pile.duplicate_deep())
 
 
 func _physics_process(_delta: float) -> void:

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="EnemyBattleResource" format=3 uid="uid://c8ff1w4b7xf83"]
 
-[ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/EnemyBattleResourse.gd" id="1_kq3rf"]
+[ext_resource type="Script" uid="uid://bnmien0gag7ms" path="res://resources/enemy_action/2.gd" id="1_s2p52"]
+[ext_resource type="Script" uid="uid://bp2uivw72mprv" path="res://resources/enemy_battle_resourse.gd" id="2_nefng"]
 
 [sub_resource type="Gradient" id="Gradient_kq3rf"]
 
@@ -8,10 +9,12 @@
 gradient = SubResource("Gradient_kq3rf")
 
 [resource]
-script = ExtResource("1_kq3rf")
+script = ExtResource("2_nefng")
 enemyName = "godot"
 enemyTexture = SubResource("GradientTexture2D_s2p52")
 max_health = 10
 health = 10
 damage = 5
+action_script = ExtResource("1_s2p52")
+loop_length = 3
 metadata/_custom_type_script = "uid://bp2uivw72mprv"

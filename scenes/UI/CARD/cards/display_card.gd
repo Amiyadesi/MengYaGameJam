@@ -3,6 +3,8 @@ extends Control
 
 signal click(resource:GameResource)
 
+
+
 @export var display_resource: GameResource: set = load_resource
 
 @onready var light: ColorRect = $cardFace/ColorRect
@@ -37,9 +39,7 @@ func _gui_input(event: InputEvent) -> void:
 		print(display_resource)
 		click.emit(display_resource)
 		
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
 
 
 func _on_mouse_entered() -> void:

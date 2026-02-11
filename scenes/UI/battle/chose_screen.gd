@@ -1,4 +1,7 @@
 extends CanvasLayer
+class_name ChoseScreen
+
+signal chosen_event(resource: GameResource)
 
 @export_enum("弃牌","选牌","选buff") var state:String = "选buff"
 
@@ -20,22 +23,25 @@ func _ready() -> void:
 
 func set_resource() -> void:
 	if state == "选buff":
+		var result_array = ResourceManager.get_rand_resource_array_by_type("buff",3)
 		for i in display_array.size():
-			display_array[i].display_resource = ResourceManager.get_rand_resource_by_type("buff")
+			display_array[i].display_resource = result_array[i]
 	elif state == "选牌":
+		var result_array = ResourceManager.get_rand_resource_array_by_type("card",3)
 		for i in display_array.size():
-			display_array[i].display_resource = ResourceManager.get_rand_resource_by_type("card")
+			display_array[i].display_resource = result_array[i]
 
-		
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
 
 func on_card_click(resource:GameResource) -> void:
 	display_card.click.disconnect(on_card_click)
 	display_card_2.click.disconnect(on_card_click)
 	display_card_3.click.disconnect(on_card_click)
-	animation_player.play_backwards("enter_3")
-	await animation_player.animation_finished
-	GameEvent.chosen_event.emit(resource,state)
+	if state == "选buff":
+		animation_player.play_backwards("enter_3")
+		await animation_player.animation_finished
+		PlayerData.buff_array.append(resource)
+		BuffData.BuffArray.set(BuffData.BuffMap.get(resource.id),true)
+		print(BuffData.BuffArray.get(BuffData.BuffMap.get(resource.id)))
+		chosen_event.emit(resource)

@@ -3,6 +3,9 @@ extends Control
 class_name Card
 var preDeck:CardDesk
 
+
+
+
 @onready var light: ColorRect = $cardFace/ColorRect
 @onready var card_bottom: TextureRect = $cardFace/cardBottom
 @onready var cost: Label = $cardFace/cost
@@ -40,10 +43,10 @@ var is_mouse_enter:bool
 
 var oppo:CharacterBattle
 var _player:PlayerBattle
+@onready var button: Button = $Button
 
 
 func _ready() -> void:
-	
 	oppo = get_tree().get_first_node_in_group("opponent")
 	mouse_entered.connect(func(): is_mouse_enter = true)
 	mouse_exited.connect(func(): is_mouse_enter = false)
@@ -112,8 +115,8 @@ func state_machine(delta: float):
 		cardState.using:
 			modulate.a -= 0.04#测试用
 			if modulate.a <= 0:
-				if PlayerData.card_pile.has(cardResource):
-					PlayerData.card_pile.erase(cardResource)
+				if PlayerData.card_pile.has(cardid):
+					PlayerData.card_pile.erase(cardid)
 				queue_free()
 			
 			pass
@@ -135,12 +138,14 @@ func _on_button_button_up() -> void:
 		if cardCost <= _player.expenses:
 			_player.expenses -= cardCost
 			print("player剩余费用:",_player.expenses)
+			PlayerData.not_drag.emit()
 			change_state(cardState.using)
 
 
 		else:
 			print("费用不够")
 			PlayerData.not_drag.emit()
+			shake()
 			change_state(cardState.following)
 			
 		return
@@ -264,7 +269,6 @@ func draw_card(resource: CardResource = null) -> void:
 	
 
 	attribute_type = resource.attribute_type
-	#type = resource.type
 	quality = resource.quality
 	change_visual_by_quality()
 	change_visual_by_attribute_type()
@@ -294,3 +298,23 @@ func check_unaiming(target:CharacterBattle):
 		oppo = null
 	if cardCurrentState == cardState.aiming:
 		change_state(cardState.dragging)
+
+func shake( strength: float = 30, duration: float = 0.4) -> void:
+
+	var orig_pos := position
+	var shake_count := 10
+	var tween := create_tween()
+	
+	for i in shake_count:
+		var shake_offset := Vector2(randf_range(-10, 10), randf_range(-10, 10))
+		var target := orig_pos + strength * shake_offset
+		if i % 2 == 0: 
+			target = orig_pos
+		tween.tween_property(self, "position", target, duration / float(shake_count))
+		strength *= 0.75
+	
+	tween.finished.connect(
+	func(): 
+		if self:
+			self.position = orig_pos)
+			
