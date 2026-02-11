@@ -11,6 +11,7 @@ var latest_proccess:float = 0
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 @onready var texture_rect: TextureRect = %TextureRect
 @onready var color_rect: ColorRect = %ColorRect
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 
 var _png_cache := {}
@@ -38,6 +39,7 @@ func rand_shader_fade(number: int = -1) -> void:
 func _ready() -> void:
 	ResourceLoader.load_threaded_request(next_scene_path, "")
 	rand_shader_fade()
+	audio_stream_player.play()
 	pass
 
 func _process(delta: float) -> void:

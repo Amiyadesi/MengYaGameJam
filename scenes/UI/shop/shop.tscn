@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://opcjr0m30bkl"]
 
-[ext_resource type="PackedScene" uid="uid://de1crv03hjw6m" path="res://scenes/UI/CARD/cards/display_card.tscn" id="1_i4sbs"]
+[ext_resource type="PackedScene" uid="uid://de1crv03hjw6m" path="res://scenes/UI/card/cards/display_card.tscn" id="1_i4sbs"]
 [ext_resource type="Script" uid="uid://d0ej2uhb8x50q" path="res://scenes/UI/shop/shop.gd" id="1_ynnbe"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="2_2hvpq"]
 [ext_resource type="Resource" uid="uid://mv12k1cal23l" path="res://resources/card_resourse/0.tres" id="2_ix68r"]
@@ -227,19 +227,19 @@ mouse_filter = 2
 
 [node name="DisplayCard" parent="BuffParent" unique_id=1054983147 instance=ExtResource("1_i4sbs")]
 layout_mode = 1
-offset_left = 854.0
-offset_top = -228.0
-offset_right = 854.00006
-offset_bottom = -228.0
-scale = Vector2(0.5, 0.5)
+offset_left = 825.944
+offset_top = -222.0
+offset_right = 825.94403
+offset_bottom = -222.0
+scale = Vector2(0.45, 0.45)
 
 [node name="DisplayCard2" parent="BuffParent" unique_id=65525300 instance=ExtResource("1_i4sbs")]
 layout_mode = 1
-offset_left = 1290.0
-offset_top = 61.0
-offset_right = 1290.0
-offset_bottom = 61.0
-scale = Vector2(0.5, 0.5)
+offset_left = 1261.944
+offset_top = 67.0
+offset_right = 1261.9441
+offset_bottom = 67.0
+scale = Vector2(0.45, 0.45)
 
 [node name="Label" type="Label" parent="BuffParent" unique_id=1590308759]
 layout_mode = 0

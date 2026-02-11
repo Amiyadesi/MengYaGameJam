@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dssid7iw4aqb6"]
 
 [ext_resource type="Script" uid="uid://c2qtfgumfei5" path="res://scenes/UI/organ/shader_button/shader_button.gd" id="1_q8250"]
+[ext_resource type="AudioStream" uid="uid://b652lrqijc512" path="res://assets/sfx/click1.wav" id="2_84b5o"]
+[ext_resource type="AudioStream" uid="uid://d1fx56dc3elm4" path="res://assets/sfx/click2.wav" id="3_0itht"]
+[ext_resource type="AudioStream" uid="uid://b0f4ss84g5yik" path="res://assets/sfx/click3.wav" id="4_lnwvh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tuexh"]
 bg_color = Color(0.44622445, 0.4462245, 0.44622445, 0.7372549)
@@ -13,6 +16,12 @@ expand_margin_left = 10.0
 expand_margin_top = 10.0
 expand_margin_right = 10.0
 expand_margin_bottom = 10.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_uwxo4"]
+streams_count = 3
+stream_0/stream = ExtResource("2_84b5o")
+stream_1/stream = ExtResource("3_0itht")
+stream_2/stream = ExtResource("4_lnwvh")
 
 [node name="Button" type="Button" unique_id=1318297190]
 anchors_preset = 8
@@ -55,6 +64,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PressAudio" type="AudioStreamPlayer" parent="." unique_id=1798197973]
+stream = SubResource("AudioStreamRandomizer_uwxo4")
+volume_db = 24.0
 
 [node name="SelectAudio" type="AudioStreamPlayer" parent="." unique_id=379967188]
 

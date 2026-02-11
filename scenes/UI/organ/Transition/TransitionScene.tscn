@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dccgw3cifrk8m" path="res://scenes/UI/organ/Transition/transition_scene.gd" id="1_bctt4"]
 [ext_resource type="Shader" uid="uid://cbxibr7o3glbt" path="res://scenes/UI/organ/Transition/Dissolve2d.gdshader" id="2_ypvt8"]
+[ext_resource type="AudioStream" uid="uid://1ww0whbgf8dj" path="res://assets/sfx/transition.wav" id="3_s21ke"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s4jdv"]
 shader = ExtResource("2_ypvt8")
@@ -81,3 +82,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1347921152]
+stream = ExtResource("3_s21ke")
+volume_db = 24.0

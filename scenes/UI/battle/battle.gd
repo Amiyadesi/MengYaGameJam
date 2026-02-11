@@ -4,6 +4,10 @@ class_name CardGameManager
 
 const BGM_NORMAL := preload("res://assets/music/battle.wav")
 const BGM_SPECIAL := preload("res://assets/music/tatakai.wav")
+const VICTORY_SFX := preload("res://assets/sfx/victory.wav")
+const DEFEAT_SFX := preload("res://assets/sfx/victory.wav")
+
+
 
 signal p_stageFinish
 signal e_stageFinish
@@ -14,6 +18,7 @@ var Player:PlayerBattle
 var EnemyGroup:Array[EnemyBattle]
 
 @export var bgm_stream_player:AudioStreamPlayer
+@export var sfx_stream_player:AudioStreamPlayer
 @export var chosen_screen:ChoseScreen
 @export var player_spawn_point:Control
 @export var enemy_spawn_line:Line2D
@@ -89,6 +94,8 @@ func add_score_multiplier(mult:int) -> void:
 	score_multiplier *= mult
 
 func on_card_game_finish():#连接cardgamefinish信号
+	sfx_stream_player.stream = VICTORY_SFX
+	sfx_stream_player.play()
 	score *= score_multiplier
 	if BuffData.BuffArray["zhendeikongzhi"]:
 		score *= 2
@@ -133,11 +140,16 @@ func init_Player(player_name:String) -> void:
 	Player.point_change.connect(func(num: int):
 		global_point_lable.score_change(num)
 		)
-	Player.player_dead.connect(get_tree().reload_current_scene)
+	Player.player_dead.connect(on_game_over)
 	_player.position = player_spawn_point.position
  
 
-
+func on_game_over() -> void:
+	sfx_stream_player.stream = DEFEAT_SFX
+	sfx_stream_player.play()
+	await sfx_stream_player.finished
+	############################
+	get_tree().reload_current_scene()
 
 
 func calculate_enemy_positions_on_line(enemy_count:int,spawn_line:Line2D) -> Array[Vector2]:

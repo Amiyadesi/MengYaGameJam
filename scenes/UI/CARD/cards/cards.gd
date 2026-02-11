@@ -269,7 +269,8 @@ func draw_card(resource: CardResource = null) -> void:
 	cardImage = resource.image
 	cardDescription = resource.description
 	cardIsConsume = resource.is_consume
-	
+	if resource.is_consume:
+		modulate.a = .5
 
 	attribute_type = resource.attribute_type
 	quality = resource.quality

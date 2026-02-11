@@ -45,3 +45,5 @@ func on_card_click(resource:GameResource) -> void:
 		BuffData.BuffArray.set(BuffData.BuffMap.get(resource.id),true)
 		print(BuffData.BuffArray.get(BuffData.BuffMap.get(resource.id)))
 		chosen_event.emit(resource)
+	elif state == "选牌":
+		animation_player.play_backwards("enter_3")

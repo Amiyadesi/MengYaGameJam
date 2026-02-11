@@ -32,6 +32,11 @@ func on_card_game_finish() -> void:
 	await get_tree().create_timer(.5).timeout
 	animation_player.play_backwards("in_battle")
 	await animation_player.animation_finished
+	chose_screen.state = "选牌"
+	chose_screen.set_resource()
+	animation_player.play("enter_3")
+	await chose_screen.chosen_event
+	
 	var appear_chance = shop_appear_posibility
 	if BuffData.BuffArray.get("heyiwei", false):
 		appear_chance = minf(1.0, appear_chance + 0.1)

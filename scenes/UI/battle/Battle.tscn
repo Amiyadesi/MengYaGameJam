@@ -10,10 +10,10 @@
 [ext_resource type="Script" uid="uid://bl1jpior4hjh8" path="res://scenes/UI/battle/bg_1.gd" id="4_smeqk"]
 [ext_resource type="Script" uid="uid://g2vw5hdf288l" path="res://scenes/UI/battle/card_repos.gd" id="6_nfyn2"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="6_xv4r0"]
-[ext_resource type="PackedScene" uid="uid://cj7oikkqtntyt" path="res://scenes/UI/CARD/playerSide/cardPile/card_pile.tscn" id="7_2whjk"]
+[ext_resource type="PackedScene" uid="uid://cj7oikkqtntyt" path="res://scenes/UI/card/playerSide/cardPile/card_pile.tscn" id="7_2whjk"]
 [ext_resource type="Script" uid="uid://bn3mhlgh8sta1" path="res://scenes/UI/battle/buff_panel.gd" id="7_qhfc1"]
-[ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/CARD/cardDesk/card_desk.tscn" id="12_2t1a0"]
-[ext_resource type="PackedScene" uid="uid://de1crv03hjw6m" path="res://scenes/UI/CARD/cards/display_card.tscn" id="13_2t1a0"]
+[ext_resource type="PackedScene" uid="uid://cyfjoegmychqu" path="res://scenes/UI/card/cardDesk/card_desk.tscn" id="12_2t1a0"]
+[ext_resource type="PackedScene" uid="uid://de1crv03hjw6m" path="res://scenes/UI/card/cards/display_card.tscn" id="13_2t1a0"]
 [ext_resource type="Script" uid="uid://c5e83vvcyvcfh" path="res://scenes/UI/battle/chose_screen.gd" id="13_p2lit"]
 [ext_resource type="Texture2D" uid="uid://d3f6uo5g2rhxk" path="res://assets/textures/enemy/eyes_show_enemy.png" id="16_1sqo7"]
 [ext_resource type="PackedScene" uid="uid://opcjr0m30bkl" path="res://scenes/UI/shop/shop.tscn" id="16_cwoni"]
@@ -627,7 +627,7 @@ texture = ExtResource("2_myoqd")
 expand_mode = 1
 script = ExtResource("4_smeqk")
 
-[node name="Battle" type="Control" parent="." unique_id=558270698 node_paths=PackedStringArray("bgm_stream_player", "chosen_screen", "player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
+[node name="Battle" type="Control" parent="." unique_id=558270698 node_paths=PackedStringArray("bgm_stream_player", "sfx_stream_player", "chosen_screen", "player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -638,6 +638,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_i5p17")
 bgm_stream_player = NodePath("../BgmStreamPlayer")
+sfx_stream_player = NodePath("../SfxStreamPlayer")
 chosen_screen = NodePath("../ChoseScreen")
 player_spawn_point = NodePath("PlayerPoint")
 enemy_spawn_line = NodePath("Line2D")
@@ -1151,3 +1152,5 @@ visible = false
 libraries/ = SubResource("AnimationLibrary_1sqo7")
 
 [node name="BgmStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=386124624]
+
+[node name="SfxStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=280267608]
