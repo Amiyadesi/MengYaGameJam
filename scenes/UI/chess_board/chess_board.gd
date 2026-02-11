@@ -292,21 +292,34 @@ func polygon_area(poly: Array[Vector2]) -> float:
 
 
 func enemy_action():
-	for i in range(use_step_count):
-		var places:Array[Vector2] = get_places_enemy_could_use()
+	var count = use_step_count
+	while count > 0:
+		var places:Array[Vector2] = []
+		if count >= 2:
+			places = get_places_enemy_could_use(true)
+		else:
+			places = get_places_enemy_could_use(false)
+		
 		var place = places.pick_random()
+		
+		if chess_board[place.x][place.y] == 0:
+			count -= 1
+		elif chess_board[place.x][place.y] == 1:
+			count -= 2
 		chess_board[place.x][place.y] = -1
 
 		check_win_or_lose()
 
 
-func get_places_enemy_could_use() -> Array[Vector2]:
+func get_places_enemy_could_use(could_coverage:bool) -> Array[Vector2]:
 	# 1. 预计算空位置列表，只计算一次
 	var places: Array[Vector2] = []
 	for i in range(use_size):
 		for j in range(use_size):
-			if chess_board[i][j] == 0:
+			if chess_board[i][j] == 0 or (could_coverage and chess_board[i][j] == 1):
 				places.append(Vector2(i, j))
+				
+
 	
 	# 获取敌方棋子位置数组，只获取一次
 	var enemy_pieces = get_enemy_pieces_pos_array()
