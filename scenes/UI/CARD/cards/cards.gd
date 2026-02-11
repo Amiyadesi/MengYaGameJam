@@ -12,7 +12,7 @@ var preDeck:CardDesk
 @onready var name_lable: Label = $cardFace/name
 @onready var card_image: TextureRect = $cardFace/cardImage
 @onready var attribute_texture: TextureRect = $cardFace/attributeTexture
-@onready var description: Label = $cardFace/description
+@onready var description: RichTextLabel = $cardFace/description
 
 
 func _physics_process(delta: float) -> void:
