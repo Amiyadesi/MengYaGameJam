@@ -3,8 +3,8 @@ extends Camera2D
 # 相机参数
 var min_zoom: float = 2.0
 var max_zoom: float = 8.0
-var zoom_speed: float = 0.1
-var edge_scroll_speed: float = 100.0  # 边缘滚动的基础速度
+var zoom_speed: float = 0.1     * 5
+var edge_scroll_speed: float = 100.0           *5  # 边缘滚动的基础速度
 var edge_distance: float = 50.0  # 触发边缘滚动的距离（像素）
 
 # Called when the node enters the scene tree for the first time.
