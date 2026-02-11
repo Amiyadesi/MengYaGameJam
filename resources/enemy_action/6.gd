@@ -10,4 +10,5 @@ func trigger(_user:EnemyBattle,_target:CharacterBattle,number:int):
 			_user.line_attack(_target,_user.damage)
 
 	await _user.get_tree().create_timer(0.5).timeout
-	_user.actionFinish.emit()
+	if is_instance_valid(_user):
+		_user.actionFinish.emit()

@@ -33,7 +33,7 @@ var turn_count:int = 0:
 var score:int = 0:
 	set(v):
 		score = v
-		score_label.add_score(score)
+		score_label.score_change(score)
 
 var score_multiplier:int = 1
 
@@ -74,7 +74,6 @@ func init_random_enemy_group() -> void:
 	for i in range(enemy_count):
 		EnemyGroup[i].global_position = positions[i]
 	
-	
 
 
 
@@ -105,7 +104,6 @@ func on_card_game_finish():#连接cardgamefinish信号
 	
 
 func after_chosen() -> void:
-	Player.init_player()
 	for enemy in EnemyGroup:
 		enemy.init_enemy()
 	score_multiplier = 1
@@ -119,7 +117,7 @@ func after_chosen() -> void:
 	if BuffData.BuffArray["yousheyoude_two"]:
 		PlayerData.point -= 10
 		Player.max_expenses += 1
-	
+	Player.init_player()
 	turn_count += 1
 
 func init_Player(player_name:String) -> void:
@@ -140,6 +138,7 @@ func init_Player(player_name:String) -> void:
 	Player.point_change.connect(func(num: int):
 		global_point_lable.score_change(num)
 		)
+
 	Player.player_dead.connect(on_game_over)
 	_player.position = player_spawn_point.position
  
@@ -236,7 +235,7 @@ func stage_machine():
 		gameStage.start:
 			print("我的回合开始，回费,抽卡")
 			Player.expenses = Player.max_expenses
-			get_cards_from_pile(2)
+			get_cards_from_pile(3)
 			turn_on_all_cards()
 			############
 			stage_change(gameStage.during)

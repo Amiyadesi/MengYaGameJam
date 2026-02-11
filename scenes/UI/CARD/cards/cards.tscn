@@ -4,7 +4,11 @@
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_xchjj"]
 [ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_52jiq"]
 [ext_resource type="Texture2D" uid="uid://koppygudh2cl" path="res://assets/textures/card_bottom_picture/0.png" id="3_52jiq"]
+[ext_resource type="Shader" uid="uid://ceochquvxfidb" path="res://resources/shader/card_dissolve.gdshader" id="3_dme1v"]
 [ext_resource type="FontFile" uid="uid://bc2k2ky0qy14e" path="res://assets/fonts/秋空黑體-M-Regular.otf" id="4_6ehab"]
+[ext_resource type="Material" uid="uid://bujp8nxwr8fwd" path="res://resources/shader/card_dissolve.tres" id="7_e0x7j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5hnn5"]
 
 [sub_resource type="Gradient" id="Gradient_dgddq"]
 interpolation_mode = 2
@@ -19,6 +23,53 @@ fill_from = Vector2(0.5, 0.5)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e0x7j"]
 shader = ExtResource("2_52jiq")
 shader_parameter/mask_tex = SubResource("GradientTexture2D_dgddq")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fnu5v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ri07"]
+shader = ExtResource("3_dme1v")
+shader_parameter/progress = -1.0
+shader_parameter/noiseForce = 0.2
+shader_parameter/noiseTexture = SubResource("NoiseTexture2D_fnu5v")
+shader_parameter/burnColor = Color(0, 0, 0, 1)
+shader_parameter/borderWidth = 0.0
+shader_parameter/direction = -90.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5hnn5"]
+shader = ExtResource("3_dme1v")
+shader_parameter/progress = -1.0
+shader_parameter/noiseForce = 0.2
+shader_parameter/noiseTexture = SubResource("NoiseTexture2D_fnu5v")
+shader_parameter/burnColor = Color(0, 0, 0, 1)
+shader_parameter/borderWidth = 0.0
+shader_parameter/direction = -90.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fnu5v"]
+shader = ExtResource("3_dme1v")
+shader_parameter/progress = -1.0
+shader_parameter/noiseForce = 0.2
+shader_parameter/noiseTexture = SubResource("NoiseTexture2D_fnu5v")
+shader_parameter/burnColor = Color(0, 0, 0, 1)
+shader_parameter/borderWidth = 0.0
+shader_parameter/direction = -90.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mvqdd"]
+shader = ExtResource("3_dme1v")
+shader_parameter/progress = -1.0
+shader_parameter/noiseForce = 0.2
+shader_parameter/noiseTexture = SubResource("NoiseTexture2D_fnu5v")
+shader_parameter/burnColor = Color(0, 0, 0, 1)
+shader_parameter/borderWidth = 0.0
+shader_parameter/direction = -90.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7m3nf"]
+shader = ExtResource("3_dme1v")
+shader_parameter/progress = -1.0
+shader_parameter/noiseForce = 0.2
+shader_parameter/noiseTexture = SubResource("NoiseTexture2D_fnu5v")
+shader_parameter/burnColor = Color(0, 0, 0, 1)
+shader_parameter/borderWidth = 0.0
+shader_parameter/direction = -90.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_52jiq"]
 
@@ -50,9 +101,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_5hnn5")
 
 [node name="ColorRect" type="ColorRect" parent="cardFace" unique_id=1426330280]
-visible = false
 show_behind_parent = true
 material = SubResource("ShaderMaterial_e0x7j")
 layout_mode = 1
@@ -69,6 +120,7 @@ scale = Vector2(1.07, 1.07)
 color = Color(1.0593188, 0, 1.4900565, 1)
 
 [node name="cardBottom" type="TextureRect" parent="cardFace" unique_id=528364129]
+material = SubResource("ShaderMaterial_4ri07")
 custom_minimum_size = Vector2(160, 240)
 layout_mode = 1
 offset_left = -1.3333334
@@ -81,6 +133,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="cost" type="Label" parent="cardFace" unique_id=237180580]
+material = SubResource("ShaderMaterial_5hnn5")
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 0
 offset_left = -6.666667
@@ -94,6 +147,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="name" type="Label" parent="cardFace" unique_id=1169910294]
+material = SubResource("ShaderMaterial_fnu5v")
 custom_minimum_size = Vector2(120, 24)
 layout_mode = 1
 anchors_preset = 5
@@ -111,6 +165,7 @@ text = "GO DOT"
 horizontal_alignment = 1
 
 [node name="cardImage" type="TextureRect" parent="cardFace" unique_id=482650035]
+material = SubResource("ShaderMaterial_mvqdd")
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 8
@@ -129,6 +184,7 @@ expand_mode = 1
 stretch_mode = 4
 
 [node name="attributeTexture" type="TextureRect" parent="cardFace" unique_id=1303737457]
+material = SubResource("ShaderMaterial_7m3nf")
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 1
 anchors_preset = 1
@@ -143,6 +199,7 @@ texture = ExtResource("1_xchjj")
 expand_mode = 1
 
 [node name="description" type="RichTextLabel" parent="cardFace" unique_id=544678759]
+material = ExtResource("7_e0x7j")
 custom_minimum_size = Vector2(120, 75)
 layout_mode = 1
 anchors_preset = 7

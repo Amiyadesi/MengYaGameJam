@@ -16,12 +16,13 @@ var display_array:Array[DisplayCard]
 func _ready() -> void:
 	display_array = [display_card,display_card_2,display_card_3]
 	set_resource()
-	display_card.click.connect(on_card_click)
-	display_card_2.click.connect(on_card_click)
-	display_card_3.click.connect(on_card_click)
+	
 	
 
 func set_resource() -> void:
+	display_card.click.connect(on_card_click)
+	display_card_2.click.connect(on_card_click)
+	display_card_3.click.connect(on_card_click)
 	if state == "选buff":
 		var result_array = ResourceManager.get_rand_resource_array_by_type("buff",3)
 		for i in display_array.size():
@@ -47,3 +48,6 @@ func on_card_click(resource:GameResource) -> void:
 		chosen_event.emit(resource)
 	elif state == "选牌":
 		animation_player.play_backwards("enter_3")
+		await animation_player.animation_finished
+		PlayerData.card_pile.append(resource.id)
+		chosen_event.emit(resource)

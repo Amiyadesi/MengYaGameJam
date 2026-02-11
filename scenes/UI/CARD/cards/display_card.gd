@@ -74,16 +74,21 @@ func load_resource(resource: GameResource = null) -> void:
 func load_card_resource(resource: CardResource) -> void:
 	if cost:
 		cost.text = str(resource.cost)
+		cost.visible = true
 	if name_lable:
 		name_lable.text = resource.name
 	if card_image:
 		card_image.texture = resource.image
+		card_image.show()
 	if description:
 		description.text = resource.description
 	if light:
 		change_visual_by_quality(resource.quality)
+		card_bottom.scale = Vector2.ONE
+		light.show()
 	if attribute_texture:
 		change_visual_by_attribute_type(resource.attribute_type)
+		attribute_texture.visible = true
 
 
 

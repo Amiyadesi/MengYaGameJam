@@ -3,7 +3,7 @@ extends Control
 class_name Card
 var preDeck:CardDesk
 
-
+const CardDissolve := preload("res://resources/shader/card_dissolve.tres")
 
 
 @onready var light: ColorRect = $cardFace/ColorRect
@@ -51,6 +51,13 @@ func _ready() -> void:
 	oppo = get_tree().get_first_node_in_group("opponent")
 	mouse_entered.connect(func(): is_mouse_enter = true)
 	mouse_exited.connect(func(): is_mouse_enter = false)
+	
+	card_bottom.material = CardDissolve.duplicate_deep()
+	cost.material = CardDissolve.duplicate_deep()
+	name_lable.material = CardDissolve.duplicate_deep()
+	card_image.material = CardDissolve.duplicate_deep()
+	attribute_texture.material = CardDissolve.duplicate_deep()
+	description.material = CardDissolve.duplicate_deep()
 	
 	
 	_player = get_tree().get_first_node_in_group("PlayerBattle")
@@ -114,13 +121,19 @@ func state_machine(delta: float):
 			pass
 		
 		cardState.using:
+			set_physics_process(false)
 			if cardResource.is_consume:
 				PlayerData.card_pile.erase(cardResource.id)
-			modulate.a -= 0.04#测试用
-			if modulate.a <= 0:
-				if PlayerData.card_pile.has(cardid):
-					PlayerData.card_pile.erase(cardid)
-				queue_free()
+			light.modulate.a -= 0.04
+			var tween = create_tween()
+			tween.set_parallel()
+			tween.tween_property(card_bottom.material,"shader_parameter/progress",1.2,.5).from(-1.0)
+			tween.tween_property(cost.material,"shader_parameter/progress",1.2,.5).from(-1.0)
+			tween.tween_property(name_lable.material,"shader_parameter/progress",1.2,.5).from(-1.0)
+			tween.tween_property(card_image.material,"shader_parameter/progress",1.2,.5).from(-1.0)
+			tween.tween_property(attribute_texture.material,"shader_parameter/progress",1.2,.5).from(-1.0)
+			tween.tween_property(description.material,"shader_parameter/progress",1.2,.5).from(-1.0)
+			tween.chain().tween_callback(queue_free)
 			
 			pass
 

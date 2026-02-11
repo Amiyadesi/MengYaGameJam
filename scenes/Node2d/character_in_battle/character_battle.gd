@@ -125,7 +125,7 @@ func under_line_attack(value:int):
 var dot_triangle:int = 0:
 	set(v):
 		dot_triangle = max(0,v)
-		dot_triangle_container.set_lable(v)
+		dot_triangle_container.set_lable(v+extra_dot_triangle)
 var extra_dot_triangle:int = 0
 var poison_tempering:int = 0:
 	set(v):
@@ -191,7 +191,7 @@ func get_dot_triangle(value:int):
 var dot_quadrilateral:int = 0:
 	set(v):
 		dot_quadrilateral = max(0,v)
-		dot_quadrilateral_container.set_lable(v)
+		dot_quadrilateral_container.set_lable(v+extra_dot_quadrilateral)
 var extra_dot_quadrilateral:int = 0
 var dot_quadrilateral_non_lethal:bool = false
 

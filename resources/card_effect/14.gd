@@ -2,4 +2,4 @@ extends CardEffect
 
 
 func trigger(_user:PlayerBattle,_target:CharacterBattle):
-	_user.attack(_target,8)
+	_user.attack(_target,12)

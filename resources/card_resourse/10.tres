@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/card_picture/10.png" id="1_card_image"]
+[ext_resource type="Texture2D" uid="uid://cad6itjd8fat3" path="res://assets/textures/card_picture/10.png" id="1_card_image"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" path="res://resources/card_effect/10.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://be2g87y4nygmt" path="res://resources/card_effect/10.gd" id="3_effect"]
 
 [resource]
 script = ExtResource("1_owrbs")
@@ -10,11 +10,8 @@ id = 10
 name = "喝"
 cost = 1
 image = ExtResource("1_card_image")
-limit = 0
-description = "造成6点伤害"
-attribute_type = 1
+description = "造成8点伤害"
 quality = 0
 is_consume = true
 effect_script = ExtResource("3_effect")
-        metadata/_custom_type_script = "uid://06fc3tr82g3l"
-        
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

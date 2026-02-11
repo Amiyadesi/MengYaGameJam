@@ -2,7 +2,7 @@ import json
 import os
 
 # 1. 根据result.json更新所有卡牌资源
-with open('result.json', 'r', encoding='utf-8') as f:
+with open('result1.json', 'r', encoding='utf-8') as f:
     cards = json.load(f)
 
 card_count = 0

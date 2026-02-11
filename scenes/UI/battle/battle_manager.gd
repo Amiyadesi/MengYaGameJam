@@ -1,6 +1,7 @@
 extends Control
 
 const BGM_SHOP := preload("res://assets/music/shop.wav")
+const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.tscn")
 
 @export_range(0,1,0.01) var shop_appear_posibility:float = .2
 
@@ -11,6 +12,8 @@ const BGM_SHOP := preload("res://assets/music/shop.wav")
 @onready var preview_button: Button = %PreviewButton
 @onready var preview_monster: CanvasLayer = $PreviewMonster
 @onready var bgm_stream_player: AudioStreamPlayer = $BgmStreamPlayer
+
+var setting_screen: CanvasLayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,3 +49,12 @@ func on_card_game_finish() -> void:
 		shop.visibility_changed.connect(get_tree().reload_current_scene)
 	else:
 		get_tree().reload_current_scene()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("esc"):
+		if setting_screen == null:
+			setting_screen = SettingScreen.instantiate()
+			add_child(setting_screen)
+		else:
+			setting_screen.get_child(-1).exit()
+	

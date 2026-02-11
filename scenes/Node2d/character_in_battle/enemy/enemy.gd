@@ -33,6 +33,7 @@ var loop_length:int
 
 @onready var intent_tex_container: HBoxContainer = $IntentTexContainer
 @onready var intent_tex_temple: TextureRect = $IntentTexContainer/IntentTexTemple
+@onready var health_progress_bar: ProgressBar = $HealthProgressBar
 
 func refresh_intent(...keys:Array) -> void:
 	for i in intent_tex_container.get_child_count()-1:
@@ -107,7 +108,9 @@ func init_enemy() -> void:
 	if initial_intent != []:
 		refresh_intent(initial_intent)
 
-
+func on_health_be_set(v:int) -> void:
+	super.on_health_be_set(v)
+	health_progress_bar.value = float(v)/float(max_health)
 
 func action_manager(turn:int) -> void:
 	var number = turn

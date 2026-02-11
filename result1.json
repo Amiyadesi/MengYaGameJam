@@ -1,13 +1,21 @@
 [
     {
+        "id": 0,
+        "name(卡牌名)": "占位符",
+        "cost": 0,
+        "elements": 0,
+        "quality": 0,
+        "special": 0,
+        "limit(回合数)": 0
+    },
+    {
         "id": 1,
         "name(卡牌名)": "笑面虎",
         "cost": 0,
         "elements": "点",
         "quality": 0,
         "special": "力量加1",
-        "limit(回合数)": 1,
-        "consume_true": "√"
+        "limit(回合数)": 1
     },
     {
         "id": 2,
@@ -16,8 +24,7 @@
         "elements": "点",
         "quality": 0,
         "special": "抽3张牌",
-        "limit(回合数)": null,
-        "consume_true": "√"
+        "limit(回合数)": null
     },
     {
         "id": 3,
@@ -26,8 +33,7 @@
         "elements": "点",
         "quality": 0,
         "special": "挂1层毒",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 4,
@@ -36,8 +42,7 @@
         "elements": "点",
         "quality": 1,
         "special": "力量加2",
-        "limit(回合数)": 2,
-        "consume_true": null
+        "limit(回合数)": 2
     },
     {
         "id": 5,
@@ -46,8 +51,7 @@
         "elements": "点",
         "quality": 1,
         "special": "给敌人挂上怒火状态",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 6,
@@ -56,18 +60,16 @@
         "elements": "点",
         "quality": 1,
         "special": "结算时，dot伤害瞄准",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 7,
         "name(卡牌名)": "往日",
-        "cost": 2,
+        "cost": 1,
         "elements": "点",
         "quality": 2,
         "special": "抽1张牌并使这张牌的费用为0",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 8,
@@ -76,8 +78,7 @@
         "elements": "点",
         "quality": 2,
         "special": "分数结算乘2",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 9,
@@ -86,8 +87,7 @@
         "elements": "点",
         "quality": 3,
         "special": "使牌桌上所有牌的费用为0",
-        "limit(回合数)": null,
-        "consume_true": "√"
+        "limit(回合数)": null
     },
     {
         "id": 10,
@@ -95,19 +95,17 @@
         "cost": 1,
         "elements": "线",
         "quality": 0,
-        "special": "造成6点伤害",
-        "limit(回合数)": null,
-        "consume_true": "√"
+        "special": "造成8点伤害",
+        "limit(回合数)": null
     },
     {
         "id": 11,
         "name(卡牌名)": "吓",
-        "cost": 0,
+        "cost": 1,
         "elements": "线",
         "quality": 0,
-        "special": "造成2点伤害抽1张牌",
-        "limit(回合数)": null,
-        "consume_true": null
+        "special": "造成3点伤害抽2张牌",
+        "limit(回合数)": null
     },
     {
         "id": 12,
@@ -116,8 +114,7 @@
         "elements": "线",
         "quality": 0,
         "special": "对群体各造成4点伤害",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 13,
@@ -125,9 +122,8 @@
         "cost": 2,
         "elements": "线",
         "quality": 0,
-        "special": "对群体造成3点伤害，重复2次",
-        "limit(回合数)": null,
-        "consume_true": null
+        "special": "对群体造成4点伤害，重复2次",
+        "limit(回合数)": null
     },
     {
         "id": 14,
@@ -135,9 +131,8 @@
         "cost": 2,
         "elements": "线",
         "quality": 1,
-        "special": "8点伤害无视防御",
-        "limit(回合数)": null,
-        "consume_true": null
+        "special": "12点伤害无视防御",
+        "limit(回合数)": null
     },
     {
         "id": 15,
@@ -146,8 +141,7 @@
         "elements": "线",
         "quality": 1,
         "special": "对群体各造成6点伤害",
-        "limit(回合数)": null,
-        "consume_true": "√"
+        "limit(回合数)": null
     },
     {
         "id": 16,
@@ -156,8 +150,7 @@
         "elements": "线",
         "quality": 2,
         "special": "造成8点伤害，抽2张牌",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 17,
@@ -166,8 +159,7 @@
         "elements": "线",
         "quality": 2,
         "special": "造成12点伤害并根据牌库剩余数量增加伤害",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 18,
@@ -176,8 +168,7 @@
         "elements": "线",
         "quality": 2,
         "special": "对群体造成10点伤害，加8点持有点",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 19,
@@ -186,8 +177,7 @@
         "elements": "线",
         "quality": 3,
         "special": "打乱牌桌上所有卡牌的费用",
-        "limit(回合数)": null,
-        "consume_true": "√"
+        "limit(回合数)": null
     },
     {
         "id": 20,
@@ -196,8 +186,7 @@
         "elements": "线",
         "quality": 3,
         "special": "消耗所有线牌，1张线牌加1行动点",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 21,
@@ -206,8 +195,7 @@
         "elements": "三角形",
         "quality": 0,
         "special": "dot基础伤加2，抽1张牌",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 22,
@@ -216,8 +204,7 @@
         "elements": "三角形",
         "quality": 0,
         "special": "挂1层dot",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 23,
@@ -226,8 +213,7 @@
         "elements": "三角形",
         "quality": 0,
         "special": "立即结算当前dot",
-        "limit(回合数)": null,
-        "consume_true": "√"
+        "limit(回合数)": null
     },
     {
         "id": 24,
@@ -235,9 +221,8 @@
         "cost": 1,
         "elements": "三角形",
         "quality": 1,
-        "special": "若敌人有1层dot挂2层，若无只挂1层",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "special": "若敌人有1层dot挂3层，若无只挂2层",
+        "limit(回合数)": 1
     },
     {
         "id": 25,
@@ -246,8 +231,7 @@
         "elements": "三角形",
         "quality": 1,
         "special": "dot层数延续回合数加1",
-        "limit(回合数)": 2,
-        "consume_true": null
+        "limit(回合数)": 2
     },
     {
         "id": 26,
@@ -256,8 +240,7 @@
         "elements": "三角形",
         "quality": 1,
         "special": "每层dot段数加1",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 27,
@@ -266,8 +249,7 @@
         "elements": "三角形",
         "quality": 1,
         "special": "挂1层dot，基础伤加1",
-        "limit(回合数)": 1,
-        "consume_true": "√"
+        "limit(回合数)": 1
     },
     {
         "id": 28,
@@ -276,18 +258,16 @@
         "elements": "三角形",
         "quality": 2,
         "special": "永久挂1层dot",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 29,
         "name(卡牌名)": "殃及池鱼",
-        "cost": 3,
+        "cost": 2,
         "elements": "三角形",
         "quality": 2,
         "special": "群体各挂1层dot",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 30,
@@ -296,8 +276,7 @@
         "elements": "三角形",
         "quality": 2,
         "special": "消耗十点持有点，群体各永久挂2层dot",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 31,
@@ -306,8 +285,7 @@
         "elements": "三角形",
         "quality": 2,
         "special": "挂3层dot，基础伤加1",
-        "limit(回合数)": 2,
-        "consume_true": null
+        "limit(回合数)": 2
     },
     {
         "id": 32,
@@ -316,8 +294,7 @@
         "elements": "三角形",
         "quality": 3,
         "special": "若敌人有1层dot则基础伤加3，若无则加3层dot",
-        "limit(回合数)": 2,
-        "consume_true": null
+        "limit(回合数)": 2
     },
     {
         "id": 33,
@@ -325,9 +302,8 @@
         "cost": 2,
         "elements": "三角形",
         "quality": 3,
-        "special": "若敌人有虚弱状态则每层dot段数加2，若无则加1基础伤，3角形dot永久不消除",
-        "limit(回合数)": null,
-        "consume_true": null
+        "special": "若敌人有虚弱状态则每层dot段数加2，若无则加1基础伤，三角形dot永久不消除",
+        "limit(回合数)": null
     },
     {
         "id": 34,
@@ -336,8 +312,7 @@
         "elements": "四边形",
         "quality": 0,
         "special": "挂1层dot",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 35,
@@ -346,8 +321,7 @@
         "elements": "四边形",
         "quality": 0,
         "special": "血量上限扣除每层加10%",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 36,
@@ -356,8 +330,7 @@
         "elements": "四边形",
         "quality": 0,
         "special": "若敌人有1层dot，加2行动点，否则行动点增加1点",
-        "limit(回合数)": null,
-        "consume_true": "√"
+        "limit(回合数)": null
     },
     {
         "id": 37,
@@ -366,8 +339,7 @@
         "elements": "四边形",
         "quality": 0,
         "special": "群体各挂1层dot",
-        "limit(回合数)": 2,
-        "consume_true": "√"
+        "limit(回合数)": 2
     },
     {
         "id": 38,
@@ -376,8 +348,7 @@
         "elements": "四边形",
         "quality": 1,
         "special": "挂1层dot，并使当前敌人dot立即结算",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 39,
@@ -386,8 +357,7 @@
         "elements": "四边形",
         "quality": 1,
         "special": "血量上限扣除每层加10%，4边形dot永久不消除",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 40,
@@ -396,8 +366,7 @@
         "elements": "四边形",
         "quality": 1,
         "special": "挂2层dot，加1行动点",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 41,
@@ -406,8 +375,7 @@
         "elements": "四边形",
         "quality": 1,
         "special": "加4层dot",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 42,
@@ -416,8 +384,7 @@
         "elements": "四边形",
         "quality": 2,
         "special": "若敌人有1层dot则加1行动点，若无则加3层dot",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 43,
@@ -426,8 +393,7 @@
         "elements": "四边形",
         "quality": 2,
         "special": "立即结算当前dot，加3行动点",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 44,
@@ -436,8 +402,7 @@
         "elements": "四边形",
         "quality": 2,
         "special": "挂3层dot，立即结算",
-        "limit(回合数)": 1,
-        "consume_true": "√"
+        "limit(回合数)": 1
     },
     {
         "id": 45,
@@ -446,8 +411,7 @@
         "elements": "四边形",
         "quality": 3,
         "special": "挂5层dot，但结算不致命",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 46,
@@ -456,8 +420,7 @@
         "elements": "四边形",
         "quality": 3,
         "special": "上限加30%",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 47,
@@ -466,8 +429,7 @@
         "elements": "四边形",
         "quality": 3,
         "special": "挂3层dot，加2行动点，4边形dot永久不消除",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 48,
@@ -476,8 +438,7 @@
         "elements": "环",
         "quality": 0,
         "special": "虚弱，使敌人造成线伤害减1",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 49,
@@ -486,8 +447,7 @@
         "elements": "环",
         "quality": 0,
         "special": "流血，流血效果状态下，敌人身上的2种dot层数加二",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 50,
@@ -496,8 +456,7 @@
         "elements": "环",
         "quality": 0,
         "special": "敌人获得1层虚弱，持续2回合",
-        "limit(回合数)": 2,
-        "consume_true": "√"
+        "limit(回合数)": 2
     },
     {
         "id": 51,
@@ -506,8 +465,7 @@
         "elements": "环",
         "quality": 1,
         "special": "敌人获得1层虚弱和流血效果",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 52,
@@ -516,38 +474,34 @@
         "elements": "环",
         "quality": 1,
         "special": "敌人获得1层虚弱",
-        "limit(回合数)": 1,
-        "consume_true": "√"
+        "limit(回合数)": 1
     },
     {
         "id": 53,
         "name(卡牌名)": "叫地主",
-        "cost": 2,
+        "cost": 1,
         "elements": "环",
         "quality": 1,
         "special": "敌人获得流血效果",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 54,
         "name(卡牌名)": "三足鼎立",
-        "cost": 2,
+        "cost": 1,
         "elements": "环",
         "quality": 2,
         "special": "若敌人身上有2种dot，获得虚弱和流血，若敌人身上只有1种，流血，若敌人身上没有dot，无效果",
-        "limit(回合数)": 1,
-        "consume_true": null
+        "limit(回合数)": 1
     },
     {
         "id": 55,
         "name(卡牌名)": "越打越年轻",
-        "cost": 3,
+        "cost": 2,
         "elements": "环",
         "quality": 2,
         "special": "虚弱永久",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 56,
@@ -556,18 +510,16 @@
         "elements": "环",
         "quality": 2,
         "special": "玩家获得1层力量，怒火效果，1层淬毒，割伤效果，减1层自己身上的dot层数，摸3张牌，加3行动点",
-        "limit(回合数)": 1,
-        "consume_true": "√"
+        "limit(回合数)": 1
     },
     {
         "id": 57,
         "name(卡牌名)": "自刎归天",
-        "cost": 3,
+        "cost": 2,
         "elements": "环",
         "quality": 3,
         "special": "消耗10点持有点，单个敌人获得虚弱3回合，流血效果",
-        "limit(回合数)": 3,
-        "consume_true": null
+        "limit(回合数)": 3
     },
     {
         "id": 58,
@@ -576,8 +528,7 @@
         "elements": "环",
         "quality": 3,
         "special": "敌人回血10点，参与分数结算",
-        "limit(回合数)": null,
-        "consume_true": null
+        "limit(回合数)": null
     },
     {
         "id": 59,
@@ -586,7 +537,6 @@
         "elements": "环",
         "quality": 3,
         "special": "群体虚弱，持续2回合",
-        "limit(回合数)": 2,
-        "consume_true": null
+        "limit(回合数)": 2
     }
 ]

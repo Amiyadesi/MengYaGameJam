@@ -72,6 +72,18 @@ gravity = Vector3(0, 98, 0)
 scale_min = 2.0
 scale_max = 2.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xkugn"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.76862746, 0.12941177, 0.45490196, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
 [node name="Enemy" type="CharacterBody2D" unique_id=486208590 node_paths=PackedStringArray("aimingArea", "sprite") groups=["CharacterBattle"]]
 script = ExtResource("1_tfp4k")
 aimingArea = NodePath("AimingArea")
@@ -256,6 +268,16 @@ visible = false
 position = Vector2(0, -413)
 scale = Vector2(0.21, 0.21)
 texture = ExtResource("14_i12if")
+
+[node name="HealthProgressBar" type="ProgressBar" parent="." unique_id=24832642]
+custom_minimum_size = Vector2(400, 0)
+offset_left = -196.0
+offset_top = -7.0
+offset_right = 204.0
+offset_bottom = 20.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_xkugn")
+max_value = 1.0
+value = 0.5
 
 [node name="IntentTexContainer" type="HBoxContainer" parent="." unique_id=120463526]
 offset_left = -307.0

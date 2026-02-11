@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bujp8nxwr8fwd"]
+
+[ext_resource type="Shader" uid="uid://ceochquvxfidb" path="res://resources/shader/card_dissolve.gdshader" id="1_ot4m6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fnu5v"]
+
+[resource]
+shader = ExtResource("1_ot4m6")
+shader_parameter/progress = -1.0
+shader_parameter/noiseForce = 0.2
+shader_parameter/noiseTexture = SubResource("NoiseTexture2D_fnu5v")
+shader_parameter/burnColor = Color(0, 0, 0, 1)
+shader_parameter/borderWidth = 0.0
+shader_parameter/direction = -90.0

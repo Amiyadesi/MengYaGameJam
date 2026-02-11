@@ -85,4 +85,3 @@ grow_vertical = 2
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1347921152]
 stream = ExtResource("3_s21ke")
-volume_db = 24.0
