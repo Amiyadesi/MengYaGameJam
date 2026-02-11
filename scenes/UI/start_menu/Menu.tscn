@@ -365,7 +365,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(1.5882834, 2.7882833),
 "transitions": PackedFloat32Array(-2, -2),
 "update": 0,
-"values": [Vector2(1546, 123), Vector2(845, 123)]
+"values": [Vector2(1546, 123), Vector2(825, 123)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -377,7 +377,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(1.5882834, 2.6882834),
 "transitions": PackedFloat32Array(-2, -2),
 "update": 0,
-"values": [Vector2(1555, 37), Vector2(1074, 37)]
+"values": [Vector2(1555, 120), Vector2(1060, 120)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -482,7 +482,7 @@ tracks/10/path = NodePath("Bg/TextureRect3:material:shader_parameter/dissolve_pe
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(1, 1.5),
+"times": PackedFloat32Array(0.39999998, 1.5),
 "transitions": PackedFloat32Array(-2, -2),
 "update": 0,
 "values": [0.0, 0.999999977648]
@@ -494,7 +494,7 @@ tracks/11/path = NodePath("Menu/ShaderVfx:position")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(1, 1.5),
+"times": PackedFloat32Array(0.39999998, 1.5),
 "transitions": PackedFloat32Array(-2, -2),
 "update": 0,
 "values": [Vector2(-295, 753), Vector2(1102, 753)]
@@ -506,7 +506,7 @@ tracks/12/path = NodePath("Menu/ShaderVfx:clip_contents")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(1, 1.5),
+"times": PackedFloat32Array(0.39999998, 1.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -518,7 +518,7 @@ tracks/13/path = NodePath("Menu/ShaderVfx:size")
 tracks/13/interp = 1
 tracks/13/loop_wrap = true
 tracks/13/keys = {
-"times": PackedFloat32Array(1, 1.4000001),
+"times": PackedFloat32Array(0.39999998, 1.4000001),
 "transitions": PackedFloat32Array(-2, -2),
 "update": 0,
 "values": [Vector2(5.5320556e-06, 107), Vector2(297, 107)]
@@ -831,7 +831,7 @@ anchor_bottom = 1.0
 offset_left = 1502.0
 offset_top = 380.0
 offset_right = -11.996094
-offset_bottom = -299.99194
+offset_bottom = -299.99115
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("10_2fa30")
@@ -841,8 +841,8 @@ stretch_mode = 2
 layout_mode = 0
 offset_left = 459.0
 offset_top = 397.0
-offset_right = 934.9934
-offset_bottom = 876.0126
+offset_right = 934.99335
+offset_bottom = 876.0132
 texture = ExtResource("9_np5od")
 expand_mode = 1
 
@@ -850,7 +850,7 @@ expand_mode = 1
 layout_mode = 0
 offset_left = 616.0
 offset_top = 29.0
-offset_right = 933.02356
+offset_right = 933.02496
 offset_bottom = 310.00415
 texture = ExtResource("10_0t7he")
 expand_mode = 1
@@ -881,7 +881,7 @@ material = SubResource("ShaderMaterial_bliiw")
 layout_mode = 0
 offset_left = 845.0
 offset_top = 123.0
-offset_right = 1070.0006
+offset_right = 1070.0012
 offset_bottom = 365.0
 texture = ExtResource("6_3nmki")
 

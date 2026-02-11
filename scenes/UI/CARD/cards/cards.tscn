@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://611q2ndof75l"]
 
-[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/card/cards/cards.gd" id="1_k6wyi"]
+[ext_resource type="Script" uid="uid://dwhrc84ucrvf4" path="res://scenes/UI/CARD/cards/cards.gd" id="1_k6wyi"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="1_xchjj"]
-[ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/card/cards/mask_light.gdshader" id="2_52jiq"]
+[ext_resource type="Shader" uid="uid://3i34fa264jpd" path="res://scenes/UI/CARD/cards/mask_light.gdshader" id="2_52jiq"]
 [ext_resource type="Texture2D" uid="uid://koppygudh2cl" path="res://assets/textures/card_bottom_picture/0.png" id="3_52jiq"]
+[ext_resource type="FontFile" uid="uid://bc2k2ky0qy14e" path="res://assets/fonts/秋空黑體-M-Regular.otf" id="4_6ehab"]
 
 [sub_resource type="Gradient" id="Gradient_dgddq"]
 interpolation_mode = 2
@@ -51,6 +52,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="cardFace" unique_id=1426330280]
+visible = false
 show_behind_parent = true
 material = SubResource("ShaderMaterial_e0x7j")
 layout_mode = 1
@@ -81,11 +83,12 @@ stretch_mode = 5
 [node name="cost" type="Label" parent="cardFace" unique_id=237180580]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 0
-offset_left = -2.0
+offset_left = -6.666667
+offset_top = -17.333334
 offset_right = 28.0
-offset_bottom = 34.0
+offset_bottom = 42.0
 theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 34
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -101,7 +104,8 @@ offset_top = 5.0
 offset_right = 59.0
 offset_bottom = 33.0
 grow_horizontal = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_6ehab")
 theme_override_font_sizes/font_size = 20
 text = "GO DOT"
 horizontal_alignment = 1
@@ -138,7 +142,7 @@ grow_horizontal = 0
 texture = ExtResource("1_xchjj")
 expand_mode = 1
 
-[node name="description" type="Label" parent="cardFace" unique_id=1225474142]
+[node name="description" type="RichTextLabel" parent="cardFace" unique_id=544678759]
 custom_minimum_size = Vector2(120, 75)
 layout_mode = 1
 anchors_preset = 7
@@ -146,18 +150,15 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -60.0
+offset_left = -69.333336
 offset_top = -102.0
-offset_right = 60.0
-offset_bottom = -27.0
+offset_right = 69.33334
+offset_bottom = -16.666656
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 14
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 text = "炒鸡强力的牌"
 horizontal_alignment = 1
-autowrap_mode = 3
 
 [node name="Button" type="Button" parent="." unique_id=1338019687]
 layout_mode = 1
