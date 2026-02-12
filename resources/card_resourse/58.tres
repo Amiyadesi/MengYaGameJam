@@ -1,20 +1,16 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/card_picture/58.png" id="1_card_image"]
+[ext_resource type="Texture2D" uid="uid://dkje6qr180b83" path="res://assets/textures/card_picture/58.png" id="1_card_image"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" path="res://resources/card_effect/58.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://bqhe1u8pvggqg" path="res://resources/card_effect/58.gd" id="3_effect"]
 
 [resource]
 script = ExtResource("1_owrbs")
 id = 58
 name = "帝王之征"
-cost = 0
 image = ExtResource("1_card_image")
-limit = 0
-description = "敌人回血10点，参与分数结算"
+description = "敌人回血6点，参与分数结算"
 attribute_type = 4
 quality = 3
-is_consume = false
 effect_script = ExtResource("3_effect")
-        metadata/_custom_type_script = "uid://06fc3tr82g3l"
-        
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

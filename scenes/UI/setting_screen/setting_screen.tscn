@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://di3wsqumh2v5g"]
 
 [ext_resource type="Script" uid="uid://dmi3xkp4wvnbq" path="res://scenes/UI/setting_screen/setting.gd" id="2_66e23"]
+[ext_resource type="PackedScene" uid="uid://ebnppf2p4kgg" path="res://scenes/UI/organ/Transition/TransitionScene.tscn" id="2_dsexh"]
 [ext_resource type="Shader" uid="uid://bc5kimb8pccw1" path="res://resources/shader/dissolve.gdshader" id="3_dsexh"]
 [ext_resource type="PackedScene" uid="uid://cb6axu6gfb0n" path="res://scenes/UI/setting_screen/volume_slider.tscn" id="4_66e23"]
 [ext_resource type="Texture2D" uid="uid://cqak5qywhs2e1" path="res://assets/textures/dissolve_tex/7.png" id="4_dsexh"]
@@ -317,6 +318,7 @@ grow_vertical = 2
 script = ExtResource("2_66e23")
 ellipse_width = 700.0
 ellipse_height = 600.0
+TransitionScene = ExtResource("2_dsexh")
 
 [node name="TextureRect" type="TextureRect" parent="Setting" unique_id=1764692725]
 modulate = Color(1, 1, 1, 0)

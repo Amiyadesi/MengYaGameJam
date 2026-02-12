@@ -3,7 +3,7 @@ class_name ChoseScreen
 
 signal chosen_event(resource: GameResource)
 
-@export_enum("弃牌","选牌","选buff") var state:String = "选buff"
+@export_enum("选牌","选buff") var state:String = "选buff"
 
 @onready var display_card: DisplayCard = %DisplayCard
 @onready var display_card_2: DisplayCard = %DisplayCard2

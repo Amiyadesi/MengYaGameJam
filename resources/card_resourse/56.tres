@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/card_picture/56.png" id="1_card_image"]
+[ext_resource type="Texture2D" uid="uid://cs61w10mwuy7w" path="res://assets/textures/card_picture/56.png" id="1_card_image"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" path="res://resources/card_effect/56.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://urv7appk2uct" path="res://resources/card_effect/56.gd" id="3_effect"]
 
 [resource]
 script = ExtResource("1_owrbs")
@@ -11,10 +11,9 @@ name = "可以称帝啦"
 cost = 2
 image = ExtResource("1_card_image")
 limit = 1
-description = "玩家获得1层力量，怒火效果，1层淬毒，割伤效果，减1层自己身上的dot层数，摸3张牌，加3行动点"
+description = "玩家获得2层力量，怒火效果，1层淬毒，割伤效果，减1层自己身上的dot层数，摸3张牌，加3行动点"
 attribute_type = 4
 quality = 2
 is_consume = true
 effect_script = ExtResource("3_effect")
-        metadata/_custom_type_script = "uid://06fc3tr82g3l"
-        
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

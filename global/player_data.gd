@@ -36,5 +36,9 @@ var shield: int = 0:
 
 var is_drag:bool
 
+var battle_enter_count: int = 0:
+	set(v):
+		battle_enter_count = max(0, v)
+
 func _ready() -> void:
 	card_pile=[2,2,10,10,10,10,11,11,11,22,22,22,22,22,23,34,34,34,34,50,50]

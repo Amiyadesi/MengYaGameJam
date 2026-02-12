@@ -1155,8 +1155,10 @@ visible = false
 libraries/ = SubResource("AnimationLibrary_1sqo7")
 
 [node name="BgmStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=386124624]
+bus = &"Music"
 
 [node name="SfxStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=280267608]
+bus = &"SFX"
 
 [editable path="ChoseScreen/Control/DisplayCard"]
 [editable path="ChoseScreen/Control/DisplayCard2"]

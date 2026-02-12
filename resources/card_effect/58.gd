@@ -2,7 +2,7 @@ extends CardEffect
 
 
 func trigger(_user:PlayerBattle,_target:CharacterBattle):
-	_target.health += 10
+	_target.health += 6
 	var manager = _user.get_tree().get_first_node_in_group("CardGameManager") as CardGameManager
 	if manager:
-		manager.apply_score(10)
+		manager.apply_score(6)

@@ -1,4 +1,5 @@
 extends Button
+class_name ShaderButton
 
 const ButtonShader := preload("uid://b3o26w6ijhf1i")
 
@@ -37,8 +38,7 @@ func _ready():
 	text_label.position.x = (size.x/2. - text_label.size.x/2.)
 
 func _process(_delta):
-	if text_label.text != text && text != "":
-		text_label.text = text
+
 	if !disabled:
 		var local_mouse = (get_global_transform().affine_inverse() * get_global_mouse_position()) / size  # 转换鼠标位置到局部坐标
 		if _is_mouse_over: _center2 = local_mouse; material.set("shader_parameter/center2", _center2)  # 鼠标悬停时更新悬停中心点
@@ -84,6 +84,8 @@ func _get_all_children(node: Node) -> Array:
 	for child in node.get_children(): children.append(child); children.append_array(_get_all_children(child))  # 递归获取所有子节点
 	return children  # 返回子节点数组
 
+func change_text(tex: String) -> void:
+	text_label.text = tex
 
 func _on_label_resized() -> void:
 	if text_label != null:

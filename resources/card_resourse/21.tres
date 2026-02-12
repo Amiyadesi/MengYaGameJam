@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/card_picture/21.png" id="1_card_image"]
+[ext_resource type="Texture2D" uid="uid://tx2o4k7ksdx3" path="res://assets/textures/card_picture/21.png" id="1_card_image"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" path="res://resources/card_effect/21.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://21b03de8opqx" path="res://resources/card_effect/21.gd" id="3_effect"]
 
 [resource]
 script = ExtResource("1_owrbs")
@@ -11,10 +11,8 @@ name = "还有谁做到"
 cost = 1
 image = ExtResource("1_card_image")
 limit = 1
-description = "dot基础伤加2，抽1张牌"
+description = "dot基础伤加3，抽1张牌"
 attribute_type = 2
 quality = 0
-is_consume = false
 effect_script = ExtResource("3_effect")
-        metadata/_custom_type_script = "uid://06fc3tr82g3l"
-        
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

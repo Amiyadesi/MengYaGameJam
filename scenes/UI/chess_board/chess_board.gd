@@ -7,9 +7,9 @@ const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.ts
 
 @onready var line_manager: LineManager = $LineManager
 @onready var chosen_texture: TextureRect = $ChosenTexture
-@onready var card_button: Button = $CanvasLayer/CardButton
 @onready var player_polygon: Polygon2D = $PlayerPolygon
 @onready var enemy_polygon: Polygon2D = $EnemyPolygon
+@onready var card_button: Button = %CardButton
 
 
 const could_place_range:int = 2
@@ -46,7 +46,27 @@ func _ready() -> void:
 	init_broad()
 	init_chess()
 	placement_confirmed.connect(handle_play_pieces)
+	win.connect(on_win)
+	lose.connect(on_lose)
 	SaveManager.load_game()
+
+func on_lose() -> void:
+	$WinLabel.text = "你输了"
+	$WinLabel.show()
+	SaveManager.delete_save()
+	await get_tree().create_timer(1).timeout
+	var transition :Transition = TransitionScene.instantiate()
+	transition.next_scene_path = "res://scenes/UI/start_menu/Menu.tscn"
+	add_child(transition)
+	
+func on_win() -> void:
+	$WinLabel.text = "你赢了"
+	$WinLabel.show()
+	SaveManager.delete_save()
+	await get_tree().create_timer(1).timeout
+	var transition :Transition = TransitionScene.instantiate()
+	transition.next_scene_path = "res://scenes/UI/start_menu/Menu.tscn"
+	add_child(transition)
 
 func start_card_game() -> void:
 	SaveManager.save_game()
@@ -111,7 +131,7 @@ func handle_play_pieces(grid_pos: Vector2i):
 					chess_board[row][column] = 1
 					print("完成下子")
 					update_area_polygons()
-
+					queue_redraw()
 			else:
 				print("点不足")
 
@@ -123,6 +143,7 @@ func handle_play_pieces(grid_pos: Vector2i):
 					chess_board[row][column] = 1
 					print("完成下子")
 					update_area_polygons()
+					queue_redraw()
 
 			else:
 				print("点不足")
@@ -319,7 +340,7 @@ func polygon_area(poly: Array[Vector2]) -> float:
 
 func enemy_action(count: int):
 	if count <= 0: return
-	var places:Array[Vector2] = []
+	var places:Array[Vector2i] = []
 	if count >= 2:
 		places = get_places_enemy_could_use(true)
 	else:
@@ -332,19 +353,21 @@ func enemy_action(count: int):
 	elif chess_board[place.x][place.y] == 1:
 		count -= 2
 	chess_board[place.x][place.y] = -1
+	queue_redraw()
 	update_area_polygons()
 	check_win_or_lose()
+	
 	await get_tree().create_timer(.5).timeout
 	enemy_action(count)
 
 
-func get_places_enemy_could_use(could_coverage:bool) -> Array[Vector2]:
+func get_places_enemy_could_use(could_coverage:bool) -> Array[Vector2i]:
 	# 1. 预计算空位置列表，只计算一次
-	var places: Array[Vector2] = []
+	var places: Array[Vector2i] = []
 	for i in range(use_size):
 		for j in range(use_size):
 			if chess_board[i][j] == 0 or (could_coverage and chess_board[i][j] == 1):
-				places.append(Vector2(i, j))
+				places.append(Vector2i(i, j))
 				
 
 	
@@ -356,7 +379,7 @@ func get_places_enemy_could_use(could_coverage:bool) -> Array[Vector2]:
 	# 2. 预计算基准值，避免循环内重复计算
 	var base_area = handle_area(false)
 	var max_incremental: float = 0
-	var use_places: Array[Vector2] = []
+	var use_places: Array[Vector2i] = []
 	
 	# 3. 复用数组，避免频繁创建销毁
 	var temp_enemy_array = enemy_pieces.duplicate()
@@ -446,6 +469,50 @@ func apply_save_payload(data: Dictionary) -> void:
 	line_manager.init_draw_board()
 	init_chess()
 	update_area_polygons()
+	queue_redraw()
+	enemyAction.emit(use_step_count)
+
+func _draw() -> void:
+	if chess_board.is_empty():
+		return
+	
+	var half_block = block_size / 2.0
+	var piece_size = half_block
+	var border_width = 2.0
+	
+	var player_color = SaveManager.current_setting.get("PlayerColor", Color.YELLOW)
+	var enemy_color = SaveManager.current_setting.get("EnemyColor", Color.BLACK)
+	
+	for i in range(use_size):
+		for j in range(use_size):
+			if chess_board[i][j] == 0:
+				continue
+			
+			# 计算格子中心位置
+			var grid_center = line_manager.position + Vector2(
+				j * block_size,
+				i * block_size
+			)
+			
+			# 计算正方形的左上角位置
+			var rect_pos = grid_center - Vector2(piece_size * 0.5, piece_size * 0.5)
+			var rect_size = Vector2(piece_size, piece_size)
+			
+			if chess_board[i][j] == 1:  # 玩家
+				# 绘制白色外边框
+				draw_rect(Rect2(rect_pos - Vector2(border_width, border_width), 
+					rect_size + Vector2(border_width * 2, border_width * 2)), 
+					Color.WHITE, false, border_width)
+				# 绘制玩家颜色内部
+				draw_rect(Rect2(rect_pos, rect_size), player_color, true)
+				
+			elif chess_board[i][j] == -1:  # 敌人
+				# 绘制黑色外边框
+				draw_rect(Rect2(rect_pos - Vector2(border_width, border_width), 
+					rect_size + Vector2(border_width * 2, border_width * 2)), 
+					Color.BLACK, false, border_width)
+				# 绘制敌人颜色内部
+				draw_rect(Rect2(rect_pos, rect_size), enemy_color, true)
 
 
 func apply_polygon_from_hull(polygon: Polygon2D, hull: Array[Vector2]) -> void:

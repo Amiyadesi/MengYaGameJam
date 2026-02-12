@@ -2,7 +2,7 @@ extends CardEffect
 
 
 func trigger(_user:PlayerBattle,_target:CharacterBattle):
-	_user.Strength += 1
+	_user.Strength += 2
 	_user.rage = true
 	_user.poison_tempering += 1
 	_user.cut = true

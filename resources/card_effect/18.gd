@@ -7,3 +7,4 @@ func trigger(_user:PlayerBattle,_target:CharacterBattle):
 		_user.line_attack(enemy,10)
 
 	_user.health += 8
+	PlayerData.point += 8

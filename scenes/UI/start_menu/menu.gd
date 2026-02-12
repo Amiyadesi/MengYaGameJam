@@ -15,8 +15,9 @@ var setting_screen:CanvasLayer
 func _ready() -> void:
 	start.pressed.connect(func():
 		GuiTransitions.go_to("Empty")
+		SaveManager.delete_save()
 		var transition :Transition = TransitionScene.instantiate()
-		transition.next_scene_path = "res://scenes/UI/battle/Battle.tscn"
+		transition.next_scene_path = "res://scenes/UI/chess_board/chess_board.tscn"
 		add_child(transition)
 		var tween = create_tween()
 		tween.tween_property(audio_stream_player,"volume_linear",0,.5)

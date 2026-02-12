@@ -1,20 +1,18 @@
 [gd_resource type="Resource" script_class="CardResource" format=3 uid="uid://d2xxl773780h8"]
 
-[ext_resource type="Texture2D" path="res://assets/textures/card_picture/46.png" id="1_card_image"]
+[ext_resource type="Texture2D" uid="uid://blnswypqk7wtw" path="res://assets/textures/card_picture/46.png" id="1_card_image"]
 [ext_resource type="Script" uid="uid://06fc3tr82g3l" path="res://resources/card_resource.gd" id="1_owrbs"]
-[ext_resource type="Script" path="res://resources/card_effect/46.gd" id="3_effect"]
+[ext_resource type="Script" uid="uid://2ddxgde4o7ic" path="res://resources/card_effect/46.gd" id="3_effect"]
 
 [resource]
 script = ExtResource("1_owrbs")
 id = 46
 name = "祭天"
-cost = 2
+cost = 1
 image = ExtResource("1_card_image")
 limit = 1
 description = "上限加30%"
 attribute_type = 3
 quality = 3
-is_consume = false
 effect_script = ExtResource("3_effect")
-        metadata/_custom_type_script = "uid://06fc3tr82g3l"
-        
+metadata/_custom_type_script = "uid://06fc3tr82g3l"

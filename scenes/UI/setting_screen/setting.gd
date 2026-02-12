@@ -1,7 +1,6 @@
 extends Control
 
 
-const TransitionScene := preload("res://scenes/UI/organ/Transition/TransitionScene.tscn")
 
 @onready var player_color_picker: ColorPickerButton = %PlayerColorPicker
 @onready var enemy_color_picker: ColorPickerButton = %EnemyColorPicker
@@ -11,7 +10,7 @@ const TransitionScene := preload("res://scenes/UI/organ/Transition/TransitionSce
 @onready var center_point: Control = $CenterPoint
 @onready var back_menu: Button = %BackMenu
 @onready var return_button: Button = %ReturnButton
-@onready var difficult_button: Button = %DifficultButton
+@onready var difficult_button: ShaderButton = %DifficultButton
 
 
 var is_in_menu:bool
@@ -21,6 +20,8 @@ var is_in_menu:bool
 @export var ellipse_height: float = 150.0  # 椭圆高度（垂直半径）
 @export var orbit_speed: float = 0.5  # 旋转速度（弧度/秒）
 @export var clockwise: bool = false  # true为顺时针，false为逆时针
+@export_group("其他依赖")
+@export var TransitionScene:PackedScene
 
 var _angle_rect_2: float = 0.0  # texture_rect_2 的当前角度
 var _angle_rect_3: float = PI  # texture_rect_3 的当前角度（初始在对面）
@@ -45,19 +46,20 @@ func _ready() -> void:
 		SaveManager.setting_change.emit()
 	)
 	back_menu.pressed.connect(func():
-		exit()
 		var transition :Transition= TransitionScene.instantiate()
 		transition.next_scene_path = "res://scenes/UI/start_menu/Menu.tscn"
 		add_child(transition)
 		)
+	if SaveManager.current_setting.get("IsDifficult",false):
+		difficult_button.change_text("困难模式")
 	difficult_button.pressed.connect(func():
 		if SaveManager.current_setting.get("IsDifficult",false):
-			difficult_button.text = "困难模式"
-			SaveManager.current_setting.set("IsDifficult",true)
+			difficult_button.change_text("简单模式")
+			SaveManager.current_setting.set("IsDifficult",false)
 			SaveManager.save_settings()
 		else:
-			difficult_button.text = "简单模式"
-			SaveManager.current_setting.set("IsDifficult",false)
+			difficult_button.change_text("困难模式")
+			SaveManager.current_setting.set("IsDifficult",true)
 			SaveManager.save_settings()
 		)
 

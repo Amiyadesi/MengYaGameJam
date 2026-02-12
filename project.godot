@@ -56,6 +56,10 @@ PlayerBattle=""
 CardGameManager=""
 card=""
 
+[gui]
+
+theme/custom_font="uid://bc2k2ky0qy14e"
+
 [gui_transitions]
 
 config/default/auto_start=true

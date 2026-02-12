@@ -22,13 +22,6 @@ var not_emit:bool = true
 
 
 
-
-
-
-
-
-
-
 func rand_shader_fade(number: int = -1) -> void:
 	animation_player.play("ShaderFade")
 	await animation_player.animation_finished
@@ -55,12 +48,12 @@ func _process(delta: float) -> void:
 		var next_scene = ResourceLoader.load_threaded_get(next_scene_path)
 		if animation_player.is_playing():
 			await animation_player.animation_finished
-		if is_stage_transition && not_emit:
-			not_emit = false
-			transition_end.emit(next_scene)
 			set_process(false)
-			animation_player.play_backwards("ShaderFade")
-			await animation_player.animation_finished
-			queue_free()
-			return
-		get_tree().change_scene_to_packed(next_scene)
+			if is_stage_transition && not_emit:
+				not_emit = false
+				transition_end.emit(next_scene)
+				animation_player.play_backwards("ShaderFade")
+				await animation_player.animation_finished
+				queue_free()
+				return
+			get_tree().change_scene_to_packed(next_scene)

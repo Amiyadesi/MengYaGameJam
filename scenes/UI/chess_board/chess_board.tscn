@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://cmiy5jcmwp1r4" path="res://scenes/UI/chess_board/zoom_and_move_camera.gd" id="6_176vq"]
 [ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="8_gn4i5"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="9_176vq"]
+[ext_resource type="AudioStream" uid="uid://uwbst3p7j4yx" path="res://assets/music/battle.wav" id="11_tlgy2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hh3ov"]
 shader = ExtResource("1_dcu48")
@@ -26,6 +27,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_avybe")
+metadata/_edit_vertical_guides_ = [1002.0]
+metadata/_edit_horizontal_guides_ = [1000.0]
 
 [node name="ChessBoardSaveable" type="Node" parent="." unique_id=1646264761]
 script = ExtResource("2_zz2sp")
@@ -46,7 +49,6 @@ texture = ExtResource("2_8c187")
 
 [node name="LineManager" type="Node2D" parent="." unique_id=1855599565]
 script = ExtResource("3_wgxbk")
-line_num = 25
 
 [node name="AnimatedLine" type="Line2D" parent="LineManager" unique_id=145483459]
 texture_repeat = 2
@@ -58,8 +60,8 @@ texture_mode = 1
 script = ExtResource("5_gn4i5")
 
 [node name="ZoomAndMoveCamera" type="Camera2D" parent="." unique_id=1250979500]
-limit_right = 1000
-limit_bottom = 1000
+limit_right = 1020
+limit_bottom = 1020
 script = ExtResource("6_176vq")
 
 [node name="ChosenTexture" type="TextureRect" parent="." unique_id=967585427]
@@ -73,15 +75,16 @@ expand_mode = 1
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=805748727]
 
 [node name="CardButton" parent="CanvasLayer" unique_id=1318297190 instance=ExtResource("9_176vq")]
+unique_name_in_owner = true
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -215.0
-offset_top = -84.0
-offset_right = -3.0
-offset_bottom = -6.0
+offset_left = -212.0
+offset_top = -83.0
+offset_right = 0.0
+offset_bottom = 0.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 51
@@ -91,3 +94,26 @@ text = "开始牌局"
 z_index = 1
 
 [node name="EnemyPolygon" type="Polygon2D" parent="." unique_id=520899781]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1288530105]
+stream = ExtResource("11_tlgy2")
+bus = &"Music"
+
+[node name="WinLabel" type="Label" parent="." unique_id=33670030]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -345.0
+offset_top = -167.0
+offset_right = 345.0
+offset_bottom = 167.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 230
+text = "你赢了"

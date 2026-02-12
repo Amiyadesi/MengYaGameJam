@@ -48,6 +48,9 @@ func _ready() -> void:
 
 	init_Player("0")
 	init_random_enemy_group()
+	
+	# 记录进入战局次数
+	PlayerData.battle_enter_count += 1
 
 	score = 0
 	turn_count = 0
@@ -60,9 +63,13 @@ func _ready() -> void:
 
 func init_random_enemy_group() -> void:
 	EnemyGroup.clear()
-	var enemy_count = randi_range(1, 3)
 	var enemy_resource = ResourceManager.get_rand_enemy_resource()
 	enemy_resource_chosen.emit(enemy_resource)
+	
+	# 根据怪物难度和进入次数计算出怪数量
+	var base_count = _get_base_enemy_count(enemy_resource.id)
+	var enemy_count = _calculate_enemy_count(base_count)
+	
 	for i in range(enemy_count):
 		var new_enemy = preload("res://scenes/Node2d/character_in_battle/enemy/enemy.tscn").instantiate() as EnemyBattle
 		new_enemy.resource = enemy_resource
@@ -73,6 +80,26 @@ func init_random_enemy_group() -> void:
 	var positions = calculate_enemy_positions_on_line(enemy_count, enemy_spawn_line)
 	for i in range(enemy_count):
 		EnemyGroup[i].global_position = positions[i]
+
+
+# 根据怪物ID获取基础出怪数
+func _get_base_enemy_count(enemy_id: int) -> int:
+	# ID为2,3,5的怪物最多出2只，其他最多3只
+	var difficult_ids = [2, 3, 5]
+	if enemy_id in difficult_ids:
+		return randi_range(1,2)
+	else:
+		return randi_range(1,3)
+
+
+# 根据进入次数计算最终出怪数（第一次和第二次进入时减少一只）
+func _calculate_enemy_count(base_count: int) -> int:
+	var count = base_count
+	# 第1次进入（battle_enter_count=0）和第2次进入（battle_enter_count=1）时减少一只
+	if PlayerData.battle_enter_count < 2:
+		count -= 1
+	# 保底一只
+	return max(1, count)
 	
 
 
