@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://dbddnt1v4c34g" path="res://assets/textures/card_bottom_picture/buff_picture.png" id="18_71b01"]
 [ext_resource type="Script" uid="uid://bjlc7ha4wkgws" path="res://scenes/UI/battle/preview_monster.gd" id="18_ukaig"]
 [ext_resource type="Texture2D" uid="uid://c01msrws6olh3" path="res://assets/textures/enemy/girl.png" id="19_71b01"]
+[ext_resource type="Script" uid="uid://cxagkivud7l22" path="res://scenes/UI/battle/drop_card.gd" id="21_r8l2q"]
 
 [sub_resource type="Gradient" id="Gradient_r8l2q"]
 interpolation_color_space = 1
@@ -471,6 +472,8 @@ _data = {
 &"in_battle": SubResource("Animation_hs3jp")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8l2q"]
+
 [node name="BattleManager" type="Control" unique_id=286124714]
 layout_mode = 3
 anchors_preset = 15
@@ -480,6 +483,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_hs3jp")
+shop_appear_posibility = 0.35
 
 [node name="PreviewMonster" type="CanvasLayer" parent="." unique_id=634228937 node_paths=PackedStringArray("battle")]
 visible = false
@@ -583,6 +587,91 @@ fit_content = true
 scroll_active = false
 vertical_alignment = 1
 
+[node name="PanelContainer3" type="PanelContainer" parent="PreviewMonster" unique_id=209036230]
+visible = false
+offset_left = 1068.0
+offset_top = 73.0
+offset_right = 1388.0
+offset_bottom = 473.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j1unr")
+
+[node name="Monster2Texture" type="TextureRect" parent="PreviewMonster/PanelContainer3" unique_id=1717690359]
+layout_mode = 2
+texture = ExtResource("19_71b01")
+expand_mode = 1
+
+[node name="PanelContainer4" type="PanelContainer" parent="PreviewMonster" unique_id=939370456]
+visible = false
+offset_left = 1064.0
+offset_top = 516.0
+offset_right = 1779.0
+offset_bottom = 916.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j1unr")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PreviewMonster/PanelContainer4" unique_id=396708980]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PreviewMonster/PanelContainer4/ScrollContainer" unique_id=1119348649]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Name2Label" type="RichTextLabel" parent="PreviewMonster/PanelContainer4/ScrollContainer/VBoxContainer" unique_id=1785518085]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Name:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Health2Label" type="RichTextLabel" parent="PreviewMonster/PanelContainer4/ScrollContainer/VBoxContainer" unique_id=1637358538]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Health:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Atk2Label" type="RichTextLabel" parent="PreviewMonster/PanelContainer4/ScrollContainer/VBoxContainer" unique_id=1289461433]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Attack:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Defend2Label" type="RichTextLabel" parent="PreviewMonster/PanelContainer4/ScrollContainer/VBoxContainer" unique_id=2008977750]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Defend:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="Skill2Label" type="RichTextLabel" parent="PreviewMonster/PanelContainer4/ScrollContainer/VBoxContainer" unique_id=1698049640]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "[font_size=40]Skill:[/font_size]"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
 [node name="ReturnButton" parent="PreviewMonster" unique_id=1291083797 instance=ExtResource("4_6c35x")]
 anchors_preset = 7
 anchor_top = 1.0
@@ -594,6 +683,7 @@ offset_bottom = -27.0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 65
 text = "返回"
+h_expend = 0.0
 
 [node name="BG" type="Control" parent="." unique_id=2113820903]
 layout_mode = 1
@@ -1160,6 +1250,55 @@ bus = &"Music"
 [node name="SfxStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=280267608]
 bus = &"SFX"
 
+[node name="DropCard" type="CanvasLayer" parent="." unique_id=19753825]
+visible = false
+script = ExtResource("21_r8l2q")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="DropCard" unique_id=960689911]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r8l2q")
+
+[node name="GridContainer" type="GridContainer" parent="DropCard/ScrollContainer" unique_id=1667113548]
+custom_minimum_size = Vector2(1347.65, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_constants/h_separation = 138
+theme_override_constants/v_separation = 60
+columns = 5
+
+[node name="DisplayCard" parent="DropCard/ScrollContainer/GridContainer" unique_id=1535056934 instance=ExtResource("13_2t1a0")]
+layout_mode = 2
+
+[node name="ColorRect" parent="DropCard/ScrollContainer/GridContainer/DisplayCard/cardFace" parent_id_path=PackedInt32Array(1535056934, 2093786420) index="0" unique_id=1491087241]
+offset_left = -4.0
+offset_top = -5.999998
+offset_right = -4.0
+offset_bottom = -6.0
+
+[node name="cost" parent="DropCard/ScrollContainer/GridContainer/DisplayCard/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1535056934, 181012089) index="0" unique_id=1856674927]
+theme_override_font_sizes/font_size = 20
+
+[node name="name" parent="DropCard/ScrollContainer/GridContainer/DisplayCard/cardFace/VBoxContainer/HBoxContainer" parent_id_path=PackedInt32Array(1535056934, 181012089) index="1" unique_id=1247688997]
+theme_override_font_sizes/font_size = 20
+
+[node name="description" parent="DropCard/ScrollContainer/GridContainer/DisplayCard/cardFace/VBoxContainer" parent_id_path=PackedInt32Array(1535056934, 1742225480) index="3" unique_id=1767782660]
+theme_override_font_sizes/normal_font_size = 25
+
+[node name="LeftLable" type="Label" parent="DropCard" unique_id=2131348220]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -264.0
+offset_bottom = 73.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 76
+text = "还需弃牌数:"
+
 [editable path="ChoseScreen/Control/DisplayCard"]
 [editable path="ChoseScreen/Control/DisplayCard2"]
 [editable path="ChoseScreen/Control/DisplayCard3"]
+[editable path="DropCard/ScrollContainer/GridContainer/DisplayCard"]

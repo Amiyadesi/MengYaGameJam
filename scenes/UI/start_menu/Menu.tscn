@@ -1062,7 +1062,8 @@ theme_override_font_sizes/bold_italics_font_size = 50
 theme_override_font_sizes/italics_font_size = 50
 theme_override_font_sizes/mono_font_size = 50
 bbcode_enabled = true
-text = "[font_size=80]程序:[/font_size]Amiya_desi&神之LZ [font_size=80]策划:[/font_size]kazeyo  [font_size=80]美术:[/font_size]小郑6e [font_size=80]测试:[/font_size]owo"
+text = "[font_size=80]程序:[/font_size]Amiya_desi&神之LZ [font_size=80]策划:[/font_size]kazeyo  [font_size=80]美术:[/font_size]小郑6e [font_size=80]测试:[/font_size]owo
+[font_size=80]1/8策划[/font_size]神之LZ"
 horizontal_alignment = 1
 
 [node name="ReturnButton" parent="Thanks" unique_id=836209350 instance=ExtResource("2_53qya")]

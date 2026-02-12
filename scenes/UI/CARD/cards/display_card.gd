@@ -29,8 +29,9 @@ func _ready() -> void:
 	
 func ban_input() -> void:
 	can_input = false
-	mouse_entered.disconnect(_on_mouse_entered)
-	mouse_exited.disconnect(_on_mouse_exited)
+	if mouse_entered.is_connected(_on_mouse_entered) && mouse_exited.is_connected(_on_mouse_exited):
+		mouse_entered.disconnect(_on_mouse_entered)
+		mouse_exited.disconnect(_on_mouse_exited)
 	var tween = create_tween()
 	tween.tween_property(self,"modulate:a",.5,.3)
 

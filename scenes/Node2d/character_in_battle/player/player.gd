@@ -42,8 +42,8 @@ func on_health_be_set(v:int) -> void:
 	point_change.emit(v)
 
 func init_player() -> void:
-	max_health = PlayerData.point
-	health = PlayerData.point
+	max_health = PlayerData.point * 8
+	health = PlayerData.point * 8
 	
 	max_expenses = PlayerData.max_expenses
 	expenses = PlayerData.expenses

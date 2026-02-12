@@ -63,43 +63,96 @@ func _ready() -> void:
 
 func init_random_enemy_group() -> void:
 	EnemyGroup.clear()
-	var enemy_resource = ResourceManager.get_rand_enemy_resource()
-	enemy_resource_chosen.emit(enemy_resource)
 	
-	# 根据怪物难度和进入次数计算出怪数量
-	var base_count = _get_base_enemy_count(enemy_resource.id)
-	var enemy_count = _calculate_enemy_count(base_count)
+	# 计算目标难度系数 = 对局次数
+	var target_coef = PlayerData.battle_enter_count
 	
-	for i in range(enemy_count):
+	# 生成怪物资源列表
+	var enemy_resources = _generate_enemy_list(target_coef)
+	
+	# 按ID分组，为每一种怪物发送一次信号
+	var enemies_by_id = {}
+	for resource in enemy_resources:
+		if not enemies_by_id.has(resource.id):
+			enemies_by_id[resource.id] = true
+			enemy_resource_chosen.emit(resource)
+	
+	# 创建怪物实例
+	for resource in enemy_resources:
 		var new_enemy = preload("res://scenes/Node2d/character_in_battle/enemy/enemy.tscn").instantiate() as EnemyBattle
-		new_enemy.resource = enemy_resource
+		new_enemy.resource = resource
 		add_child(new_enemy)
 		EnemyGroup.append(new_enemy)
 		new_enemy.lose_blood.connect(handle_score)
 
-	var positions = calculate_enemy_positions_on_line(enemy_count, enemy_spawn_line)
-	for i in range(enemy_count):
+	var positions = calculate_enemy_positions_on_line(EnemyGroup.size(), enemy_spawn_line)
+	for i in range(EnemyGroup.size()):
 		EnemyGroup[i].global_position = positions[i]
 
 
-# 根据怪物ID获取基础出怪数
-func _get_base_enemy_count(enemy_id: int) -> int:
-	# ID为2,3,5的怪物最多出2只，其他最多3只
-	var difficult_ids = [2, 3, 5]
-	if enemy_id in difficult_ids:
-		return randi_range(1,2)
-	else:
-		return randi_range(1,3)
-
-
-# 根据进入次数计算最终出怪数（第一次和第二次进入时减少一只）
-func _calculate_enemy_count(base_count: int) -> int:
-	var count = base_count
-	# 第1次进入（battle_enter_count=0）和第2次进入（battle_enter_count=1）时减少一只
-	if PlayerData.battle_enter_count < 2:
-		count -= 1
-	# 保底一只
-	return max(1, count)
+# 根据难度系数生成怪物组合
+# T1(ID:3,6) coef=4, T2(ID:4,5) coef=2, T3(ID:1,2) coef=1
+# 怪物最多3只，种类最多2种
+func _generate_enemy_list(target_coef: int) -> Array:
+	var selected_enemies = []
+	var selected_types = {}  # 记录已选择的怪物类型
+	var current_coef = 0
+	
+	var t1_ids = [3, 6]
+	var t2_ids = [4, 5]
+	var t3_ids = [1, 2]
+	
+	# 贪心策略：优先选择高难度怪物来达到目标系数
+	# T1: 难度系数4
+	while current_coef + 4 <= target_coef and selected_enemies.size() < 3:
+		if selected_types.size() < 2 or 1 in selected_types:
+			var id = t1_ids[randi() % t1_ids.size()]
+			var resource = ResourceManager.get_enemy_resource_by_id(id)
+			if resource:
+				selected_enemies.append(resource)
+				selected_types[1] = true
+				current_coef += 4
+			else:
+				break
+		else:
+			break
+	
+	# T2: 难度系数2
+	while current_coef + 2 <= target_coef and selected_enemies.size() < 3:
+		if selected_types.size() < 2 or 2 in selected_types:
+			var id = t2_ids[randi() % t2_ids.size()]
+			var resource = ResourceManager.get_enemy_resource_by_id(id)
+			if resource:
+				selected_enemies.append(resource)
+				selected_types[2] = true
+				current_coef += 2
+			else:
+				break
+		else:
+			break
+	
+	# T3: 难度系数1
+	while current_coef + 1 <= target_coef and selected_enemies.size() < 3:
+		if selected_types.size() < 2 or 3 in selected_types:
+			var id = t3_ids[randi() % t3_ids.size()]
+			var resource = ResourceManager.get_enemy_resource_by_id(id)
+			if resource:
+				selected_enemies.append(resource)
+				selected_types[3] = true
+				current_coef += 1
+			else:
+				break
+		else:
+			break
+	
+	# 保底：至少生成1只怪物
+	if selected_enemies.is_empty():
+		var id = t3_ids[randi() % t3_ids.size()]
+		var resource = ResourceManager.get_enemy_resource_by_id(id)
+		if resource:
+			selected_enemies.append(resource)
+	
+	return selected_enemies
 	
 
 
@@ -125,7 +178,7 @@ func on_card_game_finish():#连接cardgamefinish信号
 	score *= score_multiplier
 	if BuffData.BuffArray["zhendeikongzhi"]:
 		score *= 2
-	PlayerData.point += score
+	PlayerData.point += score/8
 	
 		
 	

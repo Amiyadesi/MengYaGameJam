@@ -13,6 +13,7 @@ const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.ts
 @onready var preview_button: Button = %PreviewButton
 @onready var preview_monster: CanvasLayer = $PreviewMonster
 @onready var bgm_stream_player: AudioStreamPlayer = $BgmStreamPlayer
+@onready var drop_card: CanvasLayer = $DropCard
 
 var setting_screen: CanvasLayer
 
@@ -49,6 +50,9 @@ func on_card_game_finish() -> void:
 		bgm_stream_player.play()
 		shop.visibility_changed.connect(get_tree().reload_current_scene)
 		await shop.tree_exited
+	if PlayerData.card_pile.size() > 30:
+		drop_card.enter()
+		await drop_card.tree_exited
 	
 	var transition: Transition = TransitionScene.instantiate()
 	transition.next_scene_path = "res://scenes/UI/chess_board/chess_board.tscn"

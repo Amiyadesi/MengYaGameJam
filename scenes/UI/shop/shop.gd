@@ -30,7 +30,7 @@ func _ready() -> void:
 			i.display_resource = buff_array[index]
 			index += 1
 		else:
-			i.text += str(get_value(30))
+			i.text += str(get_value(15))
 			
 
 func enter() -> void:
@@ -71,7 +71,7 @@ func get_resource(resource: GameResource) -> void:
 func verify_can_buy(resource:GameResource) -> bool:
 	var value:int
 	if resource is BuffResource:
-		value = get_value(30)
+		value = get_value(15)
 		
 		if value < PlayerData.point:
 			PlayerData.point -= value
@@ -86,7 +86,7 @@ func verify_can_buy(resource:GameResource) -> bool:
 		
 
 func calculate(resource: CardResource) -> int:
-	return pow(3,resource.quality+1)
+	return 5 * (resource.quality+1)
 
 func exit() -> void:
 	var tween = create_tween()
