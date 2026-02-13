@@ -10,6 +10,8 @@ const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.ts
 @onready var player_polygon: Polygon2D = $PlayerPolygon
 @onready var enemy_polygon: Polygon2D = $EnemyPolygon
 @onready var card_button: Button = %CardButton
+@onready var win_label: Label = %WinLabel
+@onready var remain_label: Label = %RemainLabel
 
 
 const could_place_range:int = 2
@@ -30,8 +32,8 @@ var setting_screen:CanvasLayer
 # 放置信号
 signal placement_confirmed(grid_pos: Vector2i)#返回x为列数，y为行数
 
-const easy_count:int= 5
-const difficult_count:int= 10
+const easy_count:int= 4
+const difficult_count:int= 7
 var use_step_count:int
 
 
@@ -41,18 +43,26 @@ signal lose
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	remain_label.text = "剩余点数:" + str(PlayerData.point)
+	PlayerData.point_change.connect(func(num:int):
+		remain_label.text = "剩余点数:" + str(num)
+		if num == 0:
+			var transition: Transition = TransitionScene.instantiate()
+			transition.next_scene_path = "res://scenes/UI/battle/Battle.tscn"
+			add_child(transition)
+		)
 	card_button.pressed.connect(start_card_game)
 	enemyAction.connect(enemy_action)
 	init_broad()
 	init_chess()
 	placement_confirmed.connect(handle_play_pieces)
-	win.connect(on_win)
-	lose.connect(on_lose)
+	win.connect(on_win, CONNECT_ONE_SHOT)
+	lose.connect(on_lose,CONNECT_ONE_SHOT)
 	SaveManager.load_game()
 
 func on_lose() -> void:
-	$WinLabel.text = "你输了"
-	$WinLabel.show()
+	win_label.text = "你输了"
+	win_label.show()
 	SaveManager.delete_save()
 	await get_tree().create_timer(1).timeout
 	var transition :Transition = TransitionScene.instantiate()
@@ -60,8 +70,8 @@ func on_lose() -> void:
 	add_child(transition)
 	
 func on_win() -> void:
-	$WinLabel.text = "你赢了"
-	$WinLabel.show()
+	win_label.text = "你赢了"
+	win_label.show()
 	SaveManager.delete_save()
 	await get_tree().create_timer(1).timeout
 	var transition :Transition = TransitionScene.instantiate()
@@ -70,7 +80,6 @@ func on_win() -> void:
 
 func start_card_game() -> void:
 	SaveManager.save_game()
-	GuiTransitions.go_to("Empty")
 	var transition: Transition = TransitionScene.instantiate()
 	transition.next_scene_path = "res://scenes/UI/battle/Battle.tscn"
 	add_child(transition)
@@ -357,7 +366,7 @@ func enemy_action(count: int):
 	update_area_polygons()
 	check_win_or_lose()
 	
-	await get_tree().create_timer(.5).timeout
+	await get_tree().create_timer(1.5).timeout
 	enemy_action(count)
 
 
@@ -460,6 +469,8 @@ func apply_save_payload(data: Dictionary) -> void:
 	is_difficult = data.get("is_difficult", is_difficult)
 	use_size = data.get("use_size", use_size)
 	use_step_count = data.get("use_step_count", use_step_count)
+	if PlayerData.battle_enter_count == 3:
+		use_step_count += 1
 
 	chess_board.clear()
 	for row in data.get("chess_board", []):

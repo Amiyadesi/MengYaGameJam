@@ -21,6 +21,7 @@
 [ext_resource type="Script" uid="uid://bjlc7ha4wkgws" path="res://scenes/UI/battle/preview_monster.gd" id="18_ukaig"]
 [ext_resource type="Texture2D" uid="uid://c01msrws6olh3" path="res://assets/textures/enemy/girl.png" id="19_71b01"]
 [ext_resource type="Script" uid="uid://cxagkivud7l22" path="res://scenes/UI/battle/drop_card.gd" id="21_r8l2q"]
+[ext_resource type="Script" uid="uid://dpnar5l43uqgl" path="res://scenes/UI/battle/shake_camera.gd" id="22_ofcv2"]
 
 [sub_resource type="Gradient" id="Gradient_r8l2q"]
 interpolation_color_space = 1
@@ -718,7 +719,7 @@ texture = ExtResource("2_myoqd")
 expand_mode = 1
 script = ExtResource("4_smeqk")
 
-[node name="Battle" type="Control" parent="." unique_id=558270698 node_paths=PackedStringArray("bgm_stream_player", "sfx_stream_player", "chosen_screen", "player_spawn_point", "enemy_spawn_line", "draw_pile", "card_desk")]
+[node name="Battle" type="Control" parent="." unique_id=558270698 node_paths=PackedStringArray("bgm_stream_player", "sfx_stream_player", "chosen_screen", "player_spawn_point", "enemy_spawn_line", "shake_camera", "draw_pile", "card_desk")]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -733,6 +734,7 @@ sfx_stream_player = NodePath("../SfxStreamPlayer")
 chosen_screen = NodePath("../ChoseScreen")
 player_spawn_point = NodePath("PlayerPoint")
 enemy_spawn_line = NodePath("Line2D")
+shake_camera = NodePath("../ShakeCamera")
 draw_pile = NodePath("MarginContainer/cardPile")
 card_desk = NodePath("cardDesk")
 
@@ -1297,6 +1299,11 @@ offset_bottom = 73.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 76
 text = "还需弃牌数:"
+
+[node name="ShakeCamera" type="Camera2D" parent="." unique_id=409226614]
+limit_left = 0
+limit_top = 0
+script = ExtResource("22_ofcv2")
 
 [editable path="ChoseScreen/Control/DisplayCard"]
 [editable path="ChoseScreen/Control/DisplayCard2"]

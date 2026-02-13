@@ -11,8 +11,7 @@ var buff_array:Array[BuffResource]
 	set(v):
 		point = v
 		point_change.emit(v)
-		if point == 0:
-			get_tree().quit()
+		
 
 
 
@@ -44,5 +43,5 @@ var battle_enter_count: int = 0:
 
 func _ready() -> void:
 	card_pile=[2,2,10,10,10,10,11,11,11,22,22,22,22,22,23,34,34,34,34,50,50]
-	for i in range(30):
+	for i in range(3):
 		card_pile.append(randi_range(1,ResourceManager.card_resources_array.size()))

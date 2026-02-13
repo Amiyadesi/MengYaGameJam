@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const BUFF_VALUE :int = 12
+
 @onready var return_button: Button = $ReturnButton
 @onready var card_parent: Control = $CardParent
 @onready var buff_parent: Control = $BuffParent
@@ -30,7 +32,7 @@ func _ready() -> void:
 			i.display_resource = buff_array[index]
 			index += 1
 		else:
-			i.text += str(get_value(15))
+			i.text += str(get_value(BUFF_VALUE))
 			
 
 func enter() -> void:
@@ -71,7 +73,7 @@ func get_resource(resource: GameResource) -> void:
 func verify_can_buy(resource:GameResource) -> bool:
 	var value:int
 	if resource is BuffResource:
-		value = get_value(15)
+		value = get_value(BUFF_VALUE)
 		
 		if value < PlayerData.point:
 			PlayerData.point -= value
@@ -86,7 +88,7 @@ func verify_can_buy(resource:GameResource) -> bool:
 		
 
 func calculate(resource: CardResource) -> int:
-	return 5 * (resource.quality+1)
+	return 4 * (resource.quality+1) if resource.is_consume == false else 2 * (resource.quality+1) 
 
 func exit() -> void:
 	var tween = create_tween()

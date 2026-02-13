@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://bigmnyk8cltpt" path="res://assets/textures/chessboard/line2.png" id="5_avybe"]
 [ext_resource type="Script" uid="uid://bsf08opvep7l6" path="res://scenes/UI/chess_board/animate_line.gd" id="5_gn4i5"]
 [ext_resource type="Script" uid="uid://cmiy5jcmwp1r4" path="res://scenes/UI/chess_board/zoom_and_move_camera.gd" id="6_176vq"]
-[ext_resource type="Texture2D" uid="uid://dbaqurkt2exey" path="res://icon.svg" id="8_gn4i5"]
 [ext_resource type="PackedScene" uid="uid://dssid7iw4aqb6" path="res://scenes/UI/organ/shader_button/shader_button.tscn" id="9_176vq"]
 [ext_resource type="AudioStream" uid="uid://uwbst3p7j4yx" path="res://assets/music/battle.wav" id="11_tlgy2"]
 
@@ -18,6 +17,14 @@ shader_parameter/tiling = Vector2(1, 1)
 shader_parameter/alpha = 0.6499999854712
 shader_parameter/speed = 0.03
 shader_parameter/direction = Vector2(1, -1)
+
+[sub_resource type="Gradient" id="Gradient_v7ecd"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tlgy2"]
+gradient = SubResource("Gradient_v7ecd")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="ChessBoard" type="Control" unique_id=887172566]
 layout_mode = 3
@@ -69,7 +76,7 @@ z_index = 100
 layout_mode = 0
 offset_right = 20.0
 offset_bottom = 20.0
-texture = ExtResource("8_gn4i5")
+texture = SubResource("GradientTexture2D_tlgy2")
 expand_mode = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=805748727]
@@ -90,18 +97,9 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 51
 text = "开始牌局"
 
-[node name="PlayerPolygon" type="Polygon2D" parent="." unique_id=1017305687]
-z_index = 1
-
-[node name="EnemyPolygon" type="Polygon2D" parent="." unique_id=520899781]
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1288530105]
-stream = ExtResource("11_tlgy2")
-bus = &"Music"
-
-[node name="WinLabel" type="Label" parent="." unique_id=33670030]
+[node name="WinLabel" type="Label" parent="CanvasLayer" unique_id=33670030]
+unique_name_in_owner = true
 visible = false
-layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -117,3 +115,27 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/outline_size = 14
 theme_override_font_sizes/font_size = 230
 text = "你赢了"
+
+[node name="RemainLabel" type="Label" parent="CanvasLayer" unique_id=1941629421]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -69.0
+offset_bottom = 24.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 75
+text = "剩余点数:"
+
+[node name="PlayerPolygon" type="Polygon2D" parent="." unique_id=1017305687]
+z_index = -10
+
+[node name="EnemyPolygon" type="Polygon2D" parent="." unique_id=520899781]
+z_index = -10
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1288530105]
+stream = ExtResource("11_tlgy2")
+autoplay = true
+bus = &"Music"

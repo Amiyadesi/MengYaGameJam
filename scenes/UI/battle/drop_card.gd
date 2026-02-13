@@ -1,7 +1,7 @@
 extends CanvasLayer
 class_name CardDrop
 
-const MAX_COUNT :int= 30
+const MAX_COUNT :int= 36
 
 @onready var display_card: DisplayCard = $ScrollContainer/GridContainer/DisplayCard
 @onready var card_container: GridContainer = $ScrollContainer/GridContainer

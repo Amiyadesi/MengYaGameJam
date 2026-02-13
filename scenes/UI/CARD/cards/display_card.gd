@@ -90,6 +90,8 @@ func load_card_resource(resource: CardResource) -> void:
 	if attribute_texture:
 		change_visual_by_attribute_type(resource.attribute_type)
 		attribute_texture.visible = true
+	if resource.is_consume:
+		modulate.a = .5
 
 
 

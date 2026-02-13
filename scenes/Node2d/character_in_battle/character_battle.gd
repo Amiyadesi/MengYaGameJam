@@ -354,8 +354,9 @@ func reduce_health(value:int):
 	if new_value > health:
 		new_value = health
 	
-	if self is EnemyBattle:
-		lose_blood.emit(new_value)
+	# 玩家和敌人受伤都发出lose_blood信号用于触发相机震动
+	lose_blood.emit(new_value)
+	
 	var float_text := FloatText.instantiate()
 	float_text.global_position = self.global_position - Vector2(0,30)
 	get_tree().current_scene.add_child(float_text)

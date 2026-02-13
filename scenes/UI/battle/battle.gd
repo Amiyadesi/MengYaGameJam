@@ -22,6 +22,7 @@ var EnemyGroup:Array[EnemyBattle]
 @export var chosen_screen:ChoseScreen
 @export var player_spawn_point:Control
 @export var enemy_spawn_line:Line2D
+@export var shake_camera:Camera2D
 
 
 var turn_count:int = 0:
@@ -44,13 +45,15 @@ var score_multiplier:int = 1
 @onready var end_round: Button = $EndRound
 
 func _ready() -> void:
+	# 记录进入战局次数
+	PlayerData.battle_enter_count += 1
 	add_to_group("CardGameManager")
 
 	init_Player("0")
-	init_random_enemy_group()
 	
-	# 记录进入战局次数
-	PlayerData.battle_enter_count += 1
+	init_random_enemy_group()
+	if PlayerData.battle_enter_count == 3:
+		PlayerData.battle_enter_count += 1
 
 	score = 0
 	turn_count = 0
@@ -84,6 +87,10 @@ func init_random_enemy_group() -> void:
 		add_child(new_enemy)
 		EnemyGroup.append(new_enemy)
 		new_enemy.lose_blood.connect(handle_score)
+		
+		# 连接敌人的lose_blood信号到相机振动
+		if shake_camera:
+			new_enemy.lose_blood.connect(shake_camera.shake)
 
 	var positions = calculate_enemy_positions_on_line(EnemyGroup.size(), enemy_spawn_line)
 	for i in range(EnemyGroup.size()):
@@ -178,7 +185,11 @@ func on_card_game_finish():#连接cardgamefinish信号
 	score *= score_multiplier
 	if BuffData.BuffArray["zhendeikongzhi"]:
 		score *= 2
-	PlayerData.point += score/8
+	if PlayerData.battle_enter_count <= 3:
+		PlayerData.point += score/4
+		return
+	PlayerData.point += score/6
+	
 	
 		
 	
@@ -220,6 +231,11 @@ func init_Player(player_name:String) -> void:
 		)
 
 	Player.player_dead.connect(on_game_over)
+	
+	# 连接玩家的lose_blood信号到相机振动
+	if shake_camera:
+		Player.lose_blood.connect(shake_camera.shake)
+	
 	_player.position = player_spawn_point.position
  
 

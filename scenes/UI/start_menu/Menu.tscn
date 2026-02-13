@@ -23,7 +23,17 @@
 [ext_resource type="Texture2D" uid="uid://7yghn5a5upd7" path="res://assets/textures/main_menu/ball/ball3.png" id="10_0t7he"]
 [ext_resource type="Texture2D" uid="uid://bqer080ewifsg" path="res://assets/textures/main_menu/ball/ball1.png" id="10_2fa30"]
 [ext_resource type="Texture2D" uid="uid://clysjc6k6ps8b" path="res://assets/textures/main_menu/decoration/decoration1.png" id="11_c1v5i"]
+[ext_resource type="Script" uid="uid://f7il3llucfj" path="res://scenes/UI/start_menu/tutor.gd" id="24_0t7he"]
 [ext_resource type="AudioStream" uid="uid://b0ixxnqkk4psp" path="res://assets/music/ui.wav" id="24_2fa30"]
+[ext_resource type="Texture2D" uid="uid://clslw38tedh4h" path="res://assets/textures/tutorial/1 (1).png" id="25_1xtqc"]
+[ext_resource type="Texture2D" uid="uid://kdb73kjeq30b" path="res://assets/textures/tutorial/2 (1).png" id="26_omcxp"]
+[ext_resource type="Texture2D" uid="uid://n05r0o8xuwe4" path="res://assets/textures/tutorial/3 (1).png" id="27_3rqtb"]
+[ext_resource type="Texture2D" uid="uid://be3cembo2foai" path="res://assets/textures/tutorial/4 (1).png" id="28_rud6e"]
+[ext_resource type="Texture2D" uid="uid://cxbwh07nlux1n" path="res://assets/textures/tutorial/5 (1).png" id="29_nkmrv"]
+[ext_resource type="Texture2D" uid="uid://b6n8rmcpkuxlf" path="res://assets/textures/tutorial/6 (1).png" id="30_eqrri"]
+[ext_resource type="Texture2D" uid="uid://ukwuv3d2q2t3" path="res://assets/textures/tutorial/7 (1).png" id="31_fhyqi"]
+[ext_resource type="Texture2D" uid="uid://rjkji2yxaelq" path="res://assets/textures/tutorial/q1.png" id="32_ixbxc"]
+[ext_resource type="Texture2D" uid="uid://blsop31bhngy2" path="res://assets/textures/tutorial/q2.png" id="33_2lffy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iudb8"]
 shader = ExtResource("1_33sit")
@@ -350,6 +360,18 @@ tracks/19/keys = {
 "update": 0,
 "values": [Vector2(0, 1080)]
 }
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Menu/Tutor:modulate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="Animation" id="Animation_c1v5i"]
 resource_name = "in"
@@ -594,6 +616,18 @@ tracks/19/keys = {
 "transitions": PackedFloat32Array(1, -1),
 "update": 0,
 "values": [Vector2(0, 300), Vector2(0, 0)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("Menu/Tutor:modulate")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(2.2, 2.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_36cfb"]
@@ -1012,6 +1046,26 @@ size_flags_vertical = 4
 theme_override_font_sizes/font_size = 72
 text = "致谢名单"
 
+[node name="Tutor" parent="Menu" unique_id=1071188303 instance=ExtResource("2_53qya")]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 2
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = -113.0
+offset_right = 152.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 72
+text = "教程"
+
 [node name="Thanks" type="Control" parent="." unique_id=899368578]
 visible = false
 layout_mode = 1
@@ -1067,6 +1121,97 @@ text = "[font_size=80]程序:[/font_size]Amiya_desi&神之LZ [font_size=80]策�
 horizontal_alignment = 1
 
 [node name="ReturnButton" parent="Thanks" unique_id=836209350 instance=ExtResource("2_53qya")]
+layout_mode = 1
+anchors_preset = 7
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -122.0
+offset_right = 150.0
+offset_bottom = -13.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 73
+text = "返回游戏"
+
+[node name="Tutor" type="Control" parent="." unique_id=574893624]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("24_0t7he")
+
+[node name="GuiTransition" type="Node" parent="Tutor" unique_id=1940928074]
+script = ExtResource("1_bpec1")
+layout = NodePath("..")
+metadata/_custom_type_script = "uid://bimelmc1ce1b2"
+
+[node name="Panel" type="Panel" parent="Tutor" unique_id=1271050094]
+material = SubResource("ShaderMaterial_s0hgc")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Tutor/Panel" unique_id=537775773]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Tutor/Panel/ScrollContainer" unique_id=1600896136]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=1142063000]
+layout_mode = 2
+texture = ExtResource("25_1xtqc")
+
+[node name="TextureRect2" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=145436982]
+layout_mode = 2
+texture = ExtResource("26_omcxp")
+
+[node name="TextureRect3" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=395982384]
+layout_mode = 2
+texture = ExtResource("27_3rqtb")
+
+[node name="TextureRect4" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=1864814542]
+layout_mode = 2
+texture = ExtResource("28_rud6e")
+
+[node name="TextureRect5" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=1110318021]
+layout_mode = 2
+texture = ExtResource("29_nkmrv")
+
+[node name="TextureRect6" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=1721043273]
+layout_mode = 2
+texture = ExtResource("30_eqrri")
+
+[node name="TextureRect7" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=1260256445]
+layout_mode = 2
+texture = ExtResource("31_fhyqi")
+
+[node name="TextureRect8" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=1235200792]
+layout_mode = 2
+texture = ExtResource("32_ixbxc")
+
+[node name="TextureRect9" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=1511620472]
+layout_mode = 2
+texture = ExtResource("33_2lffy")
+
+[node name="TextureRect10" type="TextureRect" parent="Tutor/Panel/ScrollContainer/VBoxContainer" unique_id=1189324218]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="ReturnButton" parent="Tutor" unique_id=1589476881 instance=ExtResource("2_53qya")]
 layout_mode = 1
 anchors_preset = 7
 anchor_top = 1.0

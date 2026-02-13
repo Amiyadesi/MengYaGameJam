@@ -31,7 +31,7 @@ BuffData="*uid://d2uoxjjdkuro8"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/always_on_top=true
+window/size/mode=3
 window/size/window_width_override=1440
 window/size/window_height_override=810
 window/stretch/mode="canvas_items"

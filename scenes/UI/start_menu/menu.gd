@@ -8,6 +8,7 @@ const SettingScreen := preload("res://scenes/UI/setting_screen/setting_screen.ts
 @onready var quit: Button = %Quit
 @onready var thanks: Button = %Thanks
 @onready var audio_stream_player: AudioStreamPlayer = $"../AudioStreamPlayer"
+@onready var tutor: ShaderButton = %Tutor
 
 var setting_screen:CanvasLayer
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 		)
 	quit.pressed.connect(get_tree().quit)
 	thanks.pressed.connect(GuiTransitions.go_to.bind("Thanks"))
+	tutor.pressed.connect(GuiTransitions.go_to.bind("Tutor"))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("esc"):
